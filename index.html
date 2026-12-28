@@ -67,7 +67,7 @@
   .hud .gate-stat.warn small{ color:#fff; }
   /* Schwebende Punkte-Texte für Heilung & Trick-Bonus */
   .float-layer{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:6; }
-  .float-txt{ position:absolute; left:50%; top:34%; transform:translateX(-50%); font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:clamp(1.35rem,4.2vw,2.3rem); white-space:nowrap; text-shadow:0 2px 10px rgba(6,24,42,.55); animation:floatUp 1.5s ease-out forwards; }
+  .float-txt{ position:absolute; left:50%; top:34%; transform:translateX(-50%); font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:clamp(1.35rem,4.2vw,2.3rem); white-space:nowrap; text-shadow:0 2px 10px rgba(6,24,42,.55); animation:floatUp 1s ease-out forwards; }
   .float-txt.heal{ color:#3dff73; }
   .float-txt.bonus{ color:#ffd23f; }
   @keyframes floatUp{ 0%{ opacity:0; transform:translate(-50%,14px) scale(.85); } 15%{ opacity:1; transform:translate(-50%,0) scale(1.08); } 30%{ transform:translate(-50%,-8px) scale(1); } 100%{ opacity:0; transform:translate(-50%,-78px) scale(1.02); } }
@@ -75,9 +75,10 @@
   @media (prefers-reduced-motion: reduce){ .float-txt{ animation:floatFade 1.2s ease-out forwards; } }
   .hud .lives .off{ color:rgba(255,255,255,.28); }
   .trick-toast{ position:absolute; left:50%; top:22%; transform:translateX(-50%) scale(.9); background:#ff5a1f; color:#fff; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:clamp(1.2rem,3.5vw,2rem); padding:10px 20px; border-radius:999px; box-shadow:0 10px 30px rgba(0,0,0,.3); opacity:0; transition:.25s; pointer-events:none; z-index:6; white-space:nowrap; }
+  .trick-toast{ background:rgba(214,66,8,.5); font-size:clamp(.95rem,2.4vw,1.35rem); padding:6px 14px; box-shadow:none; text-shadow:0 1px 3px rgba(50,14,0,.85),0 0 8px rgba(50,14,0,.45); transition:opacity .15s ease,transform .15s ease; }
   .trick-toast.show{ opacity:1; transform:translateX(-50%) scale(1); }
   .air-badge{ position:absolute; right:12px; top:72px; background:rgba(6,24,42,.85); color:#ffd23f; padding:6px 10px; border-radius:999px; font-weight:800; font-size:.82rem; display:none; z-index:5; }
-  .air-badge.on{ display:block; }
+  .air-badge.on:not(:empty){ display:block; } .game-shell .air-badge{ background:rgba(6,24,42,.42); color:#fff; font-size:.76rem; padding:4px 10px; top:188px; text-shadow:0 1px 3px rgba(4,18,34,.8); } @media (min-width:640px){ .game-shell .air-badge{ top:66px; } }
   .fs-hint{ position:absolute; left:66px; right:142px; width:fit-content; bottom:14px; background:rgba(6,24,42,.75); color:#fff; font-size:.75rem; font-weight:700; padding:6px 10px; border-radius:16px; z-index:5; transition:opacity .5s ease; }
 
   /* Kamera-Perspektiven: Augen-Button + Modus-Anzeige */
@@ -245,7 +246,7 @@
       </div>
       <div class="trick-toast" id="trickToast">BACKFLIP +150</div>
       <div class="float-layer" id="floatLayer"></div>
-      <div class="air-badge" id="airBadge">✦ IN DER LUFT – JETZT NEIGEN FÜR TRICK!</div>
+      <div class="air-badge" id="airBadge"></div>
       <div class="fs-hint">Von unten hochwischen zeigt das Menü</div>
       <div class="cam-label" id="camLabel">📷 Verfolger-Kamera</div>
       <button class="cam-btn" id="btnCam" type="button" aria-label="Kamera-Perspektive wechseln" title="Perspektive wechseln">👁</button>
@@ -304,7 +305,7 @@
             </nav>
           </div>
           <div class="su-bottom">
-            <div class="su-help" id="startHelp" hidden><ul><li><b>Wischen:</b> seitlich lenken, hoch springen. In der Luft: hoch Frontflip, runter Backflip, seitlich Spin, Finger halten Grab</li><li><b>Seitlich neigen</b> oder ← →: lenken, im Sprung drehen</li><li><b>Nach vorn neigen</b> oder ↓: sanft bremsen, im Sprung Frontflip</li><li><b>Nach hinten neigen</b> oder ↑: schneller, im Sprung Backflip</li><li><b>Tore durchfahren:</b> höchstens <span data-miss>3</span> in Folge auslassen. Im Sprung zählen sie nicht</li><li><b>Level schaffen:</b> eines der drei Ziele genügt</li></ul><p class="ios-hint" id="iosHintStart" hidden>Echtes Vollbild auf dem iPhone: Teilen → „Zum Home-Bildschirm“ und von dort starten.</p></div>
+            <div class="su-help" id="startHelp" hidden><ul><li><b>Wischen:</b> seitlich lenken, hoch springen. In der Luft: hoch Frontflip, runter Backflip, seitlich Spin, Finger halten Grab</li><li><b>Seitlich neigen</b> oder ← →: lenken, im Sprung drehen</li><li><b>Nach vorn neigen</b> oder ↓: sanft bremsen, im Sprung Frontflip</li><li><b>Nach hinten neigen</b> oder ↑: schneller, im Sprung Backflip</li><li><b>Tore durchfahren:</b> höchstens <span data-miss>3</span> in Folge auslassen, je zwei ausgelassene kosten ein Leben. Im Sprung zählen sie nicht</li><li><b>Einsammeln:</b> ♥ Herz 250, ❄ bunte Flocke 40 bis 100 (nur im Sprung), ⛄ Schneemann wegkicken 75, ★ Stern 25, 🍀 Glücksklee +1 Leben</li><li><b>Level schaffen:</b> eines der drei Ziele genügt</li></ul><p class="ios-hint" id="iosHintStart" hidden>Echtes Vollbild auf dem iPhone: Teilen → „Zum Home-Bildschirm“ und von dort starten.</p></div>
             <div class="stepper" data-stepper role="group" aria-label="Level wählen"><button type="button" data-lv="-1" aria-label="Voriges Level">‹</button><div aria-live="polite"><b data-lvname>Level 1</b><small data-lvgoal></small></div><button type="button" data-lv="1" aria-label="Nächstes Level">›</button></div>
             <div class="seg" role="group" aria-label="Schwierigkeit"><button type="button" data-diff="leicht">Gemütlich</button><button type="button" data-diff="normal">Normal</button><button type="button" data-diff="schwer">Sportlich</button><button type="button" data-diff="extrem">Extrem</button></div>
             <button class="su-go" id="btnStart" type="button">Losfahren</button>
@@ -389,7 +390,7 @@
         <li><span class="num">4</span><div><b>Fullscreen spielen – hoch oder quer</b><span>Mit dem Fullscreen-Button (oder „Losfahren“) füllt das Spiel den ganzen Bildschirm – ohne Browserleiste, wie eine echte App. Neu: Du kannst im <strong>Hoch- oder Querformat</strong> spielen und das Handy sogar während der Fahrt drehen – Spielfeld, Kamera und Neigungssteuerung passen sich automatisch an. Beim Drehen fährt der Fahrer kurz geradeaus, danach gilt deine neue Haltung als Mitte.</span></div></li>
         <li><span class="num">5</span><div><b>Perspektiven per Augen-Button 👁</b><span>Unten rechts sitzt der Augen-Button. Jeder Tipp wechselt die Kamera wie in SSX oder Steep: <strong>Verfolger</strong> (klassisch von hinten), <strong>Nah dran</strong> (tief und dicht am Fahrer), <strong>Helm-Kamera</strong> (Ich-Perspektive – du siehst Board und Piste wie der Fahrer), <strong>Seite</strong> (fährt neben dir her, perfekt für Trick-Videos) und <strong>Front</strong> (Kamera fährt vor dir und filmt dich an). Am Desktop geht das auch mit <kbd>C</kbd>.</span></div></li>
         <li><span class="num">6</span><div><b>Pause und ausgeblendete Buttons</b><span>Sobald du fährst, verschwindet die Menüleiste nach 3 Sekunden, damit die Bergwelt frei sichtbar ist. Nur die Pausetaste unten links bleibt sichtbar. Wische von unten nach oben, um die Leiste zu holen. Noch einmal hochwischen öffnet die Einstellungen, nach unten wischen blendet alles wieder aus. Die Einstellungen schließen sich nach 3 Sekunden, außer du stellst gerade etwas ein. Die Trick-Tasten leuchten hell auf, sobald du in der Luft bist.</span></div></li>
-        <li><span class="num">7</span><div><b>Tore, Levels und Schwierigkeit</b><span>Ein Level ist geschafft, sobald du die nötigen Punkte, Tore oder gelandeten Tricks erreichst. Eines davon genügt. Das nächste Level beginnt fließend, ohne die Fahrt zu unterbrechen, und füllt deine Heilpunkte auf. Auf „Normal“ darfst du höchstens 3 Tore nacheinander auslassen, beim vierten ist Schluss. Tore, die du überspringst, zählen nicht als verpasst. Nach einem Game over geht es im erreichten Level weiter. Die Schwierigkeit wählst du auf dem Startbildschirm oder in den Einstellungen.</span></div></li>
+        <li><span class="num">7</span><div><b>Tore, Levels und Schwierigkeit</b><span>Ein Level ist geschafft, sobald du die nötigen Punkte, Tore oder gelandeten Tricks erreichst. Eines davon genügt. Das nächste Level beginnt fließend, ohne die Fahrt zu unterbrechen, und füllt deine Heilpunkte auf. Auf „Normal“ darfst du höchstens 3 Tore nacheinander auslassen, beim vierten ist Schluss. Außerdem kosten je zwei ausgelassene Tore ein Leben. Tore, die du überspringst, zählen nicht als verpasst. Nach einem Game over geht es im erreichten Level weiter. Die Schwierigkeit wählst du auf dem Startbildschirm oder in den Einstellungen.</span></div></li>
       </ol>
 
       <div class="trick-grid">
@@ -399,6 +400,10 @@
         <div class="trick-card"><b>Indy Grab</b><span>Taste „Grab“ in der Luft halten: Die hintere Hand greift an die Zehenkante des Boards. Auch als Bonus oben auf einen Spin oder Flip. Desktop: <kbd>G</kbd> halten.</span><em>+70 Punkte</em></div>
         <div class="trick-card"><b>Method Grab</b><span>Taste „Method“ halten (oder Grab + seitlich neigen): Vorderhand an die Fersenkante, Board wird hochgezogen, Rücken durchgebogen – der Style-Klassiker aus dem Snowboarden. Desktop: <kbd>G</kbd> + <kbd>←</kbd>/<kbd>→</kbd>.</span><em>+80 Punkte</em></div>
         <div class="trick-card"><b>💚 Grüne Heilpunkte</b><span>Je nach Schwierigkeit startest du mit 3 bis 5 Heilpunkten, angezeigt als grüne Herzen oben rechts. Jeden Baum oder Eisklotz, den du überfährst, gibt +1 Heilpunkt zurück – bei voller Anzeige stattdessen +25 Punkte. Unsaubere Trick-Landungen kosten weiterhin 1 Heilpunkt.</span><em>+1 Heilung pro Hindernis</em></div>
+        <div class="trick-card"><b>♥ Rote Herzen</b><span>Sie schlagen sichtbar und sind selten. Kein anderes Item bringt so viele Punkte.</span><em>+250 Punkte</em></div>
+        <div class="trick-card"><b>❄ Bunte Schneeflocken</b><span>Sie schweben über der Piste, oft im Bogen hinter einer Schanze. Du erwischst sie nur im Sprung. Blau 40, Grün 60, Violett 80, Pink 100.</span><em>+40 bis +100 Punkte</em></div>
+        <div class="trick-card"><b>⛄ Schneemänner</b><span>Fahr sie um: Kugeln, Hut und Nase fliegen davon. Das kostet kein Leben.</span><em>+75 Punkte</em></div>
+        <div class="trick-card"><b>🍀 Glücksklee</b><span>Schenkt dir ein Leben. Sind alle Leben voll, gibt es 50 Punkte. Klee taucht öfter auf, wenn dir Leben fehlen.</span><em>+1 Leben</em></div>
         <div class="trick-card"><b>⭐ Trick-Bonus</b><span>Jeder sauber gelandete Trick gibt zusätzlich +50 % der Trick-Punkte als Extra-Bonus – als goldener schwebender Punkte-Text über der Piste, im Trick-Banner und als eigener Bonus-Zähler im HUD.</span><em>+50 % auf alle Trick-Punkte</em></div>
         <div class="trick-card"><b>Combos zählen doppelt</b><span>Wie in SSX &amp; Steep: Spin + Grab oder Flip + Grab in einem Sprung gibt beide Punktwerte zusammen. Aber Vorsicht – wer die Drehung nicht zu Ende bringt, stürzt bei der Landung.</span><em>Spin/Flip + Grab addiert</em></div>
       </div>
@@ -483,7 +488,8 @@ var fillLR=document.getElementById('fillLR'), fillFB=document.getElementById('fi
 function clamp(v,a,b){ return v<a?a:(v>b?b:v); }
 function rand(a,b){ return a+Math.random()*(b-a); }
 function setStatus(h){ statusLine.innerHTML=h; }
-function showTrick(txt){ trickToast.textContent=txt; trickToast.classList.add('show'); setTimeout(function(){ trickToast.classList.remove('show'); },1600); }
+var toastT=null;
+function showTrick(txt){ trickToast.textContent=txt; trickToast.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){ trickToast.classList.remove('show'); },txt.length>24?1100:750); }
 
 // Audio: Töne laufen über einen Hauptregler, Wind und Boardgeräusch werden live aus Rauschen erzeugt
 var audioCtx=null, master=null, snd=null, muted=false, sndT=0;
@@ -619,7 +625,7 @@ function updateSwipe(dt){
   if(drag.id===null&&drag.steer){ drag.steer*=Math.max(0,1-dt*5); if(Math.abs(drag.steer)<0.05) drag.steer=0; } // kurzer Wisch klingt weich aus
   airManual=state.airborne&&(airManual||trickHeld());
   if(!state.airborne){ endSwipeTrick(); dragGrab(false); return; }
-  if(swQueue.k){ if(now<swQueue.t) swipeTrick(swQueue.k); swQueue.k=''; }
+  if(swQueue.k){ if(state.time<swQueue.t) swipeTrick(swQueue.k); swQueue.k=''; }
   if(swTrick.axis){ var rot=swTrick.axis==='flip'?state.trickRotX:-state.trickRotY; if((swTrick.goal-rot)*swTrick.dir<0.85) endSwipeTrick(); }
   if(drag.id!==null&&drag.air&&!drag.grab&&now-drag.still>220){ var m=drag.x>shell.clientWidth/2; dragGrab(true); padInput.grab=m?'METHOD':'INDY'; document.getElementById(m?'tpGrab2':'tpGrab').classList.add('on'); }
 }
@@ -638,10 +644,10 @@ function dragMove(e){
   if(drag.air){ if(state.airborne&&!drag.used&&Math.max(Math.abs(dx),Math.abs(dy))>32){ drag.used=true; swipeTrick(dir); } return; }
   if(!drag.used&&!drag.menu&&vert&&Math.abs(dy)>42&&now-drag.t<450){
     drag.used=true; drag.steer=0;
-    if(rampNear(0.6)){ swQueue.k=dir; swQueue.t=now+900; } else if(dir==='up') doJump(false);
+    if(rampNear(0.6)){ swQueue.k=dir; swQueue.t=state.time+0.9; } else if(dir==='up') doJump(false);
     return;
   }
-  if(!vert&&Math.abs(dx)>60&&now-drag.t<200&&rampNear(0.3)){ swQueue.k=dir; swQueue.t=now+600; }
+  if(!vert&&Math.abs(dx)>60&&now-drag.t<200&&rampNear(0.3)){ swQueue.k=dir; swQueue.t=state.time+0.6; }
   if(drag.used||(vert&&Math.abs(dy)>14)) return;
   if(dx>range) drag.sx=x-range; else if(dx<-range) drag.sx=x+range; // Anker wandert mit, Gegenlenken wirkt sofort
   drag.steer=Math.abs(dx)<8?0:clamp(dx/range,-1,1);
@@ -862,27 +868,100 @@ function makeGate(){
 }
 // Eingesammelter Stern zerplatzt: Splitter und kleine Sterne fliegen auseinander, ein Lichtring breitet sich aus, alles löst sich auf
 var bursts=[];
-function starBurst(x,y,z){
+function starBurst(x,y,z,o){
+  o=o||{}; var dark=o.c1||0xff9d00, lite=o.c2||0xffd21f, geo=o.geo||shared.star, gs=o.gs||1;
   var g=new THREE.Group(), parts=[], n=REDUCED?8:34, i;
-  var mat=new THREE.MeshBasicMaterial({color:lin(0xff9d00),transparent:true,fog:false,toneMapped:false}), hot=new THREE.MeshBasicMaterial({color:lin(0xffd21f),transparent:true,fog:false,toneMapped:false}), rm=new THREE.MeshBasicMaterial({color:lin(0xffab00),transparent:true,opacity:.95,fog:false,toneMapped:false,side:THREE.DoubleSide,depthWrite:false});
+  var mat=new THREE.MeshBasicMaterial({color:lin(dark),transparent:true,fog:false,toneMapped:false}), hot=new THREE.MeshBasicMaterial({color:lin(lite),transparent:true,fog:false,toneMapped:false}), rm=new THREE.MeshBasicMaterial({color:lin(dark),transparent:true,opacity:.95,fog:false,toneMapped:false,side:THREE.DoubleSide,depthWrite:false});
   if(!shared.shard){ shared.shard=new THREE.TetrahedronGeometry(0.21); shared.ring=new THREE.RingGeometry(0.8,1,40); }
   for(i=0;i<n;i++){
-    var small=i%4===0, m=new THREE.Mesh(small?shared.star:shared.shard,i%3?mat:hot), a=i/n*6.283+Math.random()*.4, v=2.6+Math.random()*4.2, u=Math.random()*2-1;
-    m.userData={ v:[Math.cos(a)*v,Math.sin(a)*v+1.6,u*3], r:[Math.random()*12-6,Math.random()*12-6], s:small?.3+Math.random()*.16:.7+Math.random()*.8 };
+    var small=i%4===0, m=new THREE.Mesh(small?geo:shared.shard,i%3?mat:hot), a=i/n*6.283+Math.random()*.4, v=2.6+Math.random()*4.2, u=Math.random()*2-1;
+    m.userData={ v:[Math.cos(a)*v,Math.sin(a)*v+1.6,u*3], r:[Math.random()*12-6,Math.random()*12-6], s:small?(.3+Math.random()*.16)*gs:.7+Math.random()*.8 };
     m.scale.setScalar(m.userData.s); g.add(m); parts.push(m);
   }
-  var ring=new THREE.Mesh(shared.ring,rm), flash=new THREE.Mesh(shared.star,hot); g.add(ring); g.add(flash);
-  g.position.set(x,y+.5,Math.max(z,6)+.9); scene.add(g); bursts.push({g:g,parts:parts,ring:ring,flash:flash,mats:[mat,hot,rm],t:0});
+  var ring=new THREE.Mesh(shared.ring,rm), fm=hot.clone(), flash=new THREE.Mesh(geo,fm); g.add(ring); g.add(flash);
+  g.position.set(x,y+.5,Math.max(z,6)+.9); scene.add(g); bursts.push({g:g,parts:parts,ring:ring,flash:flash,mats:[mat,hot,rm,fm],t:0,gs:gs});
 }
 function clearBurst(b){ scene.remove(b.g); b.mats.forEach(function(m){ m.dispose(); }); }
 function updateBursts(dt){
   for(var i=bursts.length-1;i>=0;i--){
-    var b=bursts[i]; b.t+=dt; var k=b.t/.9; if(k>=1){ clearBurst(b); bursts.splice(i,1); continue; }
+    var b=bursts[i]; b.t+=dt; var k=b.t/(b.dur||.9); if(k>=1){ clearBurst(b); bursts.splice(i,1); continue; }
     b.parts.forEach(function(m){ var d=m.userData, e=d.s*(1-k*k); d.v[1]-=7*dt; m.position.x+=d.v[0]*dt; m.position.y+=d.v[1]*dt; m.position.z+=d.v[2]*dt; m.rotation.x+=d.r[0]*dt; m.rotation.y+=d.r[1]*dt; m.scale.setScalar(Math.max(e,.001)); });
-    var q=Math.min(1,k*2.2); b.ring.scale.setScalar(.4+q*2.6); b.ring.visible=q<1; b.mats[2].opacity=.95*(1-q*q);
-    var f=Math.min(1,k*5); b.flash.visible=f<1; b.flash.scale.setScalar(1+f*.9);
-    b.mats[0].opacity=b.mats[1].opacity=k<.45?1:1-(k-.45)/.55;
+    var q=Math.min(1,k*2.2); b.ring.scale.setScalar(.4+q*2.6); b.ring.visible=q<1&&!b.noRing; b.mats[2].opacity=.95*(1-q*q);
+    var f=Math.min(1,k*5); b.flash.visible=f<1&&!b.noRing; b.flash.scale.setScalar((.7+f*.5)*b.gs);
+    var op=k<.45?1:1-(k-.45)/.55; b.mats.forEach(function(m,n){ if(n!==2) m.opacity=op; }); b.mats[3].opacity=.6*(1-f);
   }
+}
+// ---------- Items: Schneeflocke, Herz, Schneemann, Glücksklee ----------
+var FLAKES=[{n:'BLAU',c:0x1677ff,l:0x7cc4ff,p:40},{n:'GRÜN',c:0x00b86b,l:0x7df0b8,p:60},{n:'VIOLETT',c:0x8a2be2,l:0xcf9bff,p:80},{n:'PINK',c:0xff2d8f,l:0xffa3cf,p:100}], HEART_PTS=250, SNOWMAN_PTS=75, KLEE_PTS=50;
+function mergeGeo(list){ // [Geometrie, Matrix, Farbe] -> ein Netz, spart Zeichenaufrufe
+  var P=[],N=[],C=[];
+  list.forEach(function(a){ var g=(a[0].index?a[0].toNonIndexed():a[0].clone()).applyMatrix4(a[1]), c=lin(a[2]===undefined?0xffffff:a[2]), p=g.attributes.position.array, n=g.attributes.normal.array, i;
+    for(i=0;i<p.length;i++){ P.push(p[i]); N.push(n[i]); } for(i=0;i<p.length/3;i++) C.push(c.r,c.g,c.b); g.dispose(); });
+  var o=new THREE.BufferGeometry(); o.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); o.setAttribute('normal',new THREE.Float32BufferAttribute(N,3)); o.setAttribute('color',new THREE.Float32BufferAttribute(C,3)); return o;
+}
+function mat4(x,y,z,rx,ry,rz,sx,sy,sz){ return new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx||0,ry||0,rz||0)),new THREE.Vector3(sx||1,sy||sx||1,sz||sx||1)); }
+function itemAssets(){
+  if(shared.heart) return;
+  var h=new THREE.Shape(); h.moveTo(0,-.62); h.bezierCurveTo(-.25,-.35,-.72,-.05,-.72,.3); h.bezierCurveTo(-.72,.62,-.42,.76,-.2,.68); h.bezierCurveTo(-.08,.64,0,.52,0,.42); h.bezierCurveTo(0,.52,.08,.64,.2,.68); h.bezierCurveTo(.42,.76,.72,.62,.72,.3); h.bezierCurveTo(.72,-.05,.25,-.35,0,-.62);
+  shared.heart=new THREE.ExtrudeGeometry(h,{depth:.16,bevelEnabled:true,bevelSize:.09,bevelThickness:.13,bevelSegments:3,curveSegments:10}); shared.heart.center();
+  shared.heartM=new THREE.MeshStandardMaterial({color:lin(0xf0102e),roughness:.25,metalness:.1,envMap:envTex,emissive:lin(0xd4001c),emissiveIntensity:.55});
+  var box=new THREE.BoxGeometry(1,1,1), L=[], i, a;
+  for(i=0;i<6;i++){ a=i*Math.PI/3; var R=new THREE.Matrix4().makeRotationZ(a); L.push([box,R.clone().multiply(mat4(0,.36,0,0,0,0,.11,.72,.11))]);
+    [[.34,.24],[.54,.17]].forEach(function(q){ [-1,1].forEach(function(d){ L.push([box,R.clone().multiply(mat4(d*q[1]*.36,q[0]+q[1]*.36,0,0,0,-d*Math.PI/4,.08,q[1],.09))]); }); }); }
+  shared.flake=mergeGeo(L);
+  FLAKES.forEach(function(f){ f.m=new THREE.MeshStandardMaterial({color:lin(f.c),roughness:.3,envMap:envTex,emissive:lin(f.c),emissiveIntensity:.7}); });
+  var K=[]; for(i=0;i<4;i++) K.push([shared.heart,new THREE.Matrix4().makeRotationZ(i*Math.PI/2+Math.PI/4).multiply(mat4(0,.42,0,0,0,0,.55)),i%2?0x12a150:0x0c8a42]);
+  K.push([new THREE.CylinderGeometry(.045,.06,.85,6),mat4(.12,-.62,0,0,0,.28),0x0b6b34]); shared.klee=mergeGeo(K);
+  shared.kleeM=new THREE.MeshStandardMaterial({vertexColors:THREE.VertexColors||true,roughness:.4,envMap:envTex,emissive:lin(0x067a35),emissiveIntensity:.45});
+  var ball=new THREE.SphereGeometry(1,16,12), S=[[ball,mat4(0,.5,0,0,0,0,.6),0xf6fbff],[ball,mat4(0,1.22,0,0,0,0,.44),0xf6fbff],[ball,mat4(0,1.8,0,0,0,0,.32),0xf6fbff]];
+  S.push([new THREE.CylinderGeometry(.4,.4,.05,14),mat4(0,2.04,0),0x1c2430],[new THREE.CylinderGeometry(.24,.27,.36,14),mat4(0,2.24,0),0x1c2430],[new THREE.CylinderGeometry(.275,.28,.08,14),mat4(0,2.12,0),0xd92d20]);
+  S.push([new THREE.ConeGeometry(.07,.42,8),mat4(0,1.8,.48,Math.PI/2),0xff7a1a],[new THREE.TorusGeometry(.31,.085,8,18),mat4(0,1.55,0,Math.PI/2),0xd92d20],[box,mat4(.2,1.34,.36,.1,0,.1,.13,.42,.06),0xd92d20]);
+  [-.12,.12].forEach(function(x){ S.push([ball,mat4(x,1.9,.28,0,0,0,.045),0x14181f]); }); [1.08,1.24,1.4].forEach(function(y){ S.push([ball,mat4(0,y,.43,0,0,0,.05),0x14181f]); });
+  [-1,1].forEach(function(d){ S.push([new THREE.CylinderGeometry(.03,.04,.85,5),mat4(d*.7,1.42,0,0,0,-d*1.05),0x5a3a22]); });
+  shared.snowman=mergeGeo(S); shared.snowmanM=new THREE.MeshStandardMaterial({vertexColors:THREE.VertexColors||true,roughness:.75}); shared.ball=ball;
+  shared.hat=mergeGeo([S[3],S[4],S[5]].map(function(q){ return [q[0],mat4(0,-2.1,0).multiply(q[1]),q[2]]; })); shared.carrot=mergeGeo([[S[6][0],mat4(0,0,0),0xff7a1a]]);
+}
+function makeItem(kind,ci){
+  itemAssets(); var g=new THREE.Group(), m;
+  if(kind==='heart') m=mesh(shared.heart,shared.heartM,0,1.35,0);
+  else if(kind==='klee') m=mesh(shared.klee,shared.kleeM,0,1.5,0);
+  else if(kind==='snowman'){ m=mesh(shared.snowman,shared.snowmanM,0,0,0); m.receiveShadow=true; m.rotation.y=rand(-.4,.4); }
+  else m=mesh(shared.flake,FLAKES[ci].m,0,0,0);
+  g.add(m); g.userData.item=m; g.userData.ph=rand(0,6.28); return g;
+}
+function addItem(kind,x,z,y){
+  var ci=Math.min(3,Math.floor(Math.pow(Math.random(),1.5)*4)), o={type:kind,x:x,z:z,y:y||0,ci:ci,mesh:makeItem(kind,ci)}; o.mesh.position.set(x,kind==='flake'?o.y+1.2:0,z); scene.add(o.mesh); obstacles.push(o); return o;
+}
+function spawnItem(x,z){
+  var q=Math.random(), low=state.lives<state.maxLives?.16:.06; // Klee kommt öfter, wenn Leben fehlen
+  if(q<low) addItem('klee',x,z); else if(q<low+.12) addItem('heart',x,z); else if(q<low+.38) addItem('snowman',x,z); else if(q<low+.52) addItem('flake',x,z,1.5);
+  else { var o4={type:'star', mesh:makeStar(), x:x, z:z, taken:false}; o4.mesh.position.set(x,0,z); scene.add(o4.mesh); obstacles.push(o4); }
+}
+function spawnFlakeArc(x,z){ // Flockenbogen auf der Flugbahn hinter einer Schanze
+  var v=Math.max(14,state.speed); [.38,.64,.9].forEach(function(t){ addItem('flake',x,z-v*t,13.5*t-10.5*t*t); });
+}
+function kickSnowman(o){ // Kugeln, Hut und Nase fliegen einzeln davon
+  starBurst(o.x,1.1,o.z,{c1:0xbfd9f2,c2:0xffffff,geo:shared.ball,gs:.28}); var b=bursts[bursts.length-1]; b.dur=1.5; b.ring.visible=false; b.flash.visible=false; b.noRing=true;
+  [[shared.ball,.6,-.6],[shared.ball,.44,.1],[shared.ball,.32,.7],[shared.hat,1,1.1],[shared.carrot,1,.7]].forEach(function(q,i){
+    var m=new THREE.Mesh(q[0],i<3?new THREE.MeshStandardMaterial({color:lin(0xf6fbff),roughness:.75,transparent:true}):shared.snowmanM), d=state.playerX>o.x?-1:1; m.castShadow=true; m.position.set(0,q[2],0);
+    m.userData={ v:[d*(1.5+Math.random()*3)*(i%2?1:.6),4+i*1.1,-7-Math.random()*5], r:[Math.random()*14-7,Math.random()*14-7], s:q[1] }; if(i<3) b.mats.push(m.material); b.g.add(m); b.parts.push(m); });
+}
+function animItem(o,t){
+  var m=o.mesh.userData.item, p=o.mesh.userData.ph;
+  if(o.type==='heart'){ var b=(t*1.5+p)%1, k=Math.exp(-b*9)+.6*Math.exp(-Math.pow((b-.26)*11,2)); m.scale.setScalar(1+.26*k); m.rotation.y=Math.sin(t*1.6+p)*.55; m.position.y=1.35+Math.sin(t*2+p)*.1; }
+  else if(o.type==='klee'){ m.rotation.y=Math.sin(t*2+p)*.7; m.rotation.z=Math.sin(t*1.4+p)*.15; m.position.y=1.5+Math.sin(t*2.4+p)*.12; }
+  else if(o.type==='flake'){ m.rotation.z=t*1.2+p; m.rotation.y=Math.sin(t*1.5+p)*.6; m.position.y=Math.sin(t*2+p)*.12; }
+  else m.rotation.z=Math.sin(t*2.2+p)*.05;
+}
+function chime(L){ L.forEach(function(f,k){ setTimeout(function(){ beep(f,0.1,'triangle',0.05); },k*60); }); }
+function takeItem(o,dz){ // true = eingesammelt
+  var dx=Math.abs(state.playerX-o.x), pts=0; dz=Math.abs(dz);
+  if(o.type==='flake'){ if(!state.airborne||dz>1.6||dx>1.8||Math.abs(state.playerY-o.y)>1.7) return false; var f=FLAKES[o.ci]; pts=f.p; starBurst(o.x,o.y+1.2,o.z,{c1:f.c,c2:f.l,geo:shared.flake,gs:1.1}); chime([1320,1760]); spawnFloat('❄ '+f.n+' +'+pts,'bonus'); }
+  else if(dz>1.4||dx>1.5||state.playerY>2.4) return false;
+  else if(o.type==='heart'){ pts=HEART_PTS; starBurst(o.x,1.35,o.z,{c1:0xf0102e,c2:0xff6b81,geo:shared.heart,gs:.9}); chime([880,1175,1568,2093]); spawnFloat('♥ HERZ +'+pts,'bonus'); }
+  else if(o.type==='klee'){ starBurst(o.x,1.5,o.z,{c1:0x0c8a42,c2:0x4ade80,geo:shared.klee,gs:.8}); chime([660,880,1320]); if(state.lives<state.maxLives){ state.lives++; spawnFloat('🍀 +1 LEBEN','heal'); } else { pts=KLEE_PTS; spawnFloat('🍀 LEBEN VOLL +'+pts,'heal'); } }
+  else { pts=SNOWMAN_PTS; kickSnowman(o); emitSpray(o.x,.8,5.6,50,3,5,0,1.5); whump(.8,1500,.35); shake=Math.max(shake,.4); spawnFloat('⛄ KICK +'+pts,'bonus'); }
+  state.score+=pts; return true;
 }
 function makeStar(){ var g=new THREE.Group(), s=mesh(shared.star,shared.gold,0,1.25,0); g.add(s); g.userData.spin=s; return g; }
 function makeBump(){
@@ -1023,9 +1102,9 @@ function updateFade(dt){
 }
 function levelDone(){ // fließend: Die Fahrt läuft weiter, nur Anzeige und Stimmung wechseln
   state.level++; if(state.level>unlocked){ unlocked=state.level; save('sb3d.snow.level',unlocked); }
-  state.lives=state.maxLives; state.lvScore=state.score; state.lvGates=0; state.lvTricks=0; state.gateTime0=state.time; state.missed=0;
+  state.lives=state.maxLives; state.lvScore=state.score; state.lvGates=0; state.lvTricks=0; state.gateTime0=state.time; state.missed=0; state.missTotal=0;
   var a=moodState(); applyMood(); fade={a:a,b:moodState(),t:0}; updateFade(0);
-  lvFlash=2.2; document.getElementById('hudLevelBox').classList.add('done'); document.getElementById('hudDone').textContent='✓ Glückwunsch! Level '+state.level+': '+levelName(state.level);
+  lvFlash=1.6; document.getElementById('hudLevelBox').classList.add('done'); document.getElementById('hudDone').textContent='✓ Glückwunsch! Level '+state.level+': '+levelName(state.level);
   syncMenus(); updateHUD(); [660,990].forEach(function(f,i){ setTimeout(function(){ beep(f,0.12,'sine',0.045); },i*90); });
 }
 function showUi(){ shell.classList.remove('ui-hidden'); document.body.classList.remove('ui-hidden'); clearTimeout(uiTimer); }
@@ -1243,15 +1322,16 @@ var RIDER_LEG=[[0,0.17],[0.12,0.205],[0.3,0.188],[0.5,0.152],[0.66,0.155],[0.85,
 
 function spawnObstacle(){
   var roll=Math.random(), mx=mood.mix, c1=mx[0], c2=c1+mx[1], c3=c2+mx[2], c4=c3+mx[3]; var x=rand(-TRACK+2, TRACK-2); var z=-125;
-  if(roll<c1){ var bump={type:'bump', mesh:makeBump(), x:rand(-TRACK+3.5,TRACK-3.5), z:z, used:false}; bump.mesh.position.set(bump.x,0,z); scene.add(bump.mesh); obstacles.push(bump); }
+  if(roll<c1){ var bump={type:'bump', mesh:makeBump(), x:rand(-TRACK+3.5,TRACK-3.5), z:z, used:false}; bump.mesh.position.set(bump.x,0,z); scene.add(bump.mesh); obstacles.push(bump); if(Math.random()<.65) spawnFlakeArc(bump.x,z); }
   else if(roll<c2){ var o1={type:'tree', mesh:makeTree(), x:x, z:z, r:1.2}; o1.mesh.position.set(x,0,z); scene.add(o1.mesh); obstacles.push(o1); }
   else if(roll<c3){ var o2={type:'rock', mesh:makeRock(), x:x, z:z, r:1.1}; o2.mesh.position.set(x,0,z); scene.add(o2.mesh); obstacles.push(o2); }
   else if(roll<c4){ var gx=rand(-TRACK+4, TRACK-4); if(state.mode==='playing'){ var reach=2.5+6.5*(state.time-state.gateT); gx=clamp(gx,state.gateX-reach,state.gateX+reach); state.gateX=gx; state.gateT=state.time; } // vom vorigen Tor aus immer erreichbar
     var o3={type:'gate', mesh:makeGate(), x:gx, z:z, half:3.4, scored:false}; o3.mesh.position.set(gx,0,z); scene.add(o3.mesh); obstacles.push(o3); }
-  else { var o4={type:'star', mesh:makeStar(), x:x, z:z, taken:false}; o4.mesh.position.set(x,0,z); scene.add(o4.mesh); obstacles.push(o4); }
+  else spawnItem(x,z);
+  if(Math.random()<.16) spawnItem(rand(-TRACK+2,TRACK-2),z-7); // zusätzliche Items zwischen den Hindernissen
 }
 
-function resetGame(){ resetSwipe(); fade=null; lvFlash=0.001; state.missed=0; state.landT=0; state.gateX=0; state.gateT=0; state.maxLives=diff().lives; state.bumpJump=false; state.score=0; state.dist=0; state.lives=state.maxLives; state.bonusPts=0; state.tricks=0; state.speed=0; state.baseSpeed=14; state.time=0; state.playerX=0; state.velX=0; state.playerY=0; state.velY=0; state.airborne=false; state.invuln=0; state.spawnT=0.6; state.rotX=0; state.rotY=0; state.trickRotX=0; state.trickRotY=0; state.trickVelX=0; state.trickVelY=0; state.grabKind=''; padInput.spin=0; padInput.flip=0; padInput.grab=''; shell.classList.remove('airborne'); obstacles.forEach(function(o){ scene.remove(o.mesh); }); obstacles=[]; trD.length=0; spD.forEach(function(p){ p.life=0; }); shake=0; state.carve=0; state.airT=0; state.grabHold=''; if(rig){ rig.sw=0; rig.swAng=0; rig.land=0; } if(player){ player.visible=true; player.position.set(0,0,6); if(riderGroup) riderGroup.rotation.set(0,0,0); } startLevel(); updateHUD(); }
+function resetGame(){ resetSwipe(); fade=null; lvFlash=0.001; state.missed=0; state.missTotal=0; state.landT=0; state.gateX=0; state.gateT=0; state.maxLives=diff().lives; state.bumpJump=false; state.score=0; state.dist=0; state.lives=state.maxLives; state.bonusPts=0; state.tricks=0; state.speed=0; state.baseSpeed=14; state.time=0; state.playerX=0; state.velX=0; state.playerY=0; state.velY=0; state.airborne=false; state.invuln=0; state.spawnT=0.6; state.rotX=0; state.rotY=0; state.trickRotX=0; state.trickRotY=0; state.trickVelX=0; state.trickVelY=0; state.grabKind=''; padInput.spin=0; padInput.flip=0; padInput.grab=''; shell.classList.remove('airborne'); obstacles.forEach(function(o){ scene.remove(o.mesh); }); obstacles=[]; trD.length=0; spD.forEach(function(p){ p.life=0; }); shake=0; state.carve=0; state.airT=0; state.grabHold=''; if(rig){ rig.sw=0; rig.swAng=0; rig.land=0; } if(player){ player.visible=true; player.position.set(0,0,6); if(riderGroup) riderGroup.rotation.set(0,0,0); } startLevel(); updateHUD(); }
 function startGame(){ if(!scene) return; tilt.calibrated=false; /* Haltung beim Start = Mitte */ initAudio(); restartIn=0; levelDirty=false; resetGame(); state.mode='playing'; startOverlay.hidden=true; overOverlay.hidden=true; shell.classList.remove('menu'); camPos.set(0,4,13.2); camLook.set(0,1.2,-12); camera.fov=state.baseFov; btnPause.disabled=false; btnPause.textContent='Pause'; setStatus('Los geht\u2019s! <strong>Neigen zum Lenken</strong>, über einen <strong>Bump</strong> fahren zum Springen – in der Luft neigen oder <strong>Trick-Tasten</strong> nutzen!'); pokeUI(); }
 function syncPause(){ // Pausenmenü zeigen, solange pausiert und die Einstellungen zu sind
   var on=state.mode==='paused'&&settingsPanel.hidden; document.getElementById('pauseOverlay').hidden=!on; document.getElementById('btnPauseGame').hidden=state.mode!=='playing';
@@ -1307,8 +1387,11 @@ function airSpin(inp,vel,rot,step,dt){ // Neigung -> Drehgeschwindigkeit in rad/
   return vel+(want-vel)*Math.min(1,dt*11);
 }
 function missGate(){
-  state.missed++; beep(220,0.22,'triangle',0.07);
+  state.missed++; state.missTotal++; var lost=state.missTotal%2===0; // je zwei ausgelassene Tore ein Leben
+  if(lost) state.lives--; beep(220,0.22,'triangle',0.07);
   if(state.missed>diff().miss){ showTrick('⛩️ ZU VIELE TORE VERPASST'); gameOver('Du hast '+state.missed+' Tore nacheinander ausgelassen.'); return; }
+  if(state.lives<=0){ showTrick('💔 KEIN LEBEN MEHR'); gameOver('Je zwei ausgelassene Tore kosten ein Leben, das letzte ist jetzt weg.'); return; }
+  if(lost){ spawnFloat('💔 −1 LEBEN','bonus'); shake=Math.max(shake,.5); }
   var last=state.missed===diff().miss; showTrick('⛩️ TOR VERPASST '+state.missed+'/'+diff().miss);
   setStatus(last?'<strong>Letzte Chance!</strong> Das nächste Tor musst du durchfahren oder überspringen, sonst ist Ende.':'<strong>Tor verpasst!</strong> '+state.missed+' von '+diff().miss+' erlaubten Auslassern in Folge. Ein durchfahrenes Tor setzt den Zähler zurück.');
 }
@@ -1361,9 +1444,9 @@ function update(dt){
     if(state.airT<0.5 && Math.random()<dt*40) emitSpray(state.playerX, state.playerY, 6.4, 1, 0.5, 0.6);
     // Fortschritt der Drehung im Flug-Badge anzeigen
     var fp=Math.abs(state.trickRotX)/(Math.PI*2), sp=Math.abs(state.trickRotY)/(Math.PI*2);
-    if(state.grabKind && state.grabTime>0.15){ airBadge.textContent='✋ '+state.grabKind+' GRAB – HALTEN!'; }
-    else if(fp>0.08||sp>0.08){ airBadge.textContent='✦ '+(state.trickRotX>=0?'FRONTFLIP':'BACKFLIP')+' '+Math.round((fp%1)*100)+'% · SPIN '+Math.round((sp%1)*100)+'% – gerade halten stoppt'; }
-    else { airBadge.textContent='✦ IN DER LUFT – NEIGEN ODER TRICK-TASTEN NUTZEN!'; }
+    if(state.grabKind && state.grabTime>0.15){ airBadge.textContent='✋ '+state.grabKind+' GRAB'; }
+    else if(fp>0.08||sp>0.08){ airBadge.textContent=(fp>sp?(state.trickRotX>=0?'FRONTFLIP ':'BACKFLIP ')+Math.round(fp*100):'SPIN '+Math.round(sp*360))+(fp>sp?' %':'°'); }
+    else { airBadge.textContent=''; }
     if(state.playerY<=0){ state.playerY=0; state.velY=0; state.airborne=false; state.trickVelX=0; state.trickVelY=0; shell.classList.remove('airborne'); var im=clamp(state.airT,0.4,1.3); emitSpray(state.playerX, 0, 6, Math.round(44*im), 2.6, 3.4*im, 0, 1.4); whump(0.75*im,700,0.35); shake=Math.max(shake,0.35*im); evaluateLanding(); }
   } else {
     state.carve+=(clamp(state.velX/12,-1,1)*0.75+s*0.25-state.carve)*Math.min(1,dt*9);
@@ -1387,6 +1470,7 @@ function update(dt){
     var o=obstacles[i]; o.z+=state.speed*dt; o.mesh.position.z=o.z;
     if(o.type==='star' && o.mesh.userData.spin) o.mesh.userData.spin.rotation.y+=dt*3;
     var dz=o.z-6;
+    if(o.mesh.userData.item){ animItem(o,state.time); if(takeItem(o,dz)){ scene.remove(o.mesh); obstacles.splice(i,1); continue; } }
     // bump launch
     if(o.type==='bump' && !o.used && Math.abs(dz)<1.4 && Math.abs(state.playerX-o.x)<2.4 && !state.airborne){
       o.used=true; state.bumpJump=true; state.score+=10; showTrick('⛰️ BUMP! +10'); doJump(true); setStatus('<strong>Bump getroffen!</strong> Du fliegst – jetzt <strong>vor/zurück oder seitlich neigen</strong> für einen Trick!');
@@ -1450,7 +1534,7 @@ function animate(){
 if(/[?&]debug\b/.test(location.search)){ // Testhilfen, nur mit ?debug in der Adresse
   window.advanceTime=function(ms){ manualTime=true; for(var i=0,n=Math.max(1,Math.round(ms/16.667));i<n;i++) frame(1/60); renderer.render(scene,camera); };
   window.snowDebug={state:state, wind:wind, tilt:tilt, rig:function(){ return rig; }, pivot:function(){ return riderGroup; }, obstacles:function(){ return obstacles; }, info:function(){ return renderer.info; }, audio:function(){ return snd&&{ctx:audioCtx,snd:snd,master:master}; }, clear:function(){ obstacles.forEach(function(o){ scene.remove(o.mesh); }); obstacles.length=0; }, live:function(){ manualTime=false; },
-    put:function(type,x,z){ var o={type:type,x:x,z:z}; o.mesh={tree:makeTree,rock:makeRock,bump:makeBump,gate:makeGate,star:makeStar}[type](); if(type==='tree') o.r=1.2; if(type==='rock') o.r=1.1; if(type==='gate') o.half=3.4; o.mesh.position.set(x,0,z); scene.add(o.mesh); obstacles.push(o); }};
+    put:function(type,x,z,y,ci){ if(/flake|heart|klee|snowman/.test(type)){ var it=addItem(type,x,z,y); if(ci!==undefined&&type==='flake'){ it.ci=ci; it.mesh.userData.item.material=FLAKES[ci].m; } return; } var o={type:type,x:x,z:z}; o.mesh={tree:makeTree,rock:makeRock,bump:makeBump,gate:makeGate,star:makeStar}[type](); if(type==='tree') o.r=1.2; if(type==='rock') o.r=1.1; if(type==='gate') o.half=3.4; o.mesh.position.set(x,0,z); scene.add(o.mesh); obstacles.push(o); }};
 }
 
 // Auto-Start: Fullscreen + Neigung + Spiel in einem Schritt
@@ -1464,6 +1548,13 @@ function autoStartFullscreenTilt(){
 document.getElementById('btnStart').addEventListener('click', autoStartFullscreenTilt);
 document.getElementById('btnAgain').addEventListener('click', startGame);
 document.getElementById('btnRestart').addEventListener('click', startGame);
+// Offene Tabs laden eine neue Version selbst, aber nie während einer Fahrt
+var pageTag='';
+function checkUpdate(){
+  if(location.protocol==='file:') return;
+  fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(r){ var t=r.ok&&r.headers.get('etag'); if(!t) return; t=t.replace(/^W\//,''); if(!pageTag) pageTag=t; else if(t!==pageTag&&state.mode==='idle'&&settingsPanel.hidden) location.reload(); }).catch(function(){});
+}
+window.addEventListener('load',checkUpdate); document.addEventListener('visibilitychange',function(){ if(!document.hidden) checkUpdate(); }); setInterval(function(){ if(!document.hidden&&state.mode==='idle') checkUpdate(); },60000);
 document.getElementById('btnPauseGame').addEventListener('click', function(e){ e.stopPropagation(); if(state.mode==='playing') pauseGame(); });
 document.getElementById('btnResume').addEventListener('click', pauseGame);
 document.getElementById('btnPauseRestart').addEventListener('click', startGame);

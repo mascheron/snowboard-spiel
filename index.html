@@ -391,7 +391,7 @@
         <li><span class="num">1</span><div><b>Links / Rechts neigen = Carven</b><span>Gamma-Winkel deines Handys. Leicht neigen für sanfte Kurven, stark neigen für enge Carves. Der Fahrer lehnt sich sichtbar in die Kurve, Schnee spritzt auf.</span></div></li>
         <li><span class="num">2</span><div><b>Bumps = Deine Sprungschanzen</b><span>Überall auf der Piste stehen jetzt Schneehügel (Bumps) mit zwei orangefarbenen Fahnen. Triffst du einen mit Tempo, wirst du in die Luft katapultiert – je schneller, desto höher. Ohne Bump geht Springen auch mit Button / Leertaste, aber Bumps geben Extra-Höhe und +10 Punkte.</span></div></li>
         <li><span class="num">3</span><div><b>Vor / Zurück neigen = Tempo, Bremsen & Tricks</b><span>Auf dem Boden bremst du sanft, wenn du nach vorn neigst. Nach hinten neigen macht schneller. Sobald du fliegst, bestimmt der Neigungswinkel das Dreh-Tempo: leicht neigen dreht langsam, stark neigen schnell. Hältst du das Handy gerade, stoppt die Drehung und der Fahrer richtet sich zur Landung aus. Seitliches Neigen lenkt zugleich die Flugrichtung. Alternativ nimmst du die <strong>Trick-Tasten</strong>, die in der Luft einblenden: Spin L/R, Backflip, Frontflip, Grab und Method – wie die Trick-Buttons in SSX oder Steep, antippen und halten. Eine Landehilfe zieht die Drehung kurz vor dem Aufsetzen auf die volle Umdrehung, und das Flug-Badge zeigt dir den Fortschritt in Prozent.</span></div></li>
-        <li><span class="num">4</span><div><b>Fullscreen spielen – hoch oder quer</b><span>Mit dem Fullscreen-Button (oder „Losfahren“) füllt das Spiel den ganzen Bildschirm – ohne Browserleiste, wie eine echte App. Neu: Du kannst im <strong>Hoch- oder Querformat</strong> spielen und das Handy sogar während der Fahrt drehen – Spielfeld, Kamera und Neigungssteuerung passen sich automatisch an.</span></div></li>
+        <li><span class="num">4</span><div><b>Fullscreen spielen – hoch oder quer</b><span>Mit dem Fullscreen-Button (oder „Losfahren“) füllt das Spiel den ganzen Bildschirm – ohne Browserleiste, wie eine echte App. Neu: Du kannst im <strong>Hoch- oder Querformat</strong> spielen und das Handy sogar während der Fahrt drehen – Spielfeld, Kamera und Neigungssteuerung passen sich automatisch an. Beim Drehen fährt der Fahrer kurz geradeaus, danach gilt deine neue Haltung als Mitte.</span></div></li>
         <li><span class="num">5</span><div><b>Perspektiven per Augen-Button 👁</b><span>Unten rechts sitzt der Augen-Button. Jeder Tipp wechselt die Kamera wie in SSX oder Steep: <strong>Verfolger</strong> (klassisch von hinten), <strong>Nah dran</strong> (tief und dicht am Fahrer), <strong>Helm-Kamera</strong> (Ich-Perspektive – du siehst Board und Piste wie der Fahrer), <strong>Seite</strong> (fährt neben dir her, perfekt für Trick-Videos) und <strong>Front</strong> (Kamera fährt vor dir und filmt dich an). Am Desktop geht das auch mit <kbd>C</kbd>.</span></div></li>
         <li><span class="num">6</span><div><b>Pause und ausgeblendete Buttons</b><span>Sobald du fährst, verschwinden alle Buttons nach wenigen Sekunden, damit die Bergwelt frei sichtbar ist. Nur die Pausetaste unten links bleibt sichtbar. Ein Tipp auf den Bildschirm holt alle anderen zurück. Die Trick-Tasten leuchten hell auf, sobald du in der Luft bist.</span></div></li>
         <li><span class="num">7</span><div><b>Tore, Levels und Schwierigkeit</b><span>Ein Level ist geschafft, sobald du die nötigen Punkte, Tore oder Schanzensprünge erreichst. Eines davon genügt. Auf „Normal“ darfst du höchstens 3 Tore nacheinander auslassen, beim vierten ist Schluss. Tore, die du überspringst, zählen nicht als verpasst. Nach einem Game over geht es im erreichten Level weiter. Die Schwierigkeit wählst du auf dem Startbildschirm oder in den Einstellungen.</span></div></li>
@@ -1462,20 +1462,35 @@ window.addEventListener('keydown', function(e){ if(['ArrowLeft','ArrowRight','Ar
 
 // Tilt
 function calibrateTilt(){ tilt.baseRoll=tilt.roll; tilt.basePitch=tilt.pitch; tilt.steerX=0; tilt.fb=0; tilt.calibrated=true; }
-window.addEventListener('orientationchange', function(){ setTimeout(function(){ tilt.calibrated=false; },350); });
+// Hoch-/Querformat: Beim Drehen ruht die Neigung, bis das Handy wieder still liegt. Danach gilt die neue Haltung als Mitte.
+var rot={ angle:null, flip:0, since:0, still:0, roll:0, pitch:0 };
+function screenAngle(){ return ((screen.orientation&&typeof screen.orientation.angle==='number'?screen.orientation.angle:(window.orientation||0))+360)%360; }
+function settleRotation(sy,now){
+  tilt.steerX=0; tilt.fb=0;
+  if(Math.abs(tilt.roll-rot.roll)>1.5||Math.abs(tilt.pitch-rot.pitch)>1.5) rot.still=now;
+  rot.roll=tilt.roll; rot.pitch=tilt.pitch;
+  if(now-rot.since<250||(now-rot.still<200&&now-rot.since<1500)) return;
+  if(rot.angle%180!==0&&sy<-0.25&&!rot.flip){ rot.flip=180; rot.still=now; return; } // Gerät meldet den Winkel seitenverkehrt
+  calibrateTilt(); tilt.baseRoll=0; rot.since=0;
+  if(state.mode==='playing') showTrick((rot.angle%180?'QUERFORMAT':'HOCHFORMAT')+' · STEUERUNG ANGEPASST');
+}
 function handleOrientation(e){
   if(e.gamma===null && e.beta===null) return;
   tilt.seen=true; tilt.gamma=e.gamma||0; tilt.beta=(e.beta===null?42:e.beta);
   // Lage über die Schwerkraft bestimmen: gilt im Hoch- und Querformat gleich und kippt auch bei steiler Haltung nicht um
   var D=Math.PI/180, b=tilt.beta*D, g=tilt.gamma*D, ux=-Math.cos(b)*Math.sin(g), uy=Math.sin(b), uz=Math.cos(b)*Math.cos(g);
-  var a=(screen.orientation&&typeof screen.orientation.angle==='number'?screen.orientation.angle:(window.orientation||0))*D;
+  var sa=screenAngle(), now=performance.now();
+  if(rot.angle===null) rot.angle=sa; else if(rot.angle!==sa){ rot.angle=sa; rot.flip=0; rot.since=rot.still=now; }
+  var a=(sa+rot.flip)*D;
   var sx=ux*Math.cos(a)-uy*Math.sin(a), sy=ux*Math.sin(a)+uy*Math.cos(a);
   tilt.roll=Math.asin(clamp(-sx,-1,1))/D;   // + = rechte Bildschirmkante tiefer
   tilt.pitch=Math.atan2(sy,uz)/D;           // 0 = flach, 90 = senkrecht
+  if(rot.since){ settleRotation(sy,now); return; }
   if(!tilt.calibrated) calibrateTilt();
   var dp=tilt.basePitch-tilt.pitch; if(dp>180) dp-=360; if(dp<-180) dp+=360;
   var rawSteer=clamp((tilt.roll-tilt.baseRoll)*settings.sens/16,-1,1), rawFB=clamp(dp*settings.sens/18,-1,1); // + = Oberkante nach vorn gekippt
   // Totzone gegen Handzittern + Tiefpass-Glättung: ruhige, präzise Steuerung statt Wackeln
+  if(Math.abs(tilt.roll-tilt.baseRoll)>50){ rawSteer=0; rawFB=0; } // Handy wird gerade gedreht
   if(Math.abs(rawSteer)<0.07) rawSteer=0;
   if(Math.abs(rawFB)<0.07) rawFB=0;
   tilt.steerX += (rawSteer - tilt.steerX)*0.45;

@@ -63,6 +63,8 @@
   .hud .stat small{ display:block; font-size:.62rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#9fc6e8; }
   .hud .lives{ margin-left:auto; font-size:1.05rem; letter-spacing:2px; color:#3ce36b; }
   .hud .bonus-stat{ color:#ffd23f; }
+  .hud .gate-stat.warn{ background:#b3261e; }
+  .hud .gate-stat.warn small{ color:#fff; }
   /* Schwebende Punkte-Texte für Heilung & Trick-Bonus */
   .float-layer{ position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:6; }
   .float-txt{ position:absolute; left:50%; top:34%; transform:translateX(-50%); font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:clamp(1.35rem,4.2vw,2.3rem); white-space:nowrap; text-shadow:0 2px 10px rgba(6,24,42,.55); animation:floatUp 1.5s ease-out forwards; }
@@ -175,34 +177,56 @@
     #game3d{ aspect-ratio:16/8; }
     .game-shell:fullscreen #game3d{ aspect-ratio:auto; }
   }
+  /* Startbildschirm: Spielwahl, Level, Schwierigkeit und ein großer Startknopf über der laufenden Szene */
+  .game-shell .start{ padding:0; display:block; text-align:left; overflow-y:auto; touch-action:pan-y; color:#fff; background:linear-gradient(180deg,rgba(4,18,34,.62) 0%,rgba(4,18,34,.10) 34%,rgba(4,18,34,.12) 48%,rgba(4,18,34,.80) 100%); }
+  .game-shell .start[hidden]{ display:none; }
+  .su{ min-height:100%; display:flex; flex-direction:column; gap:14px; max-width:1180px; margin:0 auto; padding:max(20px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left)); }
+  .su-top{ display:flex; flex-direction:column; gap:14px; }
+  .su h1{ font-size:clamp(2.3rem,7vw,4.4rem); color:#fff; text-shadow:0 2px 18px rgba(4,18,34,.45); }
+  .su-games{ display:grid; grid-template-columns:1fr 1fr; gap:10px; max-width:460px; }
+  .su-game{ display:flex; align-items:center; gap:10px; min-height:64px; padding:10px 14px; border-radius:18px; font-weight:800; font-size:1.05rem; line-height:1.15; color:#fff; text-decoration:none; background:rgba(6,24,42,.62); border:2px solid rgba(255,255,255,.28); transition:background .2s,border-color .2s,transform .15s; }
+  .su-game svg{ width:34px; height:34px; flex:none; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; }
+  .su-game small{ display:block; font-weight:600; font-size:.75rem; opacity:.85; }
+  a.su-game:hover{ background:rgba(6,24,42,.85); border-color:#fff; } a.su-game:active{ transform:scale(.97); }
+  .su-game[aria-current]{ background:#fff; color:#0b2a4a; border-color:#fff; }
+  .su-bottom{ margin-top:auto; display:flex; flex-direction:column; gap:12px; max-width:460px; width:100%; }
+  .stepper{ display:grid; grid-template-columns:48px 1fr 48px; align-items:center; background:rgba(6,24,42,.72); border-radius:18px; padding:6px; text-align:center; color:#fff; }
+  .stepper button{ width:48px; height:48px; border:0; border-radius:13px; background:rgba(255,255,255,.14); color:inherit; font-family:inherit; font-weight:800; font-size:1.8rem; line-height:1; cursor:pointer; }
+  .stepper button:disabled{ opacity:.3; cursor:default; }
+  .stepper b{ display:block; font-size:1.05rem; line-height:1.25; } .stepper small{ display:block; font-size:.78rem; opacity:.88; line-height:1.3; }
+  .seg{ display:grid; grid-template-columns:repeat(4,1fr); gap:4px; background:rgba(6,24,42,.72); border-radius:16px; padding:5px; }
+  .seg button{ min-height:44px; border:0; border-radius:12px; background:transparent; color:#fff; font:inherit; font-weight:800; font-size:clamp(.74rem,3.1vw,.9rem); padding:4px 2px; cursor:pointer; }
+  .seg button[aria-pressed="true"]{ background:#fff; color:#0b2a4a; }
+  .su-go{ min-height:66px; border:0; border-radius:20px; background:var(--accent); color:#fff; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.55rem; cursor:pointer; box-shadow:0 10px 30px rgba(255,90,31,.38); transition:transform .15s; }
+  .su-go:active{ transform:scale(.98); }
+  .su-links{ display:flex; justify-content:center; gap:22px; } .su-links button,.su-links a{ background:none; border:0; min-height:40px; display:inline-flex; align-items:center; color:#fff; font:inherit; font-weight:700; font-size:.92rem; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+  .su-help{ background:rgba(6,24,42,.92); border-radius:18px; padding:14px 16px; font-size:.92rem; line-height:1.5; } .su-help[hidden]{ display:none; } .su-help ul{ margin:0; padding-left:18px; } .su-help .ios-hint{ color:var(--ink); }
+  .su button:focus-visible,.su a:focus-visible,.settings-panel :focus-visible{ outline:3px solid #ffd23f; outline-offset:2px; }
+  .settings-panel .stepper,.settings-panel .seg{ background:var(--surface2); color:var(--ink); margin-top:6px; border:1.5px solid var(--line); } .settings-panel .stepper button{ background:var(--line); }
+  .settings-panel .seg button{ color:var(--ink); font-size:.76rem; } .settings-panel .seg button[aria-pressed="true"]{ background:var(--navy); color:#fff; }
+  .settings-panel .su-games{ margin-top:6px; gap:8px; } .settings-panel .su-game{ min-height:52px; padding:6px 10px; font-size:.9rem; background:var(--surface2); color:var(--ink); border-color:var(--line); } .settings-panel .su-game svg{ width:26px; height:26px; } .settings-panel .su-game[aria-current]{ background:var(--navy); color:#fff; border-color:var(--navy); }
+  @media (orientation:landscape) and (max-height:560px){ .su{ flex-direction:row; gap:24px; padding-top:14px; padding-bottom:12px; } .su-top,.su-bottom{ flex:1; max-width:none; } .su-bottom{ gap:8px; margin-top:0; justify-content:flex-end; } .su-go{ min-height:54px; font-size:1.3rem; } .su h1{ font-size:2.3rem; white-space:nowrap; } .su-games{ grid-template-columns:1fr; max-width:230px; } .su-game{ min-height:56px; } }
+  .pause-btn{ left:64px; width:48px; height:48px; min-height:48px; bottom:10px; display:flex; align-items:center; justify-content:center; padding:0; } .game-shell.ui-hidden .pause-btn{ opacity:.8 !important; pointer-events:auto !important; }
+  .game-shell .fs-hint{ left:124px; } @media(max-width:560px){ .game-shell .fs-hint{ display:none; } }
+  #pauseOverlay .btn.primary,#overOverlay .btn.primary,#levelOverlay .btn.primary{ width:100%; min-height:58px; font-size:1.1rem; margin-bottom:10px; } .settings-panel{ z-index:12; }
+  .lv-next{ background:var(--surface2); border:1.5px solid var(--line); border-radius:14px; padding:10px 14px; margin:0 0 14px; } .lv-next small,.lv-next span{ display:block; color:var(--muted); font-size:.9rem; } .lv-next b{ font-size:1.2rem; }
+  .over-row{ display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
+  .hud .level{ flex-basis:100%; display:flex; } .hud .level div{ position:relative; overflow:hidden; background:rgba(6,24,42,.82); color:#fff; border-radius:12px; padding:6px 12px 10px; font-size:.8rem; font-weight:700; line-height:1.3; } .hud .level b{ color:#ffd23f; } .hud .level i{ position:absolute; left:0; bottom:0; height:4px; background:#ffd23f; width:0; transition:width .3s; }
+  body{ overflow-x:clip; } .wrap{ padding-top:0; }
+  .game-shell{ width:100vw; margin-left:calc(50% - 50vw); height:100vh; height:100svh; border-radius:0; border:0; } .game-shell #game3d{ height:100%; aspect-ratio:auto !important; }
+  .game-shell .settings-panel{ max-height:calc(100% - 76px); overflow-y:auto; touch-action:pan-y; width:min(360px,calc(100% - 24px)); } .game-shell.menu .settings-panel{ max-height:calc(100% - 24px); }
+  .game-shell.menu .hud,.game-shell.menu .trick-pad,.game-shell.menu .fs-hint,.game-shell.menu .cam-btn,.game-shell.menu .settings-btn{ display:none; } .game-shell.menu .settings-panel{ bottom:12px; z-index:11; }
   @media(max-width:640px){
-    .overlay{ padding:10px; align-items:flex-start; overflow-y:auto; }
+    .overlay{ padding:10px; overflow-y:auto; }
     .overlay .panel{ padding:14px; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <h1>Snowboard <span>3D</span></h1>
-    <p class="lede">Jetzt mit <strong>echter Bergwelt</strong> – Felsgrate, verschneite Tannen und gewalzte Piste –, dazu <strong>Schneefall</strong>, <strong>Windgeräuschen</strong>, einem <strong>realistischeren Fahrer</strong> und <strong>5 Kamera-Perspektiven</strong> per 👁-Button (Verfolger, Nah, Helm-Kamera, Seite, Front). Dazu <strong>eigene Trick-Tasten</strong> für Flips, Spins und Grabs wie in SSX &amp; Steep. Steuerung weiter per <strong>Handy-Neigung</strong>: links/rechts carven, <strong>vorneigen = beschleunigen</strong>, <strong>zurückneigen = bremsen</strong>, in der Luft neigen für Tricks. Über die <strong>Bumps</strong> springst du hoch hinaus. Buttons <strong>blenden im Spiel automatisch aus</strong>, und gespielt wird im <strong>Hoch- oder Querformat</strong> – wie du willst. Neu: <strong>grüne Heilpunkte</strong> – jeden Baum oder Eisklotz, den du überfährst, gibt <strong>+1 Heilpunkt</strong> zurück (Start &amp; Maximum: 5), und jeder sauber gelandete Trick wirft einen <strong>goldenen Extra-Bonus</strong> als schwebenden Punkte-Text ab.</p>
-    <div class="chips">
-      <span class="chip hot">🏔️ Echte Bergwelt</span>
-      <span class="chip orange">❄️ Schneefall &amp; Wind</span>
-      <span class="chip">👁 5 Perspektiven</span>
-      <span class="chip teal">🎮 Eigene Trick-Tasten</span>
-      <span class="chip teal">💚 Heilpunkte: 5</span>
-      <span class="chip orange">⭐ Trick-Bonus +50 %</span>
-      <span class="chip">📱 Neigung steuert</span>
-      <span class="chip">⛰️ Bumps zum Springen</span>
-      <span class="chip">↕ Hoch- & Querformat</span>
-      <span class="chip hot">⛶ Auto-Fullscreen + Neigung</span>
-      <span class="chip teal">⚙️ Einstellungen-Button</span>
-    </div>
-  </header>
 
   <main>
-    <div class="game-shell" id="shell">
+    <div class="game-shell menu" id="shell">
       <div id="game3d" aria-label="3D Snowboard Spiel"></div>
       <div class="hud">
         <div class="stat"><small>Punkte</small><span id="hudScore">0</span></div>
@@ -210,7 +234,9 @@
         <div class="stat"><small>Tempo</small><span id="hudSpeed">0 km/h</span></div>
         <div class="stat"><small>Tricks</small><span id="hudTricks">0</span></div>
         <div class="stat bonus-stat"><small>Bonus</small><span id="hudBonus">0</span></div>
+        <div class="stat gate-stat" id="hudGateBox"><small>Tore verpasst</small><span id="hudGates">0/3</span></div>
         <div class="stat lives" id="hudLives"></div>
+        <div class="level"><div><b id="hudLevel"></b> <span id="hudGoal"></span><i id="hudBar"></i></div></div>
       </div>
       <div class="trick-toast" id="trickToast">BACKFLIP +150</div>
       <div class="float-layer" id="floatLayer"></div>
@@ -219,10 +245,20 @@
       <div class="cam-label" id="camLabel">📷 Verfolger-Kamera</div>
       <button class="cam-btn" id="btnCam" type="button" aria-label="Kamera-Perspektive wechseln" title="Perspektive wechseln">👁</button>
       <button class="cam-btn sound-btn" id="btnSound" type="button" aria-label="Ton ausschalten" title="Ton an/aus">🔊</button>
+      <button class="settings-btn pause-btn" id="btnPauseGame" type="button" aria-label="Pause" title="Pause (P)"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg></button>
       <button class="settings-btn" id="btnSettings" type="button" aria-label="Einstellungen öffnen" title="Einstellungen – alles an einem Ort">⚙️</button>
       <div class="settings-panel" id="settingsPanel" hidden role="dialog" aria-label="Einstellungen">
         <h3>⚙️ Einstellungen</h3>
-        <p>Alles an einem Ort: Fullscreen, Neigung, Kamera, Pause &amp; Neustart. Das Spiel startet automatisch im Fullscreen mit Neigung – hier kannst du jederzeit nachjustieren.</p>
+<nav class="su-games" aria-label="Spiel wählen">
+              <div class="su-game" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20l25 7M19 5.5a2.4 2.4 0 1 0 .1 0M17 11l-5 4 5 3-2 5M17 11l5 3 4-1M12 15l-4 6"/></svg><span>Snowboard<small>Piste &amp; Tricks</small></span></div>
+              <a class="su-game" href="flug.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 15L16 5l14 10-14-3zM16 12v9M9 13.500l7 7.500 7-7.500M9 23c5-3 10-3 14 0"/></svg><span>Fliegen<small>Glider &amp; Wingsuit</small></span></a>
+            </nav>
+        <label><span>Schwierigkeit</span></label>
+        <div class="seg" role="group" aria-label="Schwierigkeit"><button type="button" data-diff="leicht">Gemütlich</button><button type="button" data-diff="normal">Normal</button><button type="button" data-diff="schwer">Sportlich</button><button type="button" data-diff="extrem">Extrem</button></div>
+        <p id="diffInfo" style="margin:6px 0 0"></p>
+        <label><span>Level</span></label>
+        <div class="stepper" data-stepper role="group" aria-label="Level wählen"><button type="button" data-lv="-1" aria-label="Voriges Level">‹</button><div aria-live="polite"><b data-lvname>Level 1</b><small data-lvgoal></small></div><button type="button" data-lv="1" aria-label="Nächstes Level">›</button></div>
+        <label><span>Bedienung</span></label>
         <p class="fs-status" id="fsStatus">Fullscreen: wird geprüft …</p>
         <p class="ios-hint" id="iosHintSettings" hidden>🍎 <strong>iPhone-Hinweis:</strong> Für echtes Vollbild auf dem iPhone: <strong>Teilen → „Zum Home-Bildschirm“ hinzufügen</strong> und die App von dort starten (PWA-Standalone-Modus, Manifest <code>display: fullscreen</code> ist bereits gesetzt). In Safari selbst nutzt das Spiel den iOS-Ersatzmodus: Spielfläche über den ganzen Bildschirm (100dvh).</p>
         <div class="settings-grid">
@@ -233,14 +269,12 @@
           <button class="btn wide" id="setSound" type="button">🔊 Ton an</button>
           <button class="btn navy" id="setPause" type="button">⏸ Pause</button>
           <button class="btn" id="setRestart" type="button">↻ Neustart</button>
-          <button class="btn primary wide" id="setJump" type="button">Sprung / Bump-Boost ⤒</button>
-          <button class="btn primary wide" id="setAutoStart" type="button">▶ Fullscreen + Neigung starten</button>
         </div>
         <label><span>Neigungs-Empfindlichkeit</span><span id="sensVal">Normal</span></label>
         <input type="range" id="setSens" min="60" max="160" value="100" step="10" aria-label="Neigungs-Empfindlichkeit" />
         <label><span>Tempo</span><span id="speedVal">Normal</span></label>
         <input type="range" id="setSpeed" min="70" max="140" value="100" step="10" aria-label="Tempo" />
-        <button class="btn settings-close" id="setClose" type="button">Fertig – weiterfahren</button>
+        <button class="btn settings-close" id="setClose" type="button">Fertig</button>
       </div>
       <div class="trick-pad" id="trickPad" aria-label="Trick-Tasten">
         <div class="grp">
@@ -255,15 +289,41 @@
         </div>
       </div>
 
-      <div class="overlay" id="startOverlay">
+      <div class="overlay start" id="startOverlay">
+        <div class="su">
+          <div class="su-top">
+            <h1>Snowboard <span>3D</span></h1>
+            <nav class="su-games" aria-label="Spiel wählen">
+              <div class="su-game" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20l25 7M19 5.5a2.4 2.4 0 1 0 .1 0M17 11l-5 4 5 3-2 5M17 11l5 3 4-1M12 15l-4 6"/></svg><span>Snowboard<small>Piste &amp; Tricks</small></span></div>
+              <a class="su-game" href="flug.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 15L16 5l14 10-14-3zM16 12v9M9 13.500l7 7.500 7-7.500M9 23c5-3 10-3 14 0"/></svg><span>Fliegen<small>Glider &amp; Wingsuit</small></span></a>
+            </nav>
+          </div>
+          <div class="su-bottom">
+            <div class="su-help" id="startHelp" hidden><ul><li><b>Seitlich neigen</b> oder ← →: lenken, im Sprung drehen</li><li><b>Nach vorn neigen</b> oder ↓: sanft bremsen, im Sprung Frontflip</li><li><b>Nach hinten neigen</b> oder ↑: schneller, im Sprung Backflip</li><li><b>Tore durchfahren:</b> höchstens <span data-miss>3</span> in Folge auslassen. Im Sprung zählen sie nicht</li><li><b>Level schaffen:</b> eines der drei Ziele genügt</li></ul><p class="ios-hint" id="iosHintStart" hidden>Echtes Vollbild auf dem iPhone: Teilen → „Zum Home-Bildschirm“ und von dort starten.</p></div>
+            <div class="stepper" data-stepper role="group" aria-label="Level wählen"><button type="button" data-lv="-1" aria-label="Voriges Level">‹</button><div aria-live="polite"><b data-lvname>Level 1</b><small data-lvgoal></small></div><button type="button" data-lv="1" aria-label="Nächstes Level">›</button></div>
+            <div class="seg" role="group" aria-label="Schwierigkeit"><button type="button" data-diff="leicht">Gemütlich</button><button type="button" data-diff="normal">Normal</button><button type="button" data-diff="schwer">Sportlich</button><button type="button" data-diff="extrem">Extrem</button></div>
+            <button class="su-go" id="btnStart" type="button">Losfahren</button>
+            <div class="su-links"><button type="button" id="btnHelp" aria-expanded="false" aria-controls="startHelp">Steuerung</button><button type="button" id="btnStartSettings">Einstellungen</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="overlay" id="pauseOverlay" hidden>
         <div class="panel">
-          <h2>Bereit für die 3D-Abfahrt?</h2>
-          <p><strong>So steuerst du:</strong><br>📱 Handy <b>links/rechts neigen</b> = carven<br>📱 Auf dem Boden: <b>vorneigen = beschleunigen</b>, <b>zurückneigen = bremsen</b><br>📱 Über einen <b>Bump</b> fahren = Sprung<br>📱 In der Luft <b>vor/zurück neigen</b> = Flip · <b>links/rechts</b> = Spin · <b>gegenneigen = Drehung stoppen</b><br>🎮 In der Luft erscheinen <b>Trick-Tasten</b>: Spin L/R, Backflip, Frontflip, Grab &amp; Method – antippen und halten<br>👁 Mit dem <b>Augen-Button</b> wechselst du die Perspektive: Verfolger · Nah · Helm-Kamera · Seite · Front<br>↕ <b>Hoch- oder Querformat</b> – beides geht, auch im Fullscreen<br>💚 <b>Baum oder Eisklotz überfahren</b> = +1 grüner Heilpunkt (du startest mit 5, Maximum 5) – bei voller Anzeige gibt es stattdessen +25 Punkte<br>⭐ <b>Sauber gelandete Tricks</b> geben zusätzlich +50 % Extra-Bonus – goldene schwebende Texte zeigen ihn dir, ein eigener Bonus-Zähler läuft im HUD mit<br><br>Am Desktop: <kbd>←</kbd> <kbd>→</kbd> lenken, <kbd>↑</kbd> <kbd>↓</kbd> Flips &amp; Tempo, <kbd>Q</kbd>/<kbd>E</kbd> Spin, <kbd>G</kbd> Grab halten, <kbd>C</kbd> Kamera, <kbd>Leertaste</kbd> springen.</p>
-          <button class="btn primary" id="btnStart" type="button">▶ Fullscreen + Neigung starten</button>
-          <button class="btn teal" id="btnStartTilt" type="button">📱 Mit Neigung starten</button>
-          <button class="btn navy" id="btnStartFs" type="button">⛶ Fullscreen starten</button>
-          <p style="font-size:.82rem;">Startet automatisch im <strong>Fullscreen mit Neigung</strong> – ein Tipp genügt (Browser verlangen für Fullscreen/Sensor einmal deine Berührung). Alle weiteren Optionen findest du jederzeit über den kleinen <strong>⚙️-Button</strong> unten links im Spiel. Keine Kamera nötig.</p>
-          <p class="ios-hint" id="iosHintStart" hidden>🍎 <strong>iPhone:</strong> Safari unterstützt dort kein echtes Fullscreen für Spiele – das Spiel nutzt stattdessen den <strong>iOS-Ersatzmodus</strong> (Spielfläche füllt den Bildschirm, 100dvh). Für echtes Vollbild auf dem iPhone: <strong>Teilen → „Zum Home-Bildschirm“ hinzufügen</strong> und die App von dort starten (PWA-Standalone-Modus, Manifest <code>display: fullscreen</code> ist bereits gesetzt).</p>
+          <h2>Pause</h2>
+          <p id="pauseText"></p>
+          <button class="btn primary" id="btnResume" type="button">Weiterfahren</button>
+          <div class="over-row"><button class="btn" id="btnPauseRestart" type="button">Level neu starten</button><button class="btn" id="btnPauseSettings" type="button">Einstellungen</button><button class="btn" id="btnStop" type="button">Beenden</button></div>
+        </div>
+      </div>
+
+      <div class="overlay" id="levelOverlay" hidden>
+        <div class="panel" role="status">
+          <h2 id="lvTitle">Glückwunsch!</h2>
+          <div class="big-score" id="lvDone"></div>
+          <p id="lvText"></p>
+          <div class="lv-next"><small>Als Nächstes</small><b id="lvNext"></b><span id="lvGoals"></span></div>
+          <button class="btn primary" id="btnNextLevel" type="button">Weiter</button>
         </div>
       </div>
 
@@ -271,9 +331,10 @@
         <div class="panel">
           <h2>Abfahrt vorbei!</h2>
           <div class="big-score"><span id="finalScore">0</span> Punkte</div>
+          <p><strong id="overReason"></strong></p>
           <p id="finalText">Distanz: 0 m</p>
-          <button class="btn primary" id="btnAgain" type="button">↻ Nochmal fahren</button>
-          <button class="btn navy" id="btnAgainFs" type="button">⛶ Fullscreen nochmal</button>
+          <button class="btn primary" id="btnAgain" type="button">Nochmal fahren</button>
+          <div class="over-row"><button class="btn" id="btnStay" type="button">Anhalten</button><button class="btn" id="btnMenu" type="button">Startbildschirm</button></div>
         </div>
       </div>
     </div>
@@ -295,27 +356,45 @@
 
     <div class="tilt-panel">
       <div>
-        <label><span>Links / Rechts – Carven & Spin</span><span id="gammaVal">Gamma: –</span></label>
+        <label><span>Links / Rechts – Carven & Spin</span><span id="gammaVal">Seitlich: –</span></label>
         <div class="track"><div class="fill" id="fillLR"></div></div>
         <p style="margin:8px 0 0; font-size:.86rem; color:var(--muted);">Handy seitlich neigen. Auf dem Boden = Spurwechsel, in der Luft = Spin drehen.</p>
       </div>
       <div>
-        <label><span>Vor / Zurück – Tricks</span><span id="betaVal">Beta: –</span></label>
+        <label><span>Vor / Zurück – Tricks</span><span id="betaVal">Kippwinkel: –</span></label>
         <div class="track"><div class="fill orange" id="fillFB"></div></div>
-        <p style="margin:8px 0 0; font-size:.86rem; color:var(--muted);">Auf dem Boden: nach vorne kippen = deutlich beschleunigen, nach hinten ziehen = spürbar bremsen. In der Luft: vorne = Frontflip, hinten = Backflip – Gegenneigen stoppt die Drehung gezielt.</p>
+        <p style="margin:8px 0 0; font-size:.86rem; color:var(--muted);">Auf dem Boden: nach vorn kippen = sanft bremsen, nach hinten kippen = beschleunigen. In der Luft: vorn = Frontflip, hinten = Backflip. Je stärker die Neigung, desto schneller die Drehung.</p>
       </div>
     </div>
-    <p class="status-line" id="statusLine">Status: Das Spiel startet <strong>automatisch im Fullscreen mit Neigung</strong> – tippe einmal auf den Bildschirm oder auf „Fullscreen + Neigung starten“ (Browser/iPhone brauchen diese eine Berührung für Fullscreen &amp; Sensor). Alles andere stellst du über den kleinen <strong>⚙️-Button</strong> unten links ein. Hoch- oder Querformat, beides geht.</p>
+  <section id="infos">
+    <h2>Über das Spiel</h2>
+    <p class="lede">Jetzt mit <strong>echter Bergwelt</strong> – Felsgrate, verschneite Tannen und gewalzte Piste –, dazu <strong>Schneefall</strong>, <strong>Windgeräuschen</strong>, einem <strong>realistischeren Fahrer</strong> und <strong>5 Kamera-Perspektiven</strong> per 👁-Button (Verfolger, Nah, Helm-Kamera, Seite, Front). Dazu <strong>eigene Trick-Tasten</strong> für Flips, Spins und Grabs wie in SSX &amp; Steep. Steuerung weiter per <strong>Handy-Neigung</strong>: links/rechts carven, <strong>nach vorn neigen = sanft bremsen</strong>, <strong>nach hinten neigen = beschleunigen</strong>, in der Luft neigen für Tricks. Über die <strong>Bumps</strong> springst du hoch hinaus. Buttons <strong>blenden im Spiel automatisch aus</strong>, und gespielt wird im <strong>Hoch- oder Querformat</strong> – wie du willst. Neu: <strong>grüne Heilpunkte</strong> – jeden Baum oder Eisklotz, den du überfährst, gibt <strong>+1 Heilpunkt</strong> zurück (Start &amp; Maximum: 5), und jeder sauber gelandete Trick wirft einen <strong>goldenen Extra-Bonus</strong> als schwebenden Punkte-Text ab.</p>
+    <div class="chips">
+      <span class="chip hot">🏔️ Echte Bergwelt</span>
+      <span class="chip orange">❄️ Schneefall &amp; Wind</span>
+      <span class="chip">👁 5 Perspektiven</span>
+      <span class="chip teal">🎮 Eigene Trick-Tasten</span>
+      <span class="chip teal">🏁 Levels &amp; 4 Schwierigkeiten</span>
+      <span class="chip orange">⭐ Trick-Bonus +50 %</span>
+      <span class="chip">📱 Neigung steuert</span>
+      <span class="chip">⛰️ Bumps zum Springen</span>
+      <span class="chip">↕ Hoch- & Querformat</span>
+      <span class="chip hot">⛶ Auto-Fullscreen + Neigung</span>
+      <span class="chip teal">⚙️ Einstellungen-Button</span>
+    </div>
+  </section>
+    <p class="status-line" id="statusLine">Status: „Losfahren“ startet im Fullscreen mit Neigung. Alles andere stellst du über den kleinen <strong>⚙️-Button</strong> unten links ein. Hoch- oder Querformat, beides geht.</p>
 
     <section>
       <h2>So spielst du – Neigen, Trick-Tasten & Perspektiven</h2>
       <ol class="steps">
         <li><span class="num">1</span><div><b>Links / Rechts neigen = Carven</b><span>Gamma-Winkel deines Handys. Leicht neigen für sanfte Kurven, stark neigen für enge Carves. Der Fahrer lehnt sich sichtbar in die Kurve, Schnee spritzt auf.</span></div></li>
         <li><span class="num">2</span><div><b>Bumps = Deine Sprungschanzen</b><span>Überall auf der Piste stehen jetzt Schneehügel (Bumps) mit zwei orangefarbenen Fahnen. Triffst du einen mit Tempo, wirst du in die Luft katapultiert – je schneller, desto höher. Ohne Bump geht Springen auch mit Button / Leertaste, aber Bumps geben Extra-Höhe und +10 Punkte.</span></div></li>
-        <li><span class="num">3</span><div><b>Vor / Zurück neigen = Tempo, Bremsen & Tricks</b><span>Auf dem Boden gibt Vorneigen deutlich Gas (der Fahrer lehnt sich vor, das Blickfeld weitet sich), Zurückneigen bremst spürbar. Sobald du fliegst, steuert dieselbe Neigung das Dreh-Tempo: Neigen beschleunigt Flip oder Spin, Gegenneigen bremst die Drehung ab – so stoppst du sie exakt bei 360°. Alternativ nimmst du die <strong>Trick-Tasten</strong>, die in der Luft einblenden: Spin L/R, Backflip, Frontflip, Grab und Method – wie die Trick-Buttons in SSX oder Steep, antippen und halten. Eine Landehilfe zieht die Drehung kurz vor dem Aufsetzen auf die volle Umdrehung, und das Flug-Badge zeigt dir den Fortschritt in Prozent.</span></div></li>
-        <li><span class="num">4</span><div><b>Fullscreen spielen – hoch oder quer</b><span>Mit dem Fullscreen-Button (oder „Fullscreen starten“) füllt das Spiel den ganzen Bildschirm – ohne Browserleiste, wie eine echte App. Neu: Du kannst im <strong>Hoch- oder Querformat</strong> spielen und das Handy sogar während der Fahrt drehen – Spielfeld, Kamera und Neigungssteuerung passen sich automatisch an.</span></div></li>
+        <li><span class="num">3</span><div><b>Vor / Zurück neigen = Tempo, Bremsen & Tricks</b><span>Auf dem Boden bremst du sanft, wenn du nach vorn neigst. Nach hinten neigen macht schneller. Sobald du fliegst, bestimmt der Neigungswinkel das Dreh-Tempo: leicht neigen dreht langsam, stark neigen schnell. Hältst du das Handy gerade, stoppt die Drehung und der Fahrer richtet sich zur Landung aus. Seitliches Neigen lenkt zugleich die Flugrichtung. Alternativ nimmst du die <strong>Trick-Tasten</strong>, die in der Luft einblenden: Spin L/R, Backflip, Frontflip, Grab und Method – wie die Trick-Buttons in SSX oder Steep, antippen und halten. Eine Landehilfe zieht die Drehung kurz vor dem Aufsetzen auf die volle Umdrehung, und das Flug-Badge zeigt dir den Fortschritt in Prozent.</span></div></li>
+        <li><span class="num">4</span><div><b>Fullscreen spielen – hoch oder quer</b><span>Mit dem Fullscreen-Button (oder „Losfahren“) füllt das Spiel den ganzen Bildschirm – ohne Browserleiste, wie eine echte App. Neu: Du kannst im <strong>Hoch- oder Querformat</strong> spielen und das Handy sogar während der Fahrt drehen – Spielfeld, Kamera und Neigungssteuerung passen sich automatisch an.</span></div></li>
         <li><span class="num">5</span><div><b>Perspektiven per Augen-Button 👁</b><span>Unten rechts sitzt der Augen-Button. Jeder Tipp wechselt die Kamera wie in SSX oder Steep: <strong>Verfolger</strong> (klassisch von hinten), <strong>Nah dran</strong> (tief und dicht am Fahrer), <strong>Helm-Kamera</strong> (Ich-Perspektive – du siehst Board und Piste wie der Fahrer), <strong>Seite</strong> (fährt neben dir her, perfekt für Trick-Videos) und <strong>Front</strong> (Kamera fährt vor dir und filmt dich an). Am Desktop geht das auch mit <kbd>C</kbd>.</span></div></li>
-        <li><span class="num">6</span><div><b>Buttons blenden sich von selbst aus</b><span>Sobald du fährst, verschwinden alle Buttons nach wenigen Sekunden, damit die Bergwelt frei sichtbar ist. Ein Tipp auf den Bildschirm – und sie sind sofort wieder da. Die Trick-Tasten leuchten hell auf, sobald du in der Luft bist.</span></div></li>
+        <li><span class="num">6</span><div><b>Pause und ausgeblendete Buttons</b><span>Sobald du fährst, verschwinden alle Buttons nach wenigen Sekunden, damit die Bergwelt frei sichtbar ist. Nur die Pausetaste unten links bleibt sichtbar. Ein Tipp auf den Bildschirm holt alle anderen zurück. Die Trick-Tasten leuchten hell auf, sobald du in der Luft bist.</span></div></li>
+        <li><span class="num">7</span><div><b>Tore, Levels und Schwierigkeit</b><span>Ein Level ist geschafft, sobald du die nötigen Punkte, Tore oder Schanzensprünge erreichst. Eines davon genügt. Auf „Normal“ darfst du höchstens 3 Tore nacheinander auslassen, beim vierten ist Schluss. Tore, die du überspringst, zählen nicht als verpasst. Nach einem Game over geht es im erreichten Level weiter. Die Schwierigkeit wählst du auf dem Startbildschirm oder in den Einstellungen.</span></div></li>
       </ol>
 
       <div class="trick-grid">
@@ -324,7 +403,7 @@
         <div class="trick-card"><b>Spins: 180° bis 720°</b><span>In der Luft seitlich neigen oder die Tasten „Spin L / Spin R“ halten. Je mehr Umdrehungen, desto mehr Punkte – 540° und 720° sind die Königsdisziplin. Desktop: <kbd>Q</kbd> / <kbd>E</kbd>.</span><em>+50 bis +250 Punkte</em></div>
         <div class="trick-card"><b>Indy Grab</b><span>Taste „Grab“ in der Luft halten: Die hintere Hand greift an die Zehenkante des Boards. Auch als Bonus oben auf einen Spin oder Flip. Desktop: <kbd>G</kbd> halten.</span><em>+70 Punkte</em></div>
         <div class="trick-card"><b>Method Grab</b><span>Taste „Method“ halten (oder Grab + seitlich neigen): Vorderhand an die Fersenkante, Board wird hochgezogen, Rücken durchgebogen – der Style-Klassiker aus dem Snowboarden. Desktop: <kbd>G</kbd> + <kbd>←</kbd>/<kbd>→</kbd>.</span><em>+80 Punkte</em></div>
-        <div class="trick-card"><b>💚 Grüne Heilpunkte</b><span>Du startest mit 5 Heilpunkten (Maximum: 5), angezeigt als grüne Herzen oben rechts. Jeden Baum oder Eisklotz, den du überfährst, gibt +1 Heilpunkt zurück – bei voller Anzeige stattdessen +25 Punkte. Unsaubere Trick-Landungen kosten weiterhin 1 Heilpunkt.</span><em>+1 Heilung pro Hindernis</em></div>
+        <div class="trick-card"><b>💚 Grüne Heilpunkte</b><span>Je nach Schwierigkeit startest du mit 3 bis 5 Heilpunkten, angezeigt als grüne Herzen oben rechts. Jeden Baum oder Eisklotz, den du überfährst, gibt +1 Heilpunkt zurück – bei voller Anzeige stattdessen +25 Punkte. Unsaubere Trick-Landungen kosten weiterhin 1 Heilpunkt.</span><em>+1 Heilung pro Hindernis</em></div>
         <div class="trick-card"><b>⭐ Trick-Bonus</b><span>Jeder sauber gelandete Trick gibt zusätzlich +50 % der Trick-Punkte als Extra-Bonus – als goldener schwebender Punkte-Text über der Piste, im Trick-Banner und als eigener Bonus-Zähler im HUD.</span><em>+50 % auf alle Trick-Punkte</em></div>
         <div class="trick-card"><b>Combos zählen doppelt</b><span>Wie in SSX &amp; Steep: Spin + Grab oder Flip + Grab in einem Sprung gibt beide Punktwerte zusammen. Aber Vorsicht – wer die Drehung nicht zu Ende bringt, stürzt bei der Landung.</span><em>Spin/Flip + Grab addiert</em></div>
       </div>
@@ -338,8 +417,8 @@
           <p>Das Spiel liest <strong>gamma</strong> (links/rechts) und <strong>beta</strong> (vor/zurück) direkt aus dem Handy-Sensor – ganz ohne Kamera und ohne dass ein Bild das Gerät verlässt. Auf iOS fragt Safari einmal um Erlaubnis, auf Android läuft es meist direkt.</p>
           <ul>
             <li><strong>Kalibrieren:</strong> Handy so halten, wie du spielen willst, dann „Kalibrieren“ tippen – diese Haltung wird zur Mitte.</li>
-            <li><strong>Auf dem Boden:</strong> Vorneigen beschleunigt deutlich, Zurückneigen bremst spürbar – der Fahrer lehnt sich sichtbar mit, und das Blickfeld weitet sich bei hohem Tempo.</li>
-            <li><strong>In der Luft:</strong> Die Neigung gibt der Drehung Tempo, Gegen-Neigen bremst sie ab – so stoppst du den Flip genau bei 360°. Kurz vor der Landung hilft eine Landehilfe und zieht die Drehung auf die volle Umdrehung. Die Sensorwerte werden geglättet (Totzone + Filter), damit nichts zittert.</li>
+            <li><strong>Auf dem Boden:</strong> Nach vorn neigen bremst sanft, nach hinten neigen beschleunigt. Bei hohem Tempo weitet sich das Blickfeld.</li>
+            <li><strong>In der Luft:</strong> Der Neigungswinkel bestimmt das Dreh-Tempo, gerade halten stoppt die Drehung. Eine Landehilfe richtet den Fahrer vor dem Aufsetzen aus. Die Sensorwerte werden geglättet (Totzone + Filter), damit nichts zittert.</li>
           </ul>
         </div>
         <div class="box">
@@ -351,7 +430,7 @@
             <li><kbd>G</kbd> – Grab halten, mit <kbd>←</kbd>/<kbd>→</kbd> dazu wird es ein Method Grab</li>
             <li><kbd>C</kbd> – Kamera-Perspektive wechseln (wie der 👁-Button)</li>
             <li><kbd>M</kbd> – Ton an/aus (wie der 🔊-Button)</li>
-            <li><kbd>Leertaste</kbd> – springen, <kbd>P</kbd> – Pause, <kbd>F</kbd> – Fullscreen</li>
+            <li><kbd>Leertaste</kbd> – springen, <kbd>P</kbd> oder <kbd>Esc</kbd> – Pause, <kbd>F</kbd> – Fullscreen</li>
             <li>Touch-Buttons links/rechts auf dem Handy, wenn du Neigung nicht nutzen willst</li>
             <li>Maus über der Piste bewegen geht ebenfalls</li>
           </ul>
@@ -387,7 +466,7 @@ window.addEventListener('deviceorientation', e =&gt; {
     <section>
       <h2>Technik in dieser Version</h2>
       <div class="cols">
-        <div class="box"><h3>3D mit Three.js</h3><ul><li>Echte Bergwelt: zusammenhängendes Hochgebirge mit Felsgraten und Schneefeldern, Tannen mit verschneiten Zweigen, gewalzte Piste mit Rillen und glitzernden Kristallen.</li><li>Schneefall aus verschiedenen Eiskristallen, dazu Schneefahnen über der Piste, Pulverfontänen beim Carven und eine Fahrspur im Schnee.</li><li>Fahrer mit Kniebeuge, Kurvenlage, verspiegelter Brille, Helm und tailliertem Board – bei Grabs greift die Hand sichtbar an die Kante.</li><li>Wind- und Boardgeräusche werden live erzeugt: Böen bewegen Flocken, Bäume und Klang gemeinsam, bei mehr Tempo rauscht der Fahrtwind stärker.</li><li>5 Kamera-Perspektiven per 👁-Button oder <kbd>C</kbd>: Verfolger, Nah dran, Helm-Kamera (Ich-Perspektive), Seite und Front – die Kamera schwenkt weich zwischen den Modi.</li><li>Trick-System wie in SSX &amp; Steep: eigene Trick-Tasten (Spin L/R, Backflip, Frontflip, Grab, Method), Spins von 180° bis 720°, Grabs als Combo-Bonus, Dreh-Tempo per Neigung, Gegen-Neigen stoppt die Drehung, Landehilfe kurz vor dem Aufsetzen.</li><li>Buttons blenden nach wenigen Sekunden Fahrt automatisch aus und kommen bei Berührung zurück; Hoch- und Querformat werden beide unterstützt, auch im Fullscreen.</li></ul></div>
+        <div class="box"><h3>3D mit Three.js</h3><ul><li>Echte Bergwelt: zusammenhängendes Hochgebirge mit Felsgraten und Schneefeldern, Tannen mit verschneiten Zweigen, gewalzte Piste mit Rillen und glitzernden Kristallen.</li><li>Schneefall aus verschiedenen Eiskristallen, dazu Schneefahnen über der Piste, Pulverfontänen beim Carven und eine Fahrspur im Schnee.</li><li>Fahrer mit Kniebeuge, Kurvenlage, verspiegelter Brille, Helm und tailliertem Board – bei Grabs greift die Hand sichtbar an die Kante.</li><li>Wind- und Boardgeräusche werden live erzeugt: Böen bewegen Flocken, Bäume und Klang gemeinsam, bei mehr Tempo rauscht der Fahrtwind stärker.</li><li>5 Kamera-Perspektiven per 👁-Button oder <kbd>C</kbd>: Verfolger, Nah dran, Helm-Kamera (Ich-Perspektive), Seite und Front – die Kamera schwenkt weich zwischen den Modi.</li><li>Trick-System wie in SSX &amp; Steep: eigene Trick-Tasten (Spin L/R, Backflip, Frontflip, Grab, Method), Spins von 180° bis 720°, Grabs als Combo-Bonus, Dreh-Tempo per Neigungswinkel, gerade halten stoppt die Drehung, Landehilfe kurz vor dem Aufsetzen.</li><li>Buttons blenden nach wenigen Sekunden Fahrt automatisch aus und kommen bei Berührung zurück; Hoch- und Querformat werden beide unterstützt, auch im Fullscreen.</li></ul></div>
         <div class="box"><h3>Was rausgeflogen ist</h3><ul><li>Komplette Kamera- & MediaPipe-Steuerung entfernt – kein Kamera-Zugriff, kein Video, kein Tracking.</li><li>Dafür neu: DeviceOrientation für alle Richtungen, Fullscreen-API und Vercel-Deploy.</li><li>Tastatur, Maus & Touch bleiben als Fallback für Desktop-Tests erhalten.</li></ul></div>
       </div>
     </section>
@@ -496,13 +575,13 @@ updateFsStatus();
 
 // State
 var TRACK=11;
-var state={ mode:'idle', score:0, dist:0, lives:5, maxLives:5, bonusPts:0, tricks:0, speed:0, baseSpeed:14, time:0, playerX:0, velX:0, playerY:0, velY:0, airborne:false, invuln:0, spawnT:0.5, rotX:0, rotY:0, trickRotX:0, trickRotY:0, trickVelX:0, trickVelY:0, grabTime:0, grabKind:'', camMode:0, baseFov:62, carve:0, airT:0, grabHold:'' };
+var state={ mode:'idle', level:1, lvScore:0, lvGates:0, lvJumps:0, bumpJump:false, missed:0, landT:0, gateX:0, gateT:0, score:0, dist:0, lives:5, maxLives:5, bonusPts:0, tricks:0, speed:0, baseSpeed:14, time:0, playerX:0, velX:0, playerY:0, velY:0, airborne:false, invuln:0, spawnT:0.5, rotX:0, rotY:0, trickRotX:0, trickRotY:0, trickVelX:0, trickVelY:0, grabTime:0, grabKind:'', camMode:0, baseFov:62, carve:0, airT:0, grabHold:'' };
 var keys={left:false,right:false,up:false,down:false,grab:false};
 // Eigene Trick-Tasten (Touch-Pad & Tastatur Q/E): wirken nur in der Luft
 var padInput={ spin:0, flip:0, grab:'' };
 var CAM_NAMES=['📷 Verfolger-Kamera','📷 Nah dran','🪖 Helm-Kamera (Ich-Perspektive)','🎥 Seiten-Kamera','🎬 Front-Kamera'];
 var touchSteer=0, pointerSteer=null;
-var tilt={ active:false, gamma:0, beta:45, steerX:0, fb:0, baseGamma:0, baseBeta:42, calibrated:false };
+var tilt={ active:false, gamma:0, beta:45, steerX:0, fb:0, roll:0, pitch:42, baseRoll:0, basePitch:42, calibrated:false };
 var settings={ sens:1, speedFactor:1 };
 var autoStarted=false;
 
@@ -514,7 +593,7 @@ function currentSteer(){
   return pointerSteer!==null ? pointerSteer : 0;
 }
 function currentFB(){
-  if(keys.down||keys.up) return (keys.down?1:0)-(keys.up?1:0); // down = vorne = Frontflip, up = hinten
+  if(keys.down||keys.up) return (keys.down?1:0)-(keys.up?1:0); // + = nach vorn: am Boden sanft bremsen, in der Luft Frontflip
   return tilt.active && tilt.seen ? tilt.fb : 0;
 }
 // Luft-Eingaben: Neigung/Tastatur + eigene Trick-Tasten zusammenführen
@@ -536,11 +615,11 @@ var MOBILE=!!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
 var SEG_LEN=30, SEG_N=9, LOOP=SEG_LEN*SEG_N;
 var SUN_DIR=null, HAZE=0xcfe0ee, envTex=null;
 // Gemeinsame Werte: Zeit und Wind steuern Flocken, Bäume, Schneefahnen und Ton zugleich
-var U={ time:{value:0}, wind:{value:0.4}, sway:{value:0} };
+var U={ time:{value:0}, wind:{value:0.4}, sway:{value:0}, cloud:{value:0}, night:{value:0}, snow:{value:1} }; if(typeof THREE!=='undefined') ['haze','mid','top','glow','amb','sunC','tint'].forEach(function(k){ U[k]={value:new THREE.Color(1,1,1)}; });
 var wind={ t:Math.random()*60, g:0.4 };
 function updateWind(dt){
   wind.t+=dt; var t=wind.t;
-  wind.g=clamp(0.42+0.28*Math.sin(t*0.37)+0.22*Math.sin(t*0.91+1.3)+0.14*Math.sin(t*2.3+0.7),0.04,1);
+  wind.g=clamp((mood?mood.wind:0.42)+0.28*Math.sin(t*0.37)+0.22*Math.sin(t*0.91+1.3)+0.14*Math.sin(t*2.3+0.7),0.04,1);
   U.time.value+=dt; U.wind.value=wind.g; U.sway.value+=dt*(1.2+wind.g*2.2);
 }
 
@@ -606,15 +685,17 @@ function bankGeo(side, zBase){
 // ---------- Himmel ----------
 function makeSky(){
   return new THREE.Mesh(new THREE.SphereGeometry(520,32,20), new THREE.ShaderMaterial({ side:THREE.BackSide, depthWrite:false, fog:false,
-    uniforms:{ sun:{value:SUN_DIR}, haze:{value:new THREE.Color(HAZE)}, time:U.time },
+    uniforms:{ sun:{value:SUN_DIR}, haze:U.haze, mid:U.mid, top:U.top, glow:U.glow, cloud:U.cloud, night:U.night, time:U.time },
     vertexShader:'varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
-    fragmentShader:'uniform vec3 sun; uniform vec3 haze; uniform float time; varying vec3 vP;'+GLSL_NOISE+
+    fragmentShader:'uniform vec3 sun; uniform vec3 haze; uniform vec3 mid; uniform vec3 top; uniform vec3 glow; uniform float cloud; uniform float night; uniform float time; varying vec3 vP;'+GLSL_NOISE+
       'void main(){ vec3 d=normalize(vP); float h=max(d.y,0.0);'+
-      'vec3 c=mix(haze,vec3(0.50,0.70,0.90),smoothstep(0.0,0.26,h)); c=mix(c,vec3(0.17,0.38,0.68),smoothstep(0.2,0.8,h));'+
+      'vec3 c=mix(haze,mid,smoothstep(0.0,0.26,h)); c=mix(c,top,smoothstep(0.2,0.8,h));'+
       'vec2 q=d.xz/(max(d.y,0.0)+0.18); float n=fbm(q*1.25+vec2(time*0.008,0.0)); n+=0.35*(fbm(q*vec2(3.2,5.5)-time*0.012)-0.5);'+
-      'float cl=smoothstep(0.47,0.80,n)*smoothstep(0.02,0.2,d.y); float s=max(dot(d,sun),0.0);'+
-      'c=mix(c,mix(vec3(0.80,0.85,0.91),vec3(1.0,0.985,0.95),smoothstep(0.5,0.85,n)*0.6+0.4*s),cl*0.88);'+
-      'c+=vec3(1.0,0.90,0.70)*(pow(s,7.0)*0.13+pow(s,90.0)*0.35)+vec3(1.0,0.96,0.86)*smoothstep(0.9990,0.9996,s);'+
+      'float cl=smoothstep(0.47-cloud,0.80-cloud*0.6,n)*smoothstep(0.02,0.2,d.y); float s=max(dot(d,sun),0.0);'+
+      'c=mix(c,mix(mix(haze,vec3(0.80,0.85,0.91),0.35)*(1.0-night*0.55),mix(glow,vec3(1.0),0.25)*(1.0-night*0.6),smoothstep(0.5,0.85,n)*0.6+0.4*s),cl*0.88);'+
+      'c+=glow*(1.0-cloud*1.6)*(pow(s,7.0)*0.13+pow(s,90.0)*0.35)*(1.0-night*0.5)+mix(vec3(1.0,0.96,0.86),vec3(0.95,0.97,1.0),night)*smoothstep(0.9990,0.9996,s)*(1.0-smoothstep(0.1,0.3,cloud));'+
+      'if(night>0.01){ vec3 g=floor(d*170.0); float st=fract(sin(dot(g,vec3(12.9,78.2,37.7)))*43758.5); vec3 f=fract(d*170.0)-0.5; c+=vec3(0.9,0.95,1.0)*step(0.9965,st)*smoothstep(0.42,0.0,length(f))*(1.0-cl)*smoothstep(0.03,0.2,d.y)*night;'+
+      'float w=fbm(vec2(d.x*2.2+time*0.03,time*0.05))*0.35, band=d.y-0.34-w+0.16*sin(d.x*3.0+time*0.07); float au=smoothstep(0.0,0.03,band)*exp(-band*6.5)*(0.55+0.45*vn(vec2(d.x*46.0+time*0.5,2.0)))*smoothstep(0.25,-0.5,d.z); c+=mix(vec3(0.10,0.85,0.50),vec3(0.45,0.25,0.85),smoothstep(0.02,0.30,band))*au*0.62*night; }'+
       'gl_FragColor=vec4(min(c,1.0),1.0); }' }));
 }
 
@@ -630,16 +711,16 @@ function makeMountains(){
     if(j){ var i2=(i+1)%A, p=(j-1)*A+i,q=(j-1)*A+i2,s=j*A+i,t=j*A+i2; idx.push(p,q,s,q,t,s); } } }
   var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals();
   return new THREE.Mesh(g,new THREE.ShaderMaterial({ side:THREE.DoubleSide,
-    uniforms:{ sun:{value:SUN_DIR}, haze:{value:new THREE.Color(HAZE)} },
+    uniforms:{ sun:{value:SUN_DIR}, haze:U.haze, amb:U.amb, sunC:U.sunC, night:U.night },
     vertexShader:'varying vec3 vP; varying vec3 vN; varying float vD; void main(){ vP=position; vN=normal; vec4 m=modelViewMatrix*vec4(position,1.0); vD=length(m.xyz); gl_Position=projectionMatrix*m; }',
-    fragmentShader:'uniform vec3 sun; uniform vec3 haze; varying vec3 vP; varying vec3 vN; varying float vD;'+GLSL_NOISE+
+    fragmentShader:'uniform vec3 sun; uniform vec3 haze; uniform vec3 amb; uniform vec3 sunC; varying vec3 vP; varying vec3 vN; varying float vD;'+GLSL_NOISE+
       'float bh(vec2 p){ return vn(p*0.16)*0.6+vn(p*0.41+5.0)*0.28+vn(p*0.95+2.0)*0.12; }'+
       'void main(){ vec3 N=normalize(vN); if(N.y<0.0) N=-N; vec2 p=vP.xz+vP.y*vec2(0.35,0.21); float e=0.7, b=bh(p);'+
       'vec3 n=normalize(N+vec3(b-bh(p+vec2(e,0.0)),0.0,b-bh(p+vec2(0.0,e)))*2.6);'+
       'float strata=vn(vec2(p.x*0.12,vP.y*0.55+b*3.0));'+
       'float snow=smoothstep(0.50,0.66,n.y+(b-0.5)*0.42+vP.y*0.0011);'+
       'vec3 rock=mix(vec3(0.075,0.085,0.105),vec3(0.23,0.225,0.23),strata*0.7+b*0.3); vec3 alb=mix(rock,vec3(0.86,0.90,0.96),snow);'+
-      'float l=max(dot(n,sun),0.0); vec3 c=alb*(vec3(0.27,0.37,0.54)*(0.65+0.35*n.y)+vec3(1.0,0.90,0.76)*l);'+
+      'float l=max(dot(n,sun),0.0); vec3 c=alb*(amb*(0.65+0.35*n.y)+sunC*l);'+
       'c=pow(c/(c*0.22+0.86),vec3(0.4545)); float f=1.0-exp(-max(vD-45.0,0.0)*0.0025); f=max(f,(1.0-smoothstep(-6.0,26.0,vP.y))*0.75);'+
       'gl_FragColor=vec4(mix(c,haze,clamp(f,0.0,0.94)),1.0); }' }));
 }
@@ -752,16 +833,16 @@ function makeSnowfall(){
   var n=REDUCED?350:(MOBILE?1700:3200), p=new Float32Array(n*3), r=new Float32Array(n*4), g=new THREE.BufferGeometry(), i;
   for(i=0;i<n*3;i++) p[i]=Math.random(); for(i=0;i<n*4;i++) r[i]=Math.random();
   g.setAttribute('position',new THREE.BufferAttribute(p,3)); g.setAttribute('rnd',new THREE.BufferAttribute(r,4));
-  var m=new THREE.ShaderMaterial({ transparent:true, depthWrite:false, uniforms:{ map:{value:flakeAtlas()}, off:{value:new THREE.Vector3()}, time:U.time, scale:{value:500} },
+  var m=new THREE.ShaderMaterial({ transparent:true, depthWrite:false, uniforms:{ map:{value:flakeAtlas()}, off:{value:new THREE.Vector3()}, time:U.time, scale:{value:500}, tint:U.tint, snow:U.snow },
     vertexShader:'attribute vec4 rnd; uniform vec3 off; uniform float time; uniform float scale; varying float vA; varying vec2 vR; varying float vK;'+
       'void main(){ vec3 B=vec3(38.0,19.0,48.0); vec3 q=position*B+vec3(off.x,-off.y*(0.65+rnd.x*0.7),off.z);'+
       'q.x+=sin(time*(0.6+rnd.y)+rnd.z*6.283)*0.7; q.z+=cos(time*(0.5+rnd.z)+rnd.y*6.283)*0.5;'+
       'vec3 c=cameraPosition+vec3(0.0,3.0,0.0); q=mod(q-c+B*0.5,B)-B*0.5+c; vec4 mv=viewMatrix*vec4(q,1.0); float d=-mv.z; gl_Position=projectionMatrix*mv;'+
       'float px=(0.06+0.10*rnd.w*rnd.w)*scale/max(d,0.1); gl_PointSize=clamp(px,1.5,64.0);'+
       'vA=smoothstep(0.7,2.4,d)*(1.0-smoothstep(15.0,23.0,d))*min(1.0,px/2.2)*step(0.02,q.y); float a=rnd.z*6.283+time*(rnd.x-0.5)*2.6; vR=vec2(cos(a),sin(a)); vK=px<7.0?3.0:floor(rnd.y*3.0); }',
-    fragmentShader:'uniform sampler2D map; varying float vA; varying vec2 vR; varying float vK;'+
+    fragmentShader:'uniform vec3 tint; uniform float snow; uniform sampler2D map; varying float vA; varying vec2 vR; varying float vK;'+
       'void main(){ vec2 p=gl_PointCoord-0.5; p=vec2(p.x*vR.x-p.y*vR.y,p.x*vR.y+p.y*vR.x); if(max(abs(p.x),abs(p.y))>0.49) discard;'+
-      'float k=floor(vK+0.5); vec2 o=vec2(mod(k,2.0),floor(k/2.0)); float a=texture2D(map,vec2((p.x+0.5+o.x)*0.5,1.0-(p.y+0.5+o.y)*0.5)).a*vA; if(a<0.02) discard; gl_FragColor=vec4(1.0,1.0,1.0,a*0.95); }' });
+      'float k=floor(vK+0.5); vec2 o=vec2(mod(k,2.0),floor(k/2.0)); float a=texture2D(map,vec2((p.x+0.5+o.x)*0.5,1.0-(p.y+0.5+o.y)*0.5)).a*vA; if(a<0.02) discard; gl_FragColor=vec4(tint,min(1.0,a*0.95*snow)); }' });
   flakes=new THREE.Points(g,m); flakes.frustumCulled=false; flakes.renderOrder=5; scene.add(flakes);
 }
 function updateSnowfall(dt,speed){ if(!flakes) return; var o=flakes.material.uniforms.off.value; o.x+=(0.5+wind.g*5.2)*dt; o.y+=(1.5+wind.g*0.9)*dt; o.z+=speed*dt; }
@@ -769,11 +850,11 @@ function updateSnowfall(dt,speed){ if(!flakes) return; var o=flakes.material.uni
 // Vom Wind getriebene Schneefahnen dicht über der Piste
 var drift=null;
 function makeDrift(){
-  drift=new THREE.Mesh(new THREE.PlaneGeometry(TRACK*2+2,110), new THREE.ShaderMaterial({ transparent:true, depthWrite:false, uniforms:{ time:U.time, wind:U.wind, sc:{value:0}, wx:{value:0} },
+  drift=new THREE.Mesh(new THREE.PlaneGeometry(TRACK*2+2,110), new THREE.ShaderMaterial({ transparent:true, depthWrite:false, uniforms:{ time:U.time, wind:U.wind, sc:{value:0}, wx:{value:0}, tint:U.tint },
     vertexShader:'varying vec3 vW; varying float vX; void main(){ vX=uv.x; vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
-    fragmentShader:'uniform float time; uniform float wind; uniform float sc; uniform float wx; varying vec3 vW; varying float vX;'+GLSL_NOISE+
+    fragmentShader:'uniform vec3 tint; uniform float time; uniform float wind; uniform float sc; uniform float wx; varying vec3 vW; varying float vX;'+GLSL_NOISE+
       'void main(){ vec2 p=vec2(vW.x-wx,vW.z-sc); float n=fbm(vec2(p.x*0.16+p.y*0.05,p.y*0.75-p.x*0.10)+vec2(0.0,time*0.12)); float a=smoothstep(0.50,0.80,n)*(0.10+0.62*wind);'+
-      'a*=smoothstep(0.0,0.12,vX)*(1.0-smoothstep(0.88,1.0,vX))*smoothstep(-90.0,-40.0,vW.z)*(1.0-smoothstep(11.0,19.0,vW.z)); gl_FragColor=vec4(0.97,0.985,1.0,a); }' }));
+      'a*=smoothstep(0.0,0.12,vX)*(1.0-smoothstep(0.88,1.0,vX))*smoothstep(-90.0,-40.0,vW.z)*(1.0-smoothstep(11.0,19.0,vW.z)); gl_FragColor=vec4(vec3(0.97,0.985,1.0)*tint,a); }' }));
   drift.rotation.x=-Math.PI/2; drift.position.set(0,0.16,-36); drift.renderOrder=2; scene.add(drift);
 }
 
@@ -782,9 +863,9 @@ var SP_N=420, sp=null, spD=[], spI=0;
 function makeSpray(){
   var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(SP_N*3),3)); g.setAttribute('look',new THREE.BufferAttribute(new Float32Array(SP_N*2),2));
   for(var i=0;i<SP_N;i++) spD.push({life:0,max:1,vx:0,vy:0,vz:0,s:1});
-  sp=new THREE.Points(g,new THREE.ShaderMaterial({ transparent:true, depthWrite:false, uniforms:{scale:{value:500}},
+  sp=new THREE.Points(g,new THREE.ShaderMaterial({ transparent:true, depthWrite:false, uniforms:{scale:{value:500},tint:U.tint},
     vertexShader:'attribute vec2 look; uniform float scale; varying float vA; void main(){ vec4 m=modelViewMatrix*vec4(position,1.0); vA=look.y*smoothstep(0.6,2.0,-m.z); gl_Position=projectionMatrix*m; gl_PointSize=min(look.x*scale/max(-m.z,0.1),180.0); }',
-    fragmentShader:'varying float vA; void main(){ vec2 p=gl_PointCoord-0.5; float d=length(p)*2.0; float a=(1.0-smoothstep(0.1,1.0,d))*vA; if(a<0.01) discard; gl_FragColor=vec4(mix(vec3(0.99,0.995,1.0),vec3(0.70,0.80,0.92),smoothstep(-0.25,0.45,p.y)),a); }' }));
+    fragmentShader:'uniform vec3 tint; varying float vA; void main(){ vec2 p=gl_PointCoord-0.5; float d=length(p)*2.0; float a=(1.0-smoothstep(0.1,1.0,d))*vA; if(a<0.01) discard; gl_FragColor=vec4(mix(vec3(0.99,0.995,1.0),vec3(0.70,0.80,0.92),smoothstep(-0.25,0.45,p.y))*tint,a); }' }));
   sp.frustumCulled=false; sp.renderOrder=4; scene.add(sp);
 }
 function emitSpray(x,y,z,n,spread,up,dir,size){
@@ -802,9 +883,9 @@ var TR_N=150, trail=null, trD=[];
 function makeTrail(){
   var g=new THREE.BufferGeometry(), idx=[], u=new Float32Array(TR_N*4); for(var i=0;i<TR_N;i++){ u[i*4]=-1; u[i*4+2]=1; if(i) idx.push(i*2-2,i*2-1,i*2,i*2-1,i*2+1,i*2); }
   g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(TR_N*6),3)); g.setAttribute('look',new THREE.BufferAttribute(u,2)); g.setIndex(idx);
-  trail=new THREE.Mesh(g,new THREE.ShaderMaterial({ transparent:true, depthWrite:false, side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2,
+  trail=new THREE.Mesh(g,new THREE.ShaderMaterial({ transparent:true, depthWrite:false, side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2, uniforms:{tint:U.tint},
     vertexShader:'attribute vec2 look; varying vec2 vL; void main(){ vL=look; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
-    fragmentShader:'varying vec2 vL; void main(){ float e=abs(vL.x); float lip=smoothstep(0.45,0.85,e); vec3 c=mix(vec3(0.66,0.76,0.88),vec3(0.98,0.99,1.0),lip); gl_FragColor=vec4(c,(1.0-smoothstep(0.55,1.0,e))*vL.y); }' }));
+    fragmentShader:'uniform vec3 tint; varying vec2 vL; void main(){ float e=abs(vL.x); float lip=smoothstep(0.45,0.85,e); vec3 c=mix(vec3(0.66,0.76,0.88),vec3(0.98,0.99,1.0),lip); gl_FragColor=vec4(c*tint,(1.0-smoothstep(0.55,1.0,e))*vL.y); }' }));
   trail.frustumCulled=false; trail.renderOrder=1; scene.add(trail);
 }
 function updateTrail(dt){
@@ -813,6 +894,78 @@ function updateTrail(dt){
   var p=trail.geometry.attributes.position, l=trail.geometry.attributes.look, last=trD[trD.length-1];
   for(i=0;i<TR_N;i++){ var t=trD[i]||last||{x:0,z:6,w:0,a:0}, x=i===0&&trD.length?state.playerX:t.x, z=i===0?Math.min(t.z,6):t.z; p.setXYZ(i*2,x-t.w,0.022,z); p.setXYZ(i*2+1,x+t.w,0.022,z); var a=t.a*(1-sstep(26,46,t.z)); l.setY(i*2,a); l.setY(i*2+1,a); }
   p.needsUpdate=true; l.needsUpdate=true;
+}
+
+// ---------- Level: jedes hat eigene Stimmung, eigene Hindernis-Mischung und Ziele ----------
+// sun: Richtung, haze/mid/top: Himmel, mix: Anteile Schanze, Tanne, Eis, Tor (Rest = Stern)
+var MOODS=[
+  { name:'Sonnenhang', sun:[-0.56,0.46,-0.62], haze:0xcfe0ee, mid:0x80b3e6, top:0x2b61ad, glow:0xffe6b3, sunC:0xffe9c9, sunI:2.15, sky:0x9cc4f2, gnd:0xd5e2f0, hemi:0.82, exp:0.95, near:42, far:185, wind:0.36, snow:0.8, cloud:0, night:0, tint:0xffffff, mix:[.24,.20,.10,.28] },
+  { name:'Tannenwald', sun:[0.50,0.62,-0.60], haze:0xc4dbe2, mid:0x7fb6cf, top:0x28698f, glow:0xfff0cf, sunC:0xfff0d6, sunI:1.8, sky:0xa6cfe2, gnd:0xd0dfe4, hemi:0.95, exp:0.93, near:34, far:150, wind:0.40, snow:1.1, cloud:0.05, night:0, tint:0xffffff, mix:[.20,.36,.06,.24] },
+  { name:'Abendrot', sun:[-0.46,0.20,-0.86], haze:0xf2b99a, mid:0xc98aa6, top:0x43508f, glow:0xffb066, sunC:0xffa865, sunI:2.0, sky:0xb09bd6, gnd:0xe0b7b0, hemi:0.72, exp:0.98, near:40, far:180, wind:0.42, snow:0.8, cloud:0.04, night:0, tint:0xffe9dc, mix:[.28,.18,.12,.26] },
+  { name:'Schneesturm', sun:[-0.40,0.60,-0.60], haze:0xb9c6d1, mid:0xa3b3c1, top:0x74879a, glow:0xdfe6ec, sunC:0xe6eef5, sunI:0.75, sky:0xb7c7d6, gnd:0xcdd8e2, hemi:1.25, exp:0.90, near:16, far:92, wind:0.72, snow:1.8, cloud:0.36, night:0, tint:0xffffff, mix:[.22,.24,.16,.26] },
+  { name:'Gletscher', sun:[0.60,0.36,-0.70], haze:0xbfe9ee, mid:0x5cc4dc, top:0x0f4f8c, glow:0xe8fbff, sunC:0xf2fbff, sunI:2.1, sky:0x86d6ea, gnd:0xc2e8ee, hemi:0.85, exp:0.92, near:44, far:190, wind:0.55, snow:0.9, cloud:0, night:0, tint:0xf4feff, mix:[.26,.06,.30,.26] },
+  { name:'Polarnacht', sun:[-0.42,0.42,-0.80], haze:0x223a5c, mid:0x142a4d, top:0x060f26, glow:0xaec8ff, sunC:0x9dbcff, sunI:1.15, sky:0x3f62a6, gnd:0x4a659a, hemi:0.62, exp:1.05, near:30, far:150, wind:0.45, snow:1.0, cloud:0, night:1, tint:0xb4c8ec, mix:[.26,.20,.16,.26] }
+];
+var DIFFS={
+  leicht:{ name:'Gemütlich', speed:0.82, miss:4, lives:5, goal:0.75, dens:0.88, assist:1.8 },
+  normal:{ name:'Normal', speed:1, miss:3, lives:5, goal:1, dens:1, assist:1.1 },
+  schwer:{ name:'Sportlich', speed:1.18, miss:2, lives:4, goal:1.25, dens:1.15, assist:0.5 },
+  extrem:{ name:'Extrem', speed:1.38, miss:1, lives:3, goal:1.5, dens:1.35, assist:0 }
+};
+var mood=null, hemi=null, sunL=null, diffId='normal', unlocked=1;
+function load(k,d){ try{ var v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } }
+function save(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+(function(){ var d=load('sb3d.diff','normal'); diffId=DIFFS[d]?d:'normal'; unlocked=clamp(parseInt(load('sb3d.snow.level','1'),10)||1,1,999); state.level=unlocked; })();
+function diff(){ return DIFFS[diffId]; }
+function levelName(n){ var m=MOODS[(n-1)%MOODS.length].name, k=Math.floor((n-1)/MOODS.length); return m+(k?' '+(k+1):''); }
+function goals(n){ var g=diff().goal; return { pts:Math.round((900+350*(n-1))*g/50)*50, gates:Math.round((7+2*(n-1))*g), jumps:Math.round((5+1.5*(n-1))*g) }; }
+function goalText(n){ var g=goals(n); return g.pts+' Punkte, '+g.gates+' Tore oder '+g.jumps+' Sprünge'; }
+function applyMood(){
+  mood=MOODS[(state.level-1)%MOODS.length]; if(!scene) return; var m=mood;
+  SUN_DIR.set(m.sun[0],m.sun[1],m.sun[2]).normalize(); sunL.position.copy(SUN_DIR).multiplyScalar(60); sunL.position.z-=4; sunL.color.copy(lin(m.sunC)); sunL.intensity=m.sunI;
+  hemi.color.copy(lin(m.sky)); hemi.groundColor.copy(lin(m.gnd)); hemi.intensity=m.hemi; renderer.toneMappingExposure=m.exp;
+  scene.fog.color.setHex(m.haze); scene.fog.near=m.near; scene.fog.far=m.far;
+  U.haze.value.setHex(m.haze); U.mid.value.setHex(m.mid); U.top.value.setHex(m.top); U.glow.value.setHex(m.glow); U.tint.value.setHex(m.tint);
+  U.amb.value.copy(lin(m.sky)).multiplyScalar(m.hemi*0.72); U.sunC.value.copy(lin(m.sunC)).multiplyScalar(m.sunI*0.47); U.cloud.value=m.cloud; U.night.value=m.night; U.snow.value=m.snow;
+  ['red','blue','clothR','clothB','clothO','orange','gold'].forEach(function(k){ var q=shared[k]; if(q&&q.emissive){ q.emissive.copy(q.color); q.emissiveIntensity=m.night*0.55; } }); // Tore leuchten nachts
+}
+var settingsPanel=document.getElementById('settingsPanel');
+var restartIn=0, nextIn=0, levelDirty=false;
+function startLevel(){ // Zähler für die Level-Ziele
+  state.lvScore=state.score; state.lvGates=0; state.lvJumps=0; state.gateTime0=state.time; state.missed=0; state.landT=0; state.gateX=state.playerX; state.gateT=state.time; state.spawnT=0.6; applyMood();
+}
+function levelDone(){
+  var old=state.level; state.level++; if(state.level>unlocked){ unlocked=state.level; save('sb3d.snow.level',unlocked); }
+  state.mode='levelup'; nextIn=6; btnPause.disabled=true; showUi();
+  document.getElementById('lvDone').textContent='Level '+old+' bestanden'; document.getElementById('lvText').textContent=Math.floor(state.score-state.lvScore)+' Punkte · '+state.lvGates+' Tore · '+state.lvJumps+' Schanzensprünge. Deine Heilpunkte sind wieder voll.';
+  document.getElementById('lvNext').textContent='Level '+state.level+': '+levelName(state.level); document.getElementById('lvGoals').textContent=goalText(state.level);
+  document.getElementById('levelOverlay').hidden=false; [660,880,1100,1320].forEach(function(f,i){ setTimeout(function(){ beep(f,0.22,'triangle',0.07); },i*110); });
+}
+function nextLevel(){
+  if(state.mode!=='levelup') return; document.getElementById('levelOverlay').hidden=true;
+  obstacles.forEach(function(o){ scene.remove(o.mesh); }); obstacles=[]; state.lives=state.maxLives; state.invuln=0; startLevel(); state.mode='playing'; btnPause.disabled=false; syncMenus(); syncPause(); updateHUD(); showTrick('LEVEL '+state.level+' · '+levelName(state.level).toUpperCase()); pokeUI();
+}
+function showUi(){ shell.classList.remove('ui-hidden'); document.body.classList.remove('ui-hidden'); clearTimeout(uiTimer); }
+function syncMenus(){
+  var n=state.level, d=diff(); document.querySelectorAll('[data-lvname]').forEach(function(e){ e.textContent='Level '+n+': '+levelName(n); }); document.querySelectorAll('[data-lvgoal]').forEach(function(e){ e.textContent=goalText(n); });
+  document.querySelectorAll('[data-lv]').forEach(function(b){ var t=n+Number(b.getAttribute('data-lv')); b.disabled=t<1||t>unlocked; });
+  document.querySelectorAll('[data-diff]').forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-diff')===diffId); });
+  document.getElementById('diffInfo').textContent='Tempo '+Math.round(d.speed*100)+' %, '+d.lives+' Heilpunkte, höchstens '+d.miss+(d.miss===1?' Tor':' Tore')+' in Folge auslassen.';
+  document.querySelectorAll('[data-miss]').forEach(function(e){ e.textContent=d.miss; });
+}
+document.querySelectorAll('[data-lv]').forEach(function(b){ b.addEventListener('click',function(){ state.level=clamp(state.level+Number(b.getAttribute('data-lv')),1,unlocked); restartIn=0; updateRestart(); if(state.mode==='paused') levelDirty=true; applyMood(); syncMenus(); updateHUD(); beep(700,0.05,'sine',0.04); }); });
+document.querySelectorAll('[data-diff]').forEach(function(b){ b.addEventListener('click',function(){ diffId=b.getAttribute('data-diff'); save('sb3d.diff',diffId); var full=state.lives>=state.maxLives; state.maxLives=diff().lives; state.lives=full?state.maxLives:Math.min(state.lives,state.maxLives); state.missed=Math.min(state.missed,diff().miss); syncMenus(); updateHUD(); beep(700,0.05,'sine',0.04); }); });
+function updateRestart(){ document.getElementById('btnAgain').textContent=restartIn>0?'Level '+state.level+' startet in '+Math.ceil(restartIn):'Level '+state.level+' starten'; document.getElementById('btnStay').hidden=restartIn<=0; }
+function showMenu(){ state.mode='idle'; restartIn=0; overOverlay.hidden=true; startOverlay.hidden=false; shell.classList.add('menu'); resetGame(); state.mode='idle'; syncMenus(); }
+function menuTimers(dt){
+  if(document.hidden) return;
+  if(state.mode==='levelup'){ nextIn-=dt; document.getElementById('btnNextLevel').textContent='Weiter ('+Math.max(1,Math.ceil(nextIn))+')'; if(nextIn<=0) nextLevel(); }
+  else if(state.mode==='over'&&restartIn>0&&settingsPanel.hidden){ restartIn-=dt; updateRestart(); if(restartIn<=0) startGame(); }
+}
+// Kamera auf dem Startbildschirm: langsamer Schwenk vor dem Fahrer
+function menuCamera(dt){
+  var t=REDUCED?1.2:U.time.value*0.22, up=camera.aspect<1, low=!up&&container.clientHeight<561; camPos.set((up?2.3:(low?3.6:3.2))+Math.sin(t)*0.6,1.5+Math.sin(t*0.7)*0.25,up?-0.2:(low?-0.4:0.6)); camLook.set(up?0:(low?-0.35:2.3),up?1.05:(low?1.1:1.4),6);
+  camera.position.copy(camPos); camera.lookAt(camLook); if(Math.abs(camera.fov-(up?62:50))>0.1){ camera.fov=up?62:50; camera.updateProjectionMatrix(); } if(riderParts.headG) riderParts.headG.visible=true;
 }
 
 function initThree(){
@@ -834,10 +987,10 @@ function initThree(){
     for(var q=0;q<ep.count;q++){ ev.fromBufferAttribute(ep,q).normalize(); var az=Math.atan2(ev.z,ev.x), rg=0.16+0.09*Math.sin(az*5)+0.06*Math.sin(az*13+1), col=ev.y<0.0?lin(0xdde8f3):(ev.y<rg?lin(0x76879b):lin(0xb9d8f2).lerp(lin(0x2d66ad),sstep(rg,0.85,ev.y))), sg=Math.pow(Math.max(0,ev.dot(SUN_DIR)),60)*7; ec.push(col.r+sg,col.g+sg*0.92,col.b+sg*0.78); }
     eg.setAttribute('color',new THREE.Float32BufferAttribute(ec,3)); es.add(new THREE.Mesh(eg,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide}))); envTex=pm.fromScene(es,0,0.1,300).texture; pm.dispose();
   }catch(e){ envTex=null; }
-  scene.add(new THREE.HemisphereLight(lin(0x9cc4f2), lin(0xd5e2f0), 0.82));
+  hemi=new THREE.HemisphereLight(lin(0x9cc4f2), lin(0xd5e2f0), 0.82); scene.add(hemi);
   var sun=new THREE.DirectionalLight(lin(0xffe9c9), 2.15); sun.position.copy(SUN_DIR).multiplyScalar(60); sun.position.z-=4; sun.target.position.set(0,0,-4); sun.castShadow=true;
   var ms=MOBILE?1024:2048, sc=sun.shadow.camera; sun.shadow.mapSize.set(ms,ms); sc.left=-26; sc.right=26; sc.top=26; sc.bottom=-26; sc.near=5; sc.far=130; sun.shadow.bias=-0.0006; sun.shadow.normalBias=0.03;
-  scene.add(sun); scene.add(sun.target);
+  scene.add(sun); scene.add(sun.target); sunL=sun;
   initProps(); initTrees();
 
   var pisteMat=snowMaterial(true), sideMat=snowMaterial(false), pg=new THREE.PlaneGeometry(TRACK*2+2.2,SEG_LEN), i; pg.rotateX(-Math.PI/2);
@@ -853,7 +1006,7 @@ function initThree(){
     for(i=0;i<nT;i++){ var sd=i%2?1:-1, x=sd*(TRACK+6.2+Math.pow(Math.random(),1.5)*40), z=rand(-15,15), k=rand(0.75,1.5); Q.setFromAxisAngle(UP,rand(0,6.28)); M.compose(new THREE.Vector3(x,bankH(x,z-zb)-0.1,z),Q,new THREE.Vector3(k,k*rand(0.95,1.2),k)); tr.setMatrixAt(i,M); }
     g.add(tr); g.position.z=60-zb; scene.add(g); groundSegs.push(g);
   }
-  makeTrail(); makeDrift(); makeSpray(); makeSnowfall();
+  makeTrail(); makeDrift(); makeSpray(); makeSnowfall(); applyMood();
   player=makeRider(); scene.add(player);
   resizeRenderer();
   return true;
@@ -969,7 +1122,7 @@ function makeRider(){
   g.position.set(0,0,6); poseRider(0.5); return g;
 }
 function poseRider(dt){
-  if(!rig) return; var R=rig, c=R.c, air=state.airborne, s=air?0:(state.carve||0), fb=air?0:clamp(currentFB(),-1,1), T=U.time.value, idle=state.mode!=='playing', sp01=clamp(state.speed/28,0,1), i;
+  if(!rig) return; var R=rig, c=R.c, air=state.airborne, s=air?0:(state.carve||0), fb=air?0:clamp(-currentFB(),-1,1), T=U.time.value, idle=state.mode!=='playing', sp01=clamp(state.speed/28,0,1), i;
   var grab=air?(state.grabHold||''):'';
   R.land=Math.max(0,R.land-dt*2.6); var L=Math.sin(R.land*Math.PI)*0.30, buzz=(idle||air)?0:Math.sin(T*23)*0.012*sp01+Math.sin(T*9.1)*0.018*sp01, m=R.sw?-1:1;
   var t={ hx:-0.17-s*0.06, hy:1.40-Math.abs(s)*0.17-Math.max(0,fb)*0.14-sp01*0.07-L+buzz+(idle?Math.sin(T*1.7)*0.012:0), hz:-fb*0.12*m, lx:0.26+Math.abs(s)*0.08+Math.max(0,fb)*0.16+L*0.5, lz:-fb*0.20*m,
@@ -1007,18 +1160,23 @@ var RIDER_SIDE=[[0,0.17],[0.09,0.315],[0.2,0.315],[0.42,0.285],[0.7,0.33],[0.84,
 var RIDER_LEG=[[0,0.17],[0.12,0.205],[0.3,0.188],[0.5,0.152],[0.66,0.155],[0.85,0.155],[1,0.172]], RIDER_ARM=[[0,0.10],[0.1,0.150],[0.28,0.135],[0.5,0.112],[0.7,0.112],[0.93,0.090],[1,0.088]];
 
 function spawnObstacle(){
-  var roll=Math.random(); var x=rand(-TRACK+2, TRACK-2); var z=-125;
-  if(roll<0.22){ var bump={type:'bump', mesh:makeBump(), x:rand(-TRACK+3.5,TRACK-3.5), z:z, used:false}; bump.mesh.position.set(bump.x,0,z); scene.add(bump.mesh); obstacles.push(bump); }
-  else if(roll<0.46){ var o1={type:'tree', mesh:makeTree(), x:x, z:z, r:1.2}; o1.mesh.position.set(x,0,z); scene.add(o1.mesh); obstacles.push(o1); }
-  else if(roll<0.62){ var o2={type:'rock', mesh:makeRock(), x:x, z:z, r:1.1}; o2.mesh.position.set(x,0,z); scene.add(o2.mesh); obstacles.push(o2); }
-  else if(roll<0.82){ var gx=rand(-TRACK+4, TRACK-4); var o3={type:'gate', mesh:makeGate(), x:gx, z:z, half:3.4, scored:false}; o3.mesh.position.set(gx,0,z); scene.add(o3.mesh); obstacles.push(o3); }
+  var roll=Math.random(), mx=mood.mix, c1=mx[0], c2=c1+mx[1], c3=c2+mx[2], c4=c3+mx[3]; var x=rand(-TRACK+2, TRACK-2); var z=-125;
+  if(roll<c1){ var bump={type:'bump', mesh:makeBump(), x:rand(-TRACK+3.5,TRACK-3.5), z:z, used:false}; bump.mesh.position.set(bump.x,0,z); scene.add(bump.mesh); obstacles.push(bump); }
+  else if(roll<c2){ var o1={type:'tree', mesh:makeTree(), x:x, z:z, r:1.2}; o1.mesh.position.set(x,0,z); scene.add(o1.mesh); obstacles.push(o1); }
+  else if(roll<c3){ var o2={type:'rock', mesh:makeRock(), x:x, z:z, r:1.1}; o2.mesh.position.set(x,0,z); scene.add(o2.mesh); obstacles.push(o2); }
+  else if(roll<c4){ var gx=rand(-TRACK+4, TRACK-4); if(state.mode==='playing'){ var reach=2.5+6.5*(state.time-state.gateT); gx=clamp(gx,state.gateX-reach,state.gateX+reach); state.gateX=gx; state.gateT=state.time; } // vom vorigen Tor aus immer erreichbar
+    var o3={type:'gate', mesh:makeGate(), x:gx, z:z, half:3.4, scored:false}; o3.mesh.position.set(gx,0,z); scene.add(o3.mesh); obstacles.push(o3); }
   else { var o4={type:'star', mesh:makeStar(), x:x, z:z, taken:false}; o4.mesh.position.set(x,0,z); scene.add(o4.mesh); obstacles.push(o4); }
 }
 
-function resetGame(){ state.score=0; state.dist=0; state.lives=state.maxLives; state.bonusPts=0; state.tricks=0; state.speed=0; state.baseSpeed=14; state.time=0; state.playerX=0; state.velX=0; state.playerY=0; state.velY=0; state.airborne=false; state.invuln=0; state.spawnT=0.6; state.rotX=0; state.rotY=0; state.trickRotX=0; state.trickRotY=0; state.trickVelX=0; state.trickVelY=0; state.grabKind=''; padInput.spin=0; padInput.flip=0; padInput.grab=''; shell.classList.remove('airborne'); obstacles.forEach(function(o){ scene.remove(o.mesh); }); obstacles=[]; trD.length=0; spD.forEach(function(p){ p.life=0; }); shake=0; state.carve=0; state.airT=0; state.grabHold=''; if(rig){ rig.sw=0; rig.swAng=0; rig.land=0; } if(player){ player.visible=true; player.position.set(0,0,6); if(riderGroup) riderGroup.rotation.set(0,0,0); } updateHUD(); }
-function startGame(){ if(!scene) return; initAudio(); resetGame(); state.mode='playing'; startOverlay.hidden=true; overOverlay.hidden=true; btnPause.disabled=false; btnPause.textContent='Pause'; setStatus('Los geht\u2019s! <strong>Neigen zum Lenken</strong>, über einen <strong>Bump</strong> fahren zum Springen – in der Luft neigen oder <strong>Trick-Tasten</strong> nutzen!'); pokeUI(); }
-function pauseGame(){ if(state.mode==='playing'){ state.mode='paused'; btnPause.textContent='Weiter'; shell.classList.remove('ui-hidden'); document.body.classList.remove('ui-hidden'); clearTimeout(uiTimer); } else if(state.mode==='paused'){ state.mode='playing'; btnPause.textContent='Pause'; pokeUI(); } }
-function gameOver(){ state.mode='over'; shell.classList.remove('ui-hidden'); document.body.classList.remove('ui-hidden'); clearTimeout(uiTimer); document.getElementById('finalScore').textContent=Math.floor(state.score); document.getElementById('finalText').textContent='Distanz: '+Math.floor(state.dist)+' m · Tricks: '+state.tricks+' · Bonus gesamt: '+Math.floor(state.bonusPts)+' Punkte'; overOverlay.hidden=false; btnPause.disabled=true; }
+function resetGame(){ state.missed=0; state.landT=0; state.gateX=0; state.gateT=0; state.maxLives=diff().lives; state.bumpJump=false; state.score=0; state.dist=0; state.lives=state.maxLives; state.bonusPts=0; state.tricks=0; state.speed=0; state.baseSpeed=14; state.time=0; state.playerX=0; state.velX=0; state.playerY=0; state.velY=0; state.airborne=false; state.invuln=0; state.spawnT=0.6; state.rotX=0; state.rotY=0; state.trickRotX=0; state.trickRotY=0; state.trickVelX=0; state.trickVelY=0; state.grabKind=''; padInput.spin=0; padInput.flip=0; padInput.grab=''; shell.classList.remove('airborne'); obstacles.forEach(function(o){ scene.remove(o.mesh); }); obstacles=[]; trD.length=0; spD.forEach(function(p){ p.life=0; }); shake=0; state.carve=0; state.airT=0; state.grabHold=''; if(rig){ rig.sw=0; rig.swAng=0; rig.land=0; } if(player){ player.visible=true; player.position.set(0,0,6); if(riderGroup) riderGroup.rotation.set(0,0,0); } startLevel(); updateHUD(); }
+function startGame(){ if(!scene) return; tilt.calibrated=false; /* Haltung beim Start = Mitte */ initAudio(); restartIn=0; levelDirty=false; resetGame(); state.mode='playing'; startOverlay.hidden=true; overOverlay.hidden=true; document.getElementById('levelOverlay').hidden=true; shell.classList.remove('menu'); camPos.set(0,4,13.2); camLook.set(0,1.2,-12); camera.fov=state.baseFov; btnPause.disabled=false; btnPause.textContent='Pause'; setStatus('Los geht\u2019s! <strong>Neigen zum Lenken</strong>, über einen <strong>Bump</strong> fahren zum Springen – in der Luft neigen oder <strong>Trick-Tasten</strong> nutzen!'); pokeUI(); }
+function syncPause(){ // Pausenmenü zeigen, solange pausiert und die Einstellungen zu sind
+  var on=state.mode==='paused'&&settingsPanel.hidden; document.getElementById('pauseOverlay').hidden=!on; document.getElementById('btnPauseGame').hidden=state.mode!=='playing';
+  if(on) document.getElementById('pauseText').textContent='Level '+state.level+': '+levelName(state.level)+' · '+Math.floor(state.score)+' Punkte';
+}
+function pauseGame(){ if(state.mode==='playing'){ state.mode='paused'; btnPause.textContent='Weiter'; shell.classList.remove('ui-hidden'); document.body.classList.remove('ui-hidden'); clearTimeout(uiTimer); } else if(state.mode==='paused'){ state.mode='playing'; btnPause.textContent='Pause'; pokeUI(); } syncPause(); }
+function gameOver(why){ document.getElementById('overReason').textContent=why||'Keine Heilpunkte mehr.'; updateHUD(); state.mode='over'; shell.classList.remove('ui-hidden'); document.body.classList.remove('ui-hidden'); clearTimeout(uiTimer); document.getElementById('finalScore').textContent=Math.floor(state.score); document.getElementById('finalText').textContent='Level '+state.level+' ('+levelName(state.level)+') · Distanz: '+Math.floor(state.dist)+' m · Tricks: '+state.tricks+' · Bonus gesamt: '+Math.floor(state.bonusPts)+' Punkte'; overOverlay.hidden=false; btnPause.disabled=true; restartIn=8; updateRestart(); [440,330,247].forEach(function(f,i){ setTimeout(function(){ beep(f,0.25,'triangle',0.06); },i*150); }); }
 function doJump(boost){
   if(state.mode!=='playing'||state.airborne) return;
   state.airborne=true; state.velY= boost? 13.5 : 9.5; state.trickRotX=0; state.trickRotY=0; state.trickVelX=0; state.trickVelY=0; state.grabTime=0; state.grabKind='';
@@ -1029,6 +1187,8 @@ function doJump(boost){
 function updateHUD(){
   hudScore.textContent=Math.floor(state.score); hudDist.textContent=Math.floor(state.dist)+' m'; hudSpeed.textContent=Math.round(state.speed*3.2)+' km/h'; hudTricks.textContent=state.tricks; hudBonus.textContent=Math.floor(state.bonusPts);
   var h='<small>Heilpunkte</small>'; for(var i=0;i<state.maxLives;i++) h+='<span class="'+(i<state.lives?'':'off')+'">♥</span>'; hudLives.innerHTML=h;
+  syncPause(); document.getElementById('hudGates').textContent=state.missed+'/'+diff().miss; document.getElementById('hudGateBox').classList.toggle('warn',state.missed>=diff().miss);
+  var G=goals(state.level), lp=Math.floor(state.score-state.lvScore); document.getElementById('hudLevel').textContent='Level '+state.level; document.getElementById('hudGoal').textContent=Math.min(lp,G.pts)+'/'+G.pts+' Punkte · '+state.lvGates+'/'+G.gates+' Tore · '+state.lvJumps+'/'+G.jumps+' Sprünge'; document.getElementById('hudBar').style.width=Math.min(100,Math.max(lp/G.pts,state.lvGates/G.gates,state.lvJumps/G.jumps)*100)+'%';
   airBadge.classList.toggle('on', state.airborne);
 }
 
@@ -1045,6 +1205,7 @@ function evaluateLanding(){
     setStatus('<strong>Sturz nach Trick!</strong> Drehung nicht zu Ende gebracht – 1 Heilpunkt verloren. Noch '+state.lives+' Heilpunkte. Tipp: Bäume &amp; Eisklötze überfahren heilt +1!');
     if(state.lives<=0){ gameOver(); }
   } else {
+    if(state.bumpJump) state.lvJumps++;
     var pts=0, names=[];
     if(flips>0){ pts+=flips*150; names.push(flips>1? flips+'× FRONTFLIP':'FRONTFLIP'); }
     if(flips<0){ pts+=Math.abs(flips)*150; names.push(Math.abs(flips)>1? Math.abs(flips)+'× BACKFLIP':'BACKFLIP'); }
@@ -1055,20 +1216,29 @@ function evaluateLanding(){
     }
     if(pts>0){ var bonus=Math.round(pts*0.5); state.score+=pts+bonus; state.bonusPts+=bonus; state.tricks++; showTrick('✦ '+names.join(' + ')+' +'+pts+' · ⭐ BONUS +'+bonus); spawnFloat('+'+bonus+' TRICK-BONUS','bonus'); beep(880,0.14,'sine',0.06); setTimeout(function(){ beep(1180,0.12,'sine',0.05); },110); setStatus('<strong>'+names.join(' + ')+'</strong> sauber gelandet: +'+pts+' Punkte + <strong>+'+bonus+' Extra-Bonus</strong> für den gelandeten Trick!'); }
   }
+  state.bumpJump=false;
   // Halbe Drehung: Fahrer fährt sichtbar rückwärts (Switch) weiter statt zurückzuspringen
   if(rig){ if(Math.abs(halfTurns)%2===1) rig.sw=rig.sw?0:1; rig.swAng=rig.sw*Math.PI; rig.land=1; if(riderGroup) riderGroup.rotation.set(-(state.trickRotX-flips*Math.PI*2),(state.trickRotY-halfTurns*Math.PI)+rig.swAng,0); }
   state.trickRotX=0; state.trickRotY=0; state.grabTime=0; state.grabKind=''; state.grabHold='';
 }
+function airSpin(inp,vel,rot,step,dt){ // Neigung -> Drehgeschwindigkeit in rad/s
+  var want=Math.abs(inp)>0.08 ? Math.sign(inp)*Math.pow(Math.abs(inp),1.25)*10.5 : clamp((Math.round(rot/step)*step-rot)*7,-6,6);
+  return vel+(want-vel)*Math.min(1,dt*11);
+}
+function missGate(){
+  state.missed++; beep(220,0.22,'triangle',0.07);
+  if(state.missed>diff().miss){ showTrick('⛩️ ZU VIELE TORE VERPASST'); gameOver('Du hast '+state.missed+' Tore nacheinander ausgelassen.'); return; }
+  var last=state.missed===diff().miss; showTrick('⛩️ TOR VERPASST '+state.missed+'/'+diff().miss);
+  setStatus(last?'<strong>Letzte Chance!</strong> Das nächste Tor musst du durchfahren oder überspringen, sonst ist Ende.':'<strong>Tor verpasst!</strong> '+state.missed+' von '+diff().miss+' erlaubten Auslassern in Folge. Ein durchfahrenes Tor setzt den Zähler zurück.');
+}
 function update(dt){
   state.time+=dt;
-  state.baseSpeed=(14+Math.min(14, state.time*0.28))*settings.speedFactor;
+  state.baseSpeed=Math.min(30,14+Math.min(5,(state.level-1)*0.9)+Math.min(9,(state.time-state.gateTime0)*0.2))*settings.speedFactor*diff().speed;
   var fb=currentFB();
-  // Boden: Vorneigen = deutlich beschleunigen, Zurückneigen = spürbar bremsen.
-  // Das Tempo nähert sich träge an (wie echtes Anfahren/Abbremsen), in der Luft bleibt es konstant.
+  // Boden: nach vorn neigen = sanft abbremsen, nach hinten neigen = beschleunigen. In der Luft bleibt das Tempo konstant.
   if(!state.airborne){
-    var targetSpeed=state.baseSpeed + (fb>0 ? fb*8 : fb*10);
-    targetSpeed=clamp(targetSpeed, 6, state.baseSpeed+9);
-    state.speed += (targetSpeed-state.speed)*Math.min(1, dt*2.6);
+    var targetSpeed=clamp(state.baseSpeed-(fb>0?fb*7:fb*8), 6, state.baseSpeed+9);
+    state.speed+=(targetSpeed-state.speed)*Math.min(1, dt*(fb>0.05?0.7:2.2));
   }
   state.dist+=state.speed*dt;
   state.score+=state.speed*dt*0.35;
@@ -1077,25 +1247,24 @@ function update(dt){
   var pctLR=s*50; fillLR.style.left=pctLR<0?(50+pctLR)+'%':'50%'; fillLR.style.width=Math.abs(pctLR)+'%';
   var pctFB=fb*50; fillFB.style.left=pctFB<0?(50+pctFB)+'%':'50%'; fillFB.style.width=Math.abs(pctFB)+'%';
 
-  var targetVel=s*13;
-  state.velX+=(targetVel-state.velX)*Math.min(1,dt*6);
+  // Im Sprung lenkt die Neigung die Flugrichtung, aber träger als auf der Kante
+  var targetVel=s*(state.airborne?9:13);
+  state.velX+=(targetVel-state.velX)*Math.min(1,dt*(state.airborne?3:6));
   state.playerX=clamp(state.playerX+state.velX*dt, -TRACK+0.8, TRACK-0.8);
 
-  // Air physics & tricks – Dreh-Tempo-Modell: Neigung beschleunigt die Drehung,
-  // Gegen-Neigen bremst sie ab. So lässt sich ein Trick gezielt bei 360° stoppen.
+  // Tricks: Der Neigungswinkel bestimmt direkt das Dreh-Tempo. Gerade halten beendet die Drehung,
+  // dann richtet sich der Fahrer von selbst zur nächsten sauberen Landeposition aus.
   if(state.airborne){
     var airFB=currentAirFB(), airSteer=currentAirSteer();
     state.velY-=21*dt;
     state.playerY+=state.velY*dt;
-    state.trickVelX += airFB * 16 * dt;
-    state.trickVelY += -airSteer * 15 * dt;
-    var damp=Math.max(0, 1 - dt*0.9);
-    state.trickVelX=clamp(state.trickVelX*damp, -9.5, 9.5);
-    state.trickVelY=clamp(state.trickVelY*damp, -9.5, 9.5);
+    if(Math.abs(airFB)<Math.abs(airSteer)*0.35) airFB=0; else if(Math.abs(airSteer)<Math.abs(airFB)*0.35) airSteer=0; // Hauptrichtung zählt, kleines Verwackeln nicht
+    state.trickVelX=airSpin(airFB,state.trickVelX,state.trickRotX,Math.PI*2,dt);
+    state.trickVelY=airSpin(-airSteer,state.trickVelY,state.trickRotY,Math.PI,dt);
     state.trickRotX += state.trickVelX*dt;
     state.trickRotY += state.trickVelY*dt;
     // Landehilfe: kurz über dem Boden zieht die Drehung sanft auf die nächste volle Umdrehung
-    if(state.playerY<1.6 && state.velY<0){
+    if(state.playerY<diff().assist && state.velY<0){
       var nx=Math.round(state.trickRotX/(Math.PI*2))*Math.PI*2, ny=Math.round(state.trickRotY/Math.PI)*Math.PI;
       var snapK=Math.min(1, dt*9);
       state.trickRotX += (nx-state.trickRotX)*snapK;
@@ -1112,7 +1281,7 @@ function update(dt){
     // Fortschritt der Drehung im Flug-Badge anzeigen
     var fp=Math.abs(state.trickRotX)/(Math.PI*2), sp=Math.abs(state.trickRotY)/(Math.PI*2);
     if(state.grabKind && state.grabTime>0.15){ airBadge.textContent='✋ '+state.grabKind+' GRAB – HALTEN!'; }
-    else if(fp>0.08||sp>0.08){ airBadge.textContent='✦ '+(state.trickRotX>=0?'FRONTFLIP':'BACKFLIP')+' '+Math.round((fp%1)*100)+'% · SPIN '+Math.round((sp%1)*100)+'% – Gegen-Neigen stoppt die Drehung'; }
+    else if(fp>0.08||sp>0.08){ airBadge.textContent='✦ '+(state.trickRotX>=0?'FRONTFLIP':'BACKFLIP')+' '+Math.round((fp%1)*100)+'% · SPIN '+Math.round((sp%1)*100)+'% – gerade halten stoppt'; }
     else { airBadge.textContent='✦ IN DER LUFT – NEIGEN ODER TRICK-TASTEN NUTZEN!'; }
     if(state.playerY<=0){ state.playerY=0; state.velY=0; state.airborne=false; state.trickVelX=0; state.trickVelY=0; shell.classList.remove('airborne'); var im=clamp(state.airT,0.4,1.3); emitSpray(state.playerX, 0, 6, Math.round(44*im), 2.6, 3.4*im, 0, 1.4); whump(0.75*im,700,0.35); shake=Math.max(shake,0.35*im); evaluateLanding(); }
   } else {
@@ -1124,12 +1293,13 @@ function update(dt){
   }
   updateSpray(dt); updateTrail(dt); poseRider(dt);
   if(state.invuln>0) state.invuln-=dt;
+  if(state.airborne) state.landT=0.5; else if(state.landT>0) state.landT-=dt; // kurze Schonzeit nach der Landung
   if(player){ player.position.x=state.playerX; player.position.y=state.playerY; player.visible = !(state.invuln>0 && Math.floor(state.invuln*12)%2===0 && state.mode==='playing'); }
 
   // ground scroll
   scrollGround(state.speed*dt);
   // spawn
-  state.spawnT-=dt; var interval=clamp(0.95-state.time*0.006,0.48,0.95);
+  state.spawnT-=dt; var interval=clamp(0.95-(state.level-1)*0.045-(state.time-state.gateTime0)*0.003,0.46,0.95)/diff().dens;
   if(state.spawnT<=0){ spawnObstacle(); state.spawnT=interval*rand(0.75,1.3); }
   // obstacles
   for(var i=obstacles.length-1;i>=0;i--){
@@ -1138,9 +1308,11 @@ function update(dt){
     var dz=o.z-6;
     // bump launch
     if(o.type==='bump' && !o.used && Math.abs(dz)<1.4 && Math.abs(state.playerX-o.x)<2.4 && !state.airborne){
-      o.used=true; state.score+=10; showTrick('⛰️ BUMP! +10'); doJump(true); setStatus('<strong>Bump getroffen!</strong> Du fliegst – jetzt <strong>vor/zurück oder seitlich neigen</strong> für einen Trick!');
+      o.used=true; state.bumpJump=true; state.score+=10; showTrick('⛰️ BUMP! +10'); doJump(true); setStatus('<strong>Bump getroffen!</strong> Du fliegst – jetzt <strong>vor/zurück oder seitlich neigen</strong> für einen Trick!');
     }
-    if(o.type==='gate' && !o.scored && dz>0.6){ o.scored=true; if(Math.abs(state.playerX-o.x)<o.half-0.4){ state.score+=50; beep(880,0.12,'sine',0.06); showTrick('⛩️ TOR +50'); } }
+    if(o.type==='gate' && !o.scored && dz>0.6){ o.scored=true; if(Math.abs(state.playerX-o.x)<o.half-0.4){ state.score+=50; beep(880,0.12,'sine',0.06); showTrick('⛩️ TOR +50'); state.missed=0; state.lvGates++; }
+      else if(state.airborne || state.landT>0) spawnFloat('SPRUNG – TOR ZÄHLT NICHT','bonus');
+      else { missGate(); if(state.mode!=='playing') break; } }
     if(o.type==='star' && !o.taken && Math.abs(dz)<1.4 && Math.abs(state.playerX-o.x)<1.4 && state.playerY<2.6){ o.taken=true; state.score+=25; beep(1180,0.1,'triangle',0.06); scene.remove(o.mesh); obstacles.splice(i,1); continue; }
     if((o.type==='tree'||o.type==='rock') && state.invuln<=0 && Math.abs(dz)<1.1 && Math.abs(state.playerX-o.x)<(o.r+0.55) && state.playerY<0.9){
       // Hindernis überfahren = +1 grüner Heilpunkt (max. 5). Bei voller Anzeige gibt es Bonuspunkte statt Heilung.
@@ -1159,6 +1331,7 @@ function update(dt){
     }
     if(o.z>66){ scene.remove(o.mesh); obstacles.splice(i,1); }
   }
+  if(state.mode==='playing'&&!state.airborne){ var G=goals(state.level); if(state.score-state.lvScore>=G.pts||state.lvGates>=G.gates||state.lvJumps>=G.jumps) levelDone(); }
   // Kamera-Perspektiven (Augen-Button): weiche Übergänge zwischen 5 Modi
   if(camera && player && camPos && camLook){
     var px=state.playerX, py=state.playerY, tp, tl, modeFov=0;
@@ -1181,9 +1354,10 @@ function update(dt){
 }
 
 function frame(dt){
-  if(state.mode!=='paused'){ updateWind(dt); updateSnowfall(dt,state.mode==='playing'?state.speed:0); if(drift) drift.material.uniforms.wx.value+=(1.5+wind.g*7)*dt; }
+  if(state.mode!=='paused'){ updateWind(dt); updateSnowfall(dt,state.mode==='playing'?state.speed:(state.mode==='idle'&&!REDUCED?7:0)); if(drift) drift.material.uniforms.wx.value+=(1.5+wind.g*7)*dt; }
+  menuTimers(dt);
   if(state.mode==='playing') update(dt);
-  else if(state.mode!=='paused'){ updateSpray(dt); poseRider(dt); if(player) player.visible=true; }
+  else if(state.mode!=='paused'){ if(state.mode==='idle'){ if(!REDUCED) scrollGround(dt*7); menuCamera(dt); } updateSpray(dt); poseRider(dt); if(player) player.visible=true; }
   updateAudio(dt);
 }
 var manualTime=false;
@@ -1209,8 +1383,17 @@ function autoStartFullscreenTilt(){
 document.getElementById('btnStart').addEventListener('click', autoStartFullscreenTilt);
 document.getElementById('btnAgain').addEventListener('click', startGame);
 document.getElementById('btnRestart').addEventListener('click', startGame);
-document.getElementById('btnAgainFs').addEventListener('click', function(){ goFullscreen(); startGame(); });
-document.getElementById('btnStartFs').addEventListener('click', autoStartFullscreenTilt);
+document.getElementById('btnPauseGame').addEventListener('click', function(e){ e.stopPropagation(); if(state.mode==='playing') pauseGame(); });
+document.getElementById('btnResume').addEventListener('click', pauseGame);
+document.getElementById('btnPauseRestart').addEventListener('click', startGame);
+document.getElementById('btnPauseSettings').addEventListener('click', function(e){ e.stopPropagation(); toggleSettings(true); });
+document.getElementById('btnStop').addEventListener('click', showMenu);
+document.addEventListener('visibilitychange', function(){ if(document.hidden && state.mode==='playing') pauseGame(); }); // App-Wechsel pausiert
+document.getElementById('btnStay').addEventListener('click', function(){ restartIn=0; updateRestart(); });
+document.getElementById('btnMenu').addEventListener('click', showMenu);
+document.getElementById('btnNextLevel').addEventListener('click', nextLevel);
+document.getElementById('btnHelp').addEventListener('click', function(e){ var h=document.getElementById('startHelp'); h.hidden=!h.hidden; e.currentTarget.setAttribute('aria-expanded',String(!h.hidden)); });
+document.getElementById('btnStartSettings').addEventListener('click', function(e){ e.stopPropagation(); toggleSettings(true); });
 btnPause.addEventListener('click', pauseGame);
 document.getElementById('btnJump').addEventListener('click', function(){ doJump(false); });
 window.addEventListener('keydown', function(e){
@@ -1224,9 +1407,9 @@ window.addEventListener('keydown', function(e){
   if(e.code==='KeyG') keys.grab=true;
   if(e.code==='KeyC' && !e.repeat) cycleCam();
   if(e.code==='KeyM' && !e.repeat) toggleSound();
-  if(e.code==='KeyP') pauseGame();
+  if((e.code==='KeyP'||e.code==='Escape') && !e.repeat){ if(!settingsPanel.hidden) toggleSettings(false); else pauseGame(); }
   if(e.code==='KeyF') toggleFullscreen();
-  if(e.code==='Enter' && state.mode!=='playing') startGame();
+  if(e.code==='Enter' && !(e.target&&e.target.closest&&e.target.closest('button,a')) && settingsPanel.hidden){ if(state.mode==='levelup') nextLevel(); else if(state.mode==='idle') autoStartFullscreenTilt(); else if(state.mode==='over') startGame(); else if(state.mode==='paused') pauseGame(); }
 });
 window.addEventListener('keyup', function(e){
   if(e.code==='ArrowLeft'||e.code==='KeyA') keys.left=false;
@@ -1278,30 +1461,27 @@ function pokeUI(){
 window.addEventListener('keydown', function(e){ if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].indexOf(e.code)<0) pokeUI(); });
 
 // Tilt
+function calibrateTilt(){ tilt.baseRoll=tilt.roll; tilt.basePitch=tilt.pitch; tilt.steerX=0; tilt.fb=0; tilt.calibrated=true; }
+window.addEventListener('orientationchange', function(){ setTimeout(function(){ tilt.calibrated=false; },350); });
 function handleOrientation(e){
   if(e.gamma===null && e.beta===null) return;
   tilt.seen=true; tilt.gamma=e.gamma||0; tilt.beta=(e.beta===null?42:e.beta);
-  if(!tilt.calibrated){ tilt.baseGamma=tilt.gamma; tilt.baseBeta=tilt.beta; tilt.calibrated=true; }
-  var g=tilt.gamma - tilt.baseGamma;
-  // Rohwerte: empfindlicher als zuvor (kleinere Teiler), Achsen je nach Ausrichtung wie bisher
-  var rawSteer, rawFB;
-  var isLandscape = window.innerWidth>window.innerHeight;
-  var divSteer=16/settings.sens, divFB=18/settings.sens;
-  if(isLandscape){
-    rawSteer=clamp(g/divSteer, -1, 1);
-    rawFB=clamp((tilt.beta - tilt.baseBeta)/divFB, -1, 1);
-    if(Math.abs(tilt.gamma)>55){ rawSteer=clamp((tilt.beta - tilt.baseBeta)/(15/settings.sens), -1, 1); rawFB=clamp(g/divFB, -1, 1); }
-  } else {
-    rawSteer=clamp(g/divSteer, -1, 1);
-    rawFB=clamp((tilt.beta - tilt.baseBeta)/divFB, -1, 1);
-  }
+  // Lage über die Schwerkraft bestimmen: gilt im Hoch- und Querformat gleich und kippt auch bei steiler Haltung nicht um
+  var D=Math.PI/180, b=tilt.beta*D, g=tilt.gamma*D, ux=-Math.cos(b)*Math.sin(g), uy=Math.sin(b), uz=Math.cos(b)*Math.cos(g);
+  var a=(screen.orientation&&typeof screen.orientation.angle==='number'?screen.orientation.angle:(window.orientation||0))*D;
+  var sx=ux*Math.cos(a)-uy*Math.sin(a), sy=ux*Math.sin(a)+uy*Math.cos(a);
+  tilt.roll=Math.asin(clamp(-sx,-1,1))/D;   // + = rechte Bildschirmkante tiefer
+  tilt.pitch=Math.atan2(sy,uz)/D;           // 0 = flach, 90 = senkrecht
+  if(!tilt.calibrated) calibrateTilt();
+  var dp=tilt.basePitch-tilt.pitch; if(dp>180) dp-=360; if(dp<-180) dp+=360;
+  var rawSteer=clamp((tilt.roll-tilt.baseRoll)*settings.sens/16,-1,1), rawFB=clamp(dp*settings.sens/18,-1,1); // + = Oberkante nach vorn gekippt
   // Totzone gegen Handzittern + Tiefpass-Glättung: ruhige, präzise Steuerung statt Wackeln
   if(Math.abs(rawSteer)<0.07) rawSteer=0;
   if(Math.abs(rawFB)<0.07) rawFB=0;
   tilt.steerX += (rawSteer - tilt.steerX)*0.45;
   tilt.fb += (rawFB - tilt.fb)*0.45;
-  gammaVal.textContent='Gamma: '+Math.round(tilt.gamma)+'° · Steuer: '+tilt.steerX.toFixed(2);
-  betaVal.textContent='Beta: '+Math.round(tilt.beta)+'° · Vor/Zurück: '+tilt.fb.toFixed(2);
+  gammaVal.textContent='Seitlich: '+Math.round(tilt.roll)+'° · Steuer: '+tilt.steerX.toFixed(2);
+  betaVal.textContent='Kippwinkel: '+Math.round(tilt.pitch)+'° · Vor/Zurück: '+tilt.fb.toFixed(2);
   var pctLR=tilt.steerX*50; if(!tilt.active) return; fillLR.style.left=pctLR<0?(50+pctLR)+'%':'50%'; fillLR.style.width=Math.abs(pctLR)+'%';
   var pctFB=tilt.fb*50; fillFB.style.left=pctFB<0?(50+pctFB)+'%':'50%'; fillFB.style.width=Math.abs(pctFB)+'%';
 }
@@ -1310,7 +1490,7 @@ function enableTilt(){
     window.addEventListener('deviceorientation', handleOrientation);
     tilt.active=true;
     document.getElementById('btnTilt').textContent='📱 Neigung aktiv ✓';
-    setStatus('<strong>Neigung aktiv!</strong> Halte das Handy so, wie du spielen willst, tippe ggf. auf <strong>Kalibrieren</strong>. Links/rechts = carven, vor/zurück = Tricks & Tempo.');
+    setStatus('<strong>Neigung aktiv!</strong> Halte das Handy so, wie du spielen willst, die Haltung beim Start ist die Mitte. Links/rechts = carven, nach vorn = sanft bremsen, nach hinten = schneller.');
   }
   if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function'){
     DeviceOrientationEvent.requestPermission().then(function(r){ if(r==='granted') on(); else setStatus('Neigungs-Zugriff nicht erlaubt – Tastatur/Touch geht weiterhin.'); }).catch(function(){ setStatus('Neigung konnte nicht aktiviert werden.'); });
@@ -1318,26 +1498,29 @@ function enableTilt(){
   else setStatus('Dieses Gerät meldet keine Neigungsdaten – nutze Tastatur oder Touch.');
 }
 document.getElementById('btnTilt').addEventListener('click', enableTilt);
-document.getElementById('btnStartTilt').addEventListener('click', function(){ enableTilt(); startGame(); goFullscreen(); });
-document.getElementById('btnCalibrate').addEventListener('click', function(){ tilt.baseGamma=tilt.gamma; tilt.baseBeta=tilt.beta; tilt.calibrated=true; setStatus('<strong>Kalibriert!</strong> Aktuelle Haltung ist jetzt die Mitte (Gamma '+Math.round(tilt.gamma)+'°, Beta '+Math.round(tilt.beta)+'°).'); beep(760,0.08,'sine',0.05); });
+
+document.getElementById('btnCalibrate').addEventListener('click', function(){ calibrateTilt(); setStatus('<strong>Kalibriert!</strong> Aktuelle Haltung ist jetzt die Mitte (seitlich '+Math.round(tilt.roll)+'°, vor/zurück '+Math.round(tilt.pitch)+'°).'); beep(760,0.08,'sine',0.05); });
 
 // ⚙️ Einstellungs-Button: Panel mit allem an einem Ort
-var settingsPanel=document.getElementById('settingsPanel');
+settingsPanel=document.getElementById('settingsPanel');
+var pausedBySettings=false;
 function toggleSettings(force){
   var show = typeof force==='boolean' ? force : settingsPanel.hidden;
   settingsPanel.hidden=!show;
+  if(show && state.mode==='playing'){ pauseGame(); pausedBySettings=true; }
+  else if(!show && state.mode==='paused' && (pausedBySettings||levelDirty)){ if(levelDirty) startGame(); else pauseGame(); pausedBySettings=false; }
+  if(!show) pausedBySettings=false;
+  syncPause();
   if(show){ shell.classList.remove('ui-hidden'); document.body.classList.remove('ui-hidden'); clearTimeout(uiTimer); pokeUI(); updateFsStatus(); }
 }
 document.getElementById('btnSettings').addEventListener('click', function(e){ e.stopPropagation(); toggleSettings(); });
 document.getElementById('setClose').addEventListener('click', function(){ toggleSettings(false); pokeUI(); });
 document.getElementById('setFullscreen').addEventListener('click', function(){ toggleFullscreen(); });
 document.getElementById('setTilt').addEventListener('click', function(){ enableTilt(); document.getElementById('setTilt').textContent='📱 Neigung ✓'; });
-document.getElementById('setCalibrate').addEventListener('click', function(){ tilt.baseGamma=tilt.gamma; tilt.baseBeta=tilt.beta; tilt.calibrated=true; setStatus('<strong>Kalibriert!</strong> Aktuelle Haltung ist jetzt die Mitte.'); beep(760,0.08,'sine',0.05); });
+document.getElementById('setCalibrate').addEventListener('click', function(){ calibrateTilt(); setStatus('<strong>Kalibriert!</strong> Aktuelle Haltung ist jetzt die Mitte.'); beep(760,0.08,'sine',0.05); });
 document.getElementById('setCam').addEventListener('click', function(){ cycleCam(); });
-document.getElementById('setPause').addEventListener('click', function(){ pauseGame(); document.getElementById('setPause').textContent = state.mode==='paused' ? '▶ Weiter' : '⏸ Pause'; });
+document.getElementById('setPause').addEventListener('click', function(){ if(pausedBySettings){ pausedBySettings=false; } else pauseGame(); document.getElementById('setPause').textContent = state.mode==='paused' ? '▶ Weiter' : '⏸ Pause'; });
 document.getElementById('setRestart').addEventListener('click', function(){ toggleSettings(false); startGame(); });
-document.getElementById('setJump').addEventListener('click', function(){ doJump(false); });
-document.getElementById('setAutoStart').addEventListener('click', function(){ toggleSettings(false); autoStartFullscreenTilt(); });
 document.getElementById('setSens').addEventListener('input', function(e){ var v=parseInt(e.target.value,10); settings.sens=v/100; document.getElementById('sensVal').textContent = v<90?'Sanft':(v>120?'Direkt':'Normal')+' ('+v+'%)'; });
 document.getElementById('setSpeed').addEventListener('input', function(e){ var v=parseInt(e.target.value,10); settings.speedFactor=v/100; document.getElementById('speedVal').textContent = v<90?'Gemütlich':(v>120?'Schnell':'Normal')+' ('+v+'%)'; });
 // Automatischer Start-Versuch beim Laden: ohne Berührung blocken Browser Fullscreen/Sensor,
@@ -1347,20 +1530,10 @@ window.addEventListener('load', function(){
   if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission!=='function' && 'DeviceOrientationEvent' in window){
     try{ enableTilt(); }catch(e){}
   }
-  setStatus('Bereit: <strong>Ein Tipp startet automatisch im Fullscreen mit Neigung.</strong> Einstellungen jederzeit über den ⚙️-Button unten links.');
+  setStatus('Bereit: <strong>„Losfahren“ startet im Fullscreen mit Neigung.</strong> Einstellungen jederzeit über den ⚙️-Button unten links.');
 });
-document.addEventListener('pointerdown', function autoOnce(e){
-  if(autoStarted || state.mode==='playing') return;
-  if(!e.target || !e.target.closest || !e.target.closest('#shell')) return;
-  if(e.target.closest('#settingsPanel') || e.target.closest('#btnSettings')) return;
-  autoStarted=true;
-  try{ goFullscreen(); }catch(err){}
-  try{ enableTilt(); }catch(err){}
-  if(!startOverlay.hidden){ startGame(); }
-});
-
 // PWA code display
-var MANIFEST_TEXT=JSON.stringify({name:'Snowboard 3D',short_name:'Snowboard 3D',description:'3D Snowboard-Spiel, nur per Handy-Neigung gesteuert, mit Bumps und Tricks. Ohne Kamera.',lang:'de',start_url:'.',scope:'.',display:'fullscreen',orientation:'any',background_color:'#0b2a4a',theme_color:'#0b2a4a',icons:[{src:'icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'}]},null,2);
+var MANIFEST_TEXT=JSON.stringify({name:'Snowboard 3D',short_name:'Snowboard 3D',description:'3D Snowboard-Spiel, per Handy-Neigung gesteuert, mit Bumps und Tricks. Ohne Kamera.',lang:'de',start_url:'.',scope:'.',display:'fullscreen',orientation:'any',background_color:'#0b2a4a',theme_color:'#0b2a4a',icons:[{src:'icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'}]},null,2);
 document.getElementById('manifestCode').textContent=MANIFEST_TEXT;
 document.querySelectorAll('[data-copy]').forEach(function(btn){ btn.addEventListener('click', function(){ var text=document.getElementById(btn.getAttribute('data-copy')).textContent; function done(){ btn.textContent='Kopiert ✓'; setTimeout(function(){ btn.textContent='Kopieren'; },1500); } if(navigator.clipboard) navigator.clipboard.writeText(text).then(done).catch(done); else done(); }); });
 document.querySelectorAll('[data-download]').forEach(function(btn){ btn.addEventListener('click', function(){ var blob=new Blob([MANIFEST_TEXT],{type:'text/plain;charset=utf-8'}); var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='manifest.webmanifest'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },400); }); });
@@ -1370,7 +1543,7 @@ if('serviceWorker' in navigator){ try{ navigator.serviceWorker.register('data:ap
 var ok=initThree();
 if(ok){ // pre-spawn a few bumps/obstacles for idle view
   for(var i=0;i<6;i++){ spawnObstacle(); obstacles[obstacles.length-1].z=-15-i*18; obstacles[obstacles.length-1].mesh.position.z=obstacles[obstacles.length-1].z; }
-  animate(); updateHUD();
+  syncMenus(); animate(); updateHUD();
 }
 })();
 </script>

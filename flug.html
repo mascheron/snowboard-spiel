@@ -160,6 +160,14 @@
   @media (orientation:portrait) and (max-width:699px){ .hint{ bottom:auto; top:calc(124px + var(--st)); } .trick-toast{ top:calc(208px + var(--st)); } }
   #pauseOverlay .btn.primary,#overOverlay .btn.primary{ width:100%; min-height:58px; font-size:1.1rem; margin-bottom:10px; } .over-row{ display:flex; flex-wrap:wrap; gap:8px; } .over-row .btn{ flex:1 1 130px; }
   .trick-pad.wait .tbtn{ opacity:.55; } .tbtn.turbo{ position:relative; overflow:hidden; } @media (max-width:374px){ .trick-pad .grp{ gap:5px; } .tbtn{ min-width:54px; padding:6px 4px; font-size:.7rem; } } #turboBar{ position:absolute; left:0; bottom:0; height:5px; width:100%; background:#ffd23f; }
+  /* vier Spiele: 2 x 2 */
+  .su .su-games,.settings-panel .su-games{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-width:460px; }
+  .su .su-game,.settings-panel .su-game{ flex-direction:row; justify-content:flex-start; text-align:left; gap:9px; padding:7px 11px; min-width:0; }
+  .su .su-game:not([aria-current]){ background:rgba(6,24,42,.84); }
+  .su .su-game{ min-height:58px; font-size:clamp(.92rem,3.9vw,1.05rem); } .su .su-game svg{ width:30px; height:30px; } .su-game small{ font-size:.72rem; }
+  .su .su-game.soon,.settings-panel .su-game.soon{ opacity:1; cursor:default; border-style:dashed; } .su-game.soon svg,.su-game.soon span{ opacity:.72; }
+  @media (max-width:350px){ .su .su-game,.settings-panel .su-game{ gap:7px; padding:6px 8px; } .su .su-game svg,.settings-panel .su-game svg{ width:24px; height:24px; } .su-game small{ font-size:.68rem; } }
+  @media (orientation:landscape) and (max-height:560px){ .su .su-games{ max-width:400px; } .su .su-game{ min-height:50px; } }
 </style>
 </head>
 <body>
@@ -197,8 +205,9 @@
     <h2>Einstellungen</h2>
       <nav class="su-games" aria-label="Spiel wählen">
         <a class="su-game" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20l25 7M19 5.5a2.4 2.4 0 1 0 .1 0M17 11l-5 4 5 3-2 5M17 11l5 3 4-1M12 15l-4 6"/></svg><span>Snowboard<small>Piste &amp; Tricks</small></span></a>
-        <div class="su-game" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 15L16 5l14 10-14-3zM16 12v9M9 13.500l7 7.500 7-7.500M9 23c5-3 10-3 14 0"/></svg><span>Fliegen<small>Berg &amp; Tal</small></span></div>
-        <div class="su-game soon" aria-disabled="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h9l4-6h6l-2 6h9c-1 4-4 6-8 6H9c-3 0-5-2-6-6zM15 12l-2-4h-3M3 28c3-2 6-2 9 0s6 2 9 0 5-2 8 0"/></svg><span>Jetski<small>Kommt bald</small></span></div>
+        <div class="su-game" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 15L16 5l14 10-14-3zM16 12v9M9 13.500l7 7.500 7-7.500M9 23c5-3 10-3 14 0"/></svg><span>Fliegen<small>Glider &amp; Wingsuit</small></span></div>
+        <a class="su-game" href="jetski.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h9l4-6h6l-2 6h9c-1 4-4 6-8 6H9c-3 0-5-2-6-6zM15 12l-2-4h-3M3 28c3-2 6-2 9 0s6 2 9 0 5-2 8 0"/></svg><span>Jetski<small>Wellen &amp; Tricks</small></span></a>
+        <div class="su-game soon" aria-disabled="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V11c0-3 2-5 5-5h11c4 0 6 6 8 12v5h-3M4 23h1M11 23h8M4 15h23M17 6v9M4 9H2"/><circle cx="8" cy="23.500" r="3"/><circle cx="22" cy="23.500" r="3"/></svg><span>Tuk-Tuk<small>Kommt bald</small></span></div>
       </nav>
     <h3>Fluggerät</h3><div class="seg two" role="group" aria-label="Fluggerät"><button type="button" data-craft="glider">Hängegleiter</button><button type="button" data-craft="wingsuit">Wingsuit</button></div>
     <h3>Schwierigkeit</h3><div class="seg" role="group" aria-label="Schwierigkeit"><button type="button" data-diff="leicht">Gemütlich</button><button type="button" data-diff="normal">Normal</button><button type="button" data-diff="schwer">Sportlich</button><button type="button" data-diff="extrem">Extrem</button></div><p id="diffInfo"></p>
@@ -225,8 +234,9 @@
       <h1>Fliegen <span>3D</span></h1>
       <nav class="su-games" aria-label="Spiel wählen">
         <a class="su-game" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20l25 7M19 5.5a2.4 2.4 0 1 0 .1 0M17 11l-5 4 5 3-2 5M17 11l5 3 4-1M12 15l-4 6"/></svg><span>Snowboard<small>Piste &amp; Tricks</small></span></a>
-        <div class="su-game" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 15L16 5l14 10-14-3zM16 12v9M9 13.500l7 7.500 7-7.500M9 23c5-3 10-3 14 0"/></svg><span>Fliegen<small>Berg &amp; Tal</small></span></div>
-        <div class="su-game soon" aria-disabled="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h9l4-6h6l-2 6h9c-1 4-4 6-8 6H9c-3 0-5-2-6-6zM15 12l-2-4h-3M3 28c3-2 6-2 9 0s6 2 9 0 5-2 8 0"/></svg><span>Jetski<small>Kommt bald</small></span></div>
+        <div class="su-game" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 15L16 5l14 10-14-3zM16 12v9M9 13.500l7 7.500 7-7.500M9 23c5-3 10-3 14 0"/></svg><span>Fliegen<small>Glider &amp; Wingsuit</small></span></div>
+        <a class="su-game" href="jetski.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h9l4-6h6l-2 6h9c-1 4-4 6-8 6H9c-3 0-5-2-6-6zM15 12l-2-4h-3M3 28c3-2 6-2 9 0s6 2 9 0 5-2 8 0"/></svg><span>Jetski<small>Wellen &amp; Tricks</small></span></a>
+        <div class="su-game soon" aria-disabled="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V11c0-3 2-5 5-5h11c4 0 6 6 8 12v5h-3M4 23h1M11 23h8M4 15h23M17 6v9M4 9H2"/><circle cx="8" cy="23.500" r="3"/><circle cx="22" cy="23.500" r="3"/></svg><span>Tuk-Tuk<small>Kommt bald</small></span></div>
       </nav>
       </div>
       <div class="su-bottom">

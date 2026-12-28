@@ -226,6 +226,14 @@
     .overlay{ padding:10px; overflow-y:auto; }
     .overlay .panel{ padding:14px; }
   }
+  /* vier Spiele: 2 x 2 */
+  .su .su-games,.settings-panel .su-games{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-width:460px; }
+  .su .su-game,.settings-panel .su-game{ flex-direction:row; justify-content:flex-start; text-align:left; gap:9px; padding:7px 11px; min-width:0; }
+  .su .su-game:not([aria-current]){ background:rgba(6,24,42,.84); }
+  .su .su-game{ min-height:58px; font-size:clamp(.92rem,3.9vw,1.05rem); } .su .su-game svg{ width:30px; height:30px; } .su-game small{ font-size:.72rem; }
+  .su .su-game.soon,.settings-panel .su-game.soon{ opacity:1; cursor:default; border-style:dashed; } .su-game.soon svg,.su-game.soon span{ opacity:.72; }
+  @media (max-width:350px){ .su .su-game,.settings-panel .su-game{ gap:7px; padding:6px 8px; } .su .su-game svg,.settings-panel .su-game svg{ width:24px; height:24px; } .su-game small{ font-size:.68rem; } }
+  @media (orientation:landscape) and (max-height:560px){ .su .su-games{ max-width:400px; } .su .su-game{ min-height:50px; } }
 </style>
 </head>
 <body>
@@ -256,8 +264,10 @@
       <div class="settings-panel" id="settingsPanel" hidden role="dialog" aria-label="Einstellungen">
         <h3>⚙️ Einstellungen</h3>
 <nav class="su-games" aria-label="Spiel wählen">
-              <div class="su-game" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20l25 7M19 5.5a2.4 2.4 0 1 0 .1 0M17 11l-5 4 5 3-2 5M17 11l5 3 4-1M12 15l-4 6"/></svg><span>Snowboard<small>Piste &amp; Tricks</small></span></div>
-              <a class="su-game" href="flug.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 15L16 5l14 10-14-3zM16 12v9M9 13.500l7 7.500 7-7.500M9 23c5-3 10-3 14 0"/></svg><span>Fliegen<small>Glider &amp; Wingsuit</small></span></a>
+        <div class="su-game" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20l25 7M19 5.5a2.4 2.4 0 1 0 .1 0M17 11l-5 4 5 3-2 5M17 11l5 3 4-1M12 15l-4 6"/></svg><span>Snowboard<small>Piste &amp; Tricks</small></span></div>
+        <a class="su-game" href="flug.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 15L16 5l14 10-14-3zM16 12v9M9 13.500l7 7.500 7-7.500M9 23c5-3 10-3 14 0"/></svg><span>Fliegen<small>Glider &amp; Wingsuit</small></span></a>
+        <a class="su-game" href="jetski.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h9l4-6h6l-2 6h9c-1 4-4 6-8 6H9c-3 0-5-2-6-6zM15 12l-2-4h-3M3 28c3-2 6-2 9 0s6 2 9 0 5-2 8 0"/></svg><span>Jetski<small>Wellen &amp; Tricks</small></span></a>
+        <div class="su-game soon" aria-disabled="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V11c0-3 2-5 5-5h11c4 0 6 6 8 12v5h-3M4 23h1M11 23h8M4 15h23M17 6v9M4 9H2"/><circle cx="8" cy="23.500" r="3"/><circle cx="22" cy="23.500" r="3"/></svg><span>Tuk-Tuk<small>Kommt bald</small></span></div>
             </nav>
         <label><span>Schwierigkeit</span></label>
         <div class="seg" role="group" aria-label="Schwierigkeit"><button type="button" data-diff="leicht">Gemütlich</button><button type="button" data-diff="normal">Normal</button><button type="button" data-diff="schwer">Sportlich</button><button type="button" data-diff="extrem">Extrem</button></div>
@@ -300,8 +310,10 @@
           <div class="su-top">
             <h1>Snowboard <span>3D</span></h1>
             <nav class="su-games" aria-label="Spiel wählen">
-              <div class="su-game" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20l25 7M19 5.5a2.4 2.4 0 1 0 .1 0M17 11l-5 4 5 3-2 5M17 11l5 3 4-1M12 15l-4 6"/></svg><span>Snowboard<small>Piste &amp; Tricks</small></span></div>
-              <a class="su-game" href="flug.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 15L16 5l14 10-14-3zM16 12v9M9 13.500l7 7.500 7-7.500M9 23c5-3 10-3 14 0"/></svg><span>Fliegen<small>Glider &amp; Wingsuit</small></span></a>
+        <div class="su-game" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20l25 7M19 5.5a2.4 2.4 0 1 0 .1 0M17 11l-5 4 5 3-2 5M17 11l5 3 4-1M12 15l-4 6"/></svg><span>Snowboard<small>Piste &amp; Tricks</small></span></div>
+        <a class="su-game" href="flug.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 15L16 5l14 10-14-3zM16 12v9M9 13.500l7 7.500 7-7.500M9 23c5-3 10-3 14 0"/></svg><span>Fliegen<small>Glider &amp; Wingsuit</small></span></a>
+        <a class="su-game" href="jetski.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h9l4-6h6l-2 6h9c-1 4-4 6-8 6H9c-3 0-5-2-6-6zM15 12l-2-4h-3M3 28c3-2 6-2 9 0s6 2 9 0 5-2 8 0"/></svg><span>Jetski<small>Wellen &amp; Tricks</small></span></a>
+        <div class="su-game soon" aria-disabled="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V11c0-3 2-5 5-5h11c4 0 6 6 8 12v5h-3M4 23h1M11 23h8M4 15h23M17 6v9M4 9H2"/><circle cx="8" cy="23.500" r="3"/><circle cx="22" cy="23.500" r="3"/></svg><span>Tuk-Tuk<small>Kommt bald</small></span></div>
             </nav>
           </div>
           <div class="su-bottom">
@@ -1125,8 +1137,8 @@ function menuTimers(dt){
 }
 // Kamera auf dem Startbildschirm: langsamer Schwenk vor dem Fahrer
 function menuCamera(dt){
-  var t=REDUCED?1.2:U.time.value*0.22, up=camera.aspect<1, low=!up&&container.clientHeight<561; camPos.set((up?2.3:(low?3.6:3.2))+Math.sin(t)*0.6,1.5+Math.sin(t*0.7)*0.25,up?-0.2:(low?-0.4:0.6)); camLook.set(up?0:(low?-0.35:2.3),up?1.05:(low?1.1:1.4),6);
-  camera.position.copy(camPos); camera.lookAt(camLook); if(Math.abs(camera.fov-(up?62:50))>0.1){ camera.fov=up?62:50; camera.updateProjectionMatrix(); } if(riderParts.headG) riderParts.headG.visible=true;
+  var t=REDUCED?1.2:U.time.value*0.22, up=camera.aspect<1, low=!up&&container.clientHeight<561; camPos.set((up?2.3:(low?3.6:3.2))+Math.sin(t)*0.6,1.5+Math.sin(t*0.7)*0.25,up?-0.2:(low?-0.4:0.6)); camLook.set(up?0:(low?-1.9:2.3),up?1.75:(low?2.6:1.4),6);
+  camera.position.copy(camPos); camera.lookAt(camLook); if(Math.abs(camera.fov-(up?74:(low?72:50)))>0.1){ camera.fov=up?74:(low?72:50); camera.updateProjectionMatrix(); } if(riderParts.headG) riderParts.headG.visible=true;
 }
 
 function initThree(){

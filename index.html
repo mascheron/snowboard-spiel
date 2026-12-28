@@ -1472,7 +1472,7 @@ function settleRotation(sy,now){
   if(now-rot.since<250||(now-rot.still<200&&now-rot.since<1500)) return;
   if(rot.angle%180!==0&&sy<-0.25&&!rot.flip){ rot.flip=180; rot.still=now; return; } // Gerät meldet den Winkel seitenverkehrt
   calibrateTilt(); tilt.baseRoll=0; rot.since=0;
-  if(state.mode==='playing') showTrick((rot.angle%180?'QUERFORMAT':'HOCHFORMAT')+' · STEUERUNG ANGEPASST');
+  if(state.mode==='playing') showTrick(rot.angle%180?'QUERFORMAT AKTIV':'HOCHFORMAT AKTIV');
 }
 function handleOrientation(e){
   if(e.gamma===null && e.beta===null) return;

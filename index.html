@@ -1117,7 +1117,7 @@ function syncMenus(){
 }
 document.querySelectorAll('[data-lv]').forEach(function(b){ b.addEventListener('click',function(){ state.level=clamp(state.level+Number(b.getAttribute('data-lv')),1,unlocked); restartIn=0; updateRestart(); if(state.mode==='paused') levelDirty=true; applyMood(); syncMenus(); updateHUD(); beep(700,0.05,'sine',0.04); }); });
 document.querySelectorAll('[data-diff]').forEach(function(b){ b.addEventListener('click',function(){ diffId=b.getAttribute('data-diff'); save('sb3d.diff',diffId); var full=state.lives>=state.maxLives; state.maxLives=diff().lives; state.lives=full?state.maxLives:Math.min(state.lives,state.maxLives); state.missed=Math.min(state.missed,diff().miss); syncMenus(); updateHUD(); beep(700,0.05,'sine',0.04); }); });
-function updateRestart(){ document.getElementById('btnAgain').textContent=restartIn>0?'Level '+state.level+' startet in '+Math.ceil(restartIn):'Level '+state.level+' starten'; document.getElementById('btnStay').hidden=restartIn<=0; }
+function updateRestart(){ document.getElementById('btnAgain').textContent=restartIn>0?'Neuer Versuch in '+Math.ceil(restartIn):'Level '+state.level+' starten'; document.getElementById('btnStay').hidden=restartIn<=0; }
 function showMenu(){ state.mode='idle'; restartIn=0; overOverlay.hidden=true; startOverlay.hidden=false; shell.classList.add('menu'); resetGame(); state.mode='idle'; syncMenus(); }
 function menuTimers(dt){
   if(document.hidden) return;

@@ -383,6 +383,7 @@ var state={ mode:'idle', level:1, score:0, lvScore:0, lvRings:0, lvTricks:0, rin
 var keys={left:false,right:false,up:false,down:false}, pad={roll:0,loop:false};
 var CAM_NAMES=['Verfolger-Kamera','Nah dran','Ich-Perspektive','Seiten-Kamera'];
 var pointerSteer=null, pointerFB=null, pointerMute=false;
+state.tS=0; state.tF=0;
 var tilt={ active:false, gamma:0, beta:45, steerX:0, fb:0, roll:0, pitch:42, baseRoll:0, basePitch:42, calibrated:false };
 var settings={ sens:1 };
 var drag={ id:null, x:0, y:0, sx:0, sy:0, bx:0, by:0, t:0, on:false, steer:0, fb:0, menu:false };
@@ -977,14 +978,18 @@ function mult(){ return Math.min(3,1+Math.floor(state.combo/5)); }
 function addScore(p){ state.score+=p; state.lvScore+=p; }
 function fly(dt){
   var C=craft, sf=state.sf, vT=C.vT*sf, auto=state.mode!=='playing'||bot, a=auto?autopilot():null, steer=auto?a.steer:currentSteer(), fb=auto?a.fb:currentFB(), k; steer=clamp(steer,-1,1); fb=clamp(fb,-1,1);
+  // Wingsuit mit Neigung: Bewegung nachziehen lassen, Tasten und Wischen bleiben direkt
+  var soft=C.id==='wingsuit'&&!auto&&tilt.active&&tilt.seen&&!drag.on&&!state.trick, bR=soft?3.4:C.bankRate, pR=soft?2.4:C.pr;
+  if(soft&&!(keys.left||keys.right)) steer=state.tS+=(steer-state.tS)*(1-Math.exp(-dt*6)); else { state.tS=steer; bR=C.bankRate; }
+  if(soft&&!(keys.down||keys.up)) fb=state.tF+=(fb-state.tF)*(1-Math.exp(-dt*6)); else { state.tF=fb; pR=C.pr; }
   state.steer+=(steer-state.steer)*(1-Math.exp(-dt*14)); state.fb+=(fb-state.fb)*(1-Math.exp(-dt*12));
   state.cool=Math.max(0,state.cool-dt); state.invuln=Math.max(0,state.invuln-dt); state.hit=Math.max(0,state.hit-dt);
-  var bk=steer*C.bank, db=clamp((bk-state.bank)*4.5,-C.bankRate,C.bankRate); state.bank+=db*dt; state.bank=clamp(state.bank,-C.bank,C.bank);
+  var bk=steer*C.bank, db=clamp((bk-state.bank)*4.5,-bR,bR); state.bank+=db*dt; state.bank=clamp(state.bank,-C.bank,C.bank);
   var vy0=valleyYaw(state.z-20), tr=C.turn*(state.stall>0?0.4:1)*Math.pow(vT/Math.max(state.v,C.vMin*Math.min(1,state.sf)),0.25); state.yaw+=tr*Math.sin(state.bank)/Math.sin(C.bank)*dt*(state.trick==='loop'?0.4:1);
   if(Math.abs(steer)<0.12) state.yaw+=(vy0-state.yaw)*(1-Math.exp(-dt*0.55)); state.yaw=clamp(state.yaw,vy0-1.05,vy0+1.05);
   var lat=state.x-cx(state.z), lim=BI[biome].lim, out=Math.abs(lat)-lim; if(out>0){ state.x-=Math.sign(lat)*Math.min(12,out*0.8)*dt; state.yaw+=(vy0-Math.sign(lat)*0.35-state.yaw)*(1-Math.exp(-dt*1.4)); }
   // Nickwinkel, Tempo, Strömungsabriss
-  var want=-fb*(fb>0?C.dn:C.up); if(state.stall>0){ state.stall-=dt; want=-0.30; } state.pitch+=clamp((want-state.pitch)*3.2,-C.pr,C.pr)*dt;
+  var want=-fb*(fb>0?C.dn:C.up); if(state.stall>0){ state.stall-=dt; want=-0.30; } state.pitch+=clamp((want-state.pitch)*3.2,-pR,pR)*dt;
   state.v+=(-(state.pitch>0&&C.gUp||C.g)*sf*Math.sin(state.pitch)-(state.v>vT&&C.kFast||C.k)*(state.v-vT))*dt; // Wingsuit: Sturzflug beschleunigt stark, Steigen bremst nur leicht
   if(state.turbo>0){ state.turbo-=dt; state.v+=C.vT*0.62*sf*dt; } state.turboCd=Math.max(0,(state.turboCd||0)-dt); state.v=clamp(state.v,C.vMin*Math.min(1,state.sf)*0.8,C.vMax*Math.max(1,sf)); 
   if(state.v<C.vMin*Math.min(1,state.sf)&&state.stall<=0&&!state.trick){ state.stall=1.3; if(state.mode==='playing'){ showTrick('ZU LANGSAM · NASE RUNTER'); beep(190,0.35,'sawtooth',0.035); } }
@@ -1173,7 +1178,8 @@ function handleOrientation(e){
   if(rot.since){ settleRotation(sy,now); return; }
   if(!tilt.calibrated) calibrateTilt();
   var dp=tilt.basePitch-tilt.pitch; if(dp>180) dp-=360; if(dp<-180) dp+=360;
-  var rawSteer=clamp((tilt.roll-tilt.baseRoll)*settings.sens/16,-1,1), rawFB=clamp(dp*settings.sens/18,-1,1); // + = Oberkante nach vorn gekippt
+  var ws=craft.id==='wingsuit', rawSteer=clamp((tilt.roll-tilt.baseRoll)*settings.sens/(ws?21:16),-1,1), rawFB=clamp(dp*settings.sens/(ws?23:18),-1,1); // + = Oberkante nach vorn gekippt
+  if(ws){ rawSteer*=0.65+0.35*Math.abs(rawSteer); rawFB*=0.65+0.35*Math.abs(rawFB); } // Wingsuit: kleine Neigungen wirken sanft, volle Neigung bleibt voll
   // Totzone gegen Handzittern + Tiefpass-Glättung: ruhige, präzise Steuerung statt Wackeln
   if(Math.abs(tilt.roll-tilt.baseRoll)>50){ rawSteer=0; rawFB=0; } // Handy wird gerade gedreht
   if(Math.abs(rawSteer)<0.07) rawSteer=0;

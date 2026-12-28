@@ -206,7 +206,7 @@
         <a class="su-game" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20l25 7M19 5.5a2.4 2.4 0 1 0 .1 0M17 11l-5 4 5 3-2 5M17 11l5 3 4-1M12 15l-4 6"/></svg><span>Snowboard<small>Piste &amp; Tricks</small></span></a>
         <a class="su-game" href="flug.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 15L16 5l14 10-14-3zM16 12v9M9 13.500l7 7.500 7-7.500M9 23c5-3 10-3 14 0"/></svg><span>Fliegen<small>Glider &amp; Wingsuit</small></span></a>
         <div class="su-game" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h9l4-6h6l-2 6h9c-1 4-4 6-8 6H9c-3 0-5-2-6-6zM15 12l-2-4h-3M3 28c3-2 6-2 9 0s6 2 9 0 5-2 8 0"/></svg><span>Jetski<small>Wellen &amp; Tricks</small></span></div>
-        <div class="su-game soon" aria-disabled="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V11c0-3 2-5 5-5h11c4 0 6 6 8 12v5h-3M4 23h1M11 23h8M4 15h23M17 6v9M4 9H2"/><circle cx="8" cy="23.500" r="3"/><circle cx="22" cy="23.500" r="3"/></svg><span>Tuk-Tuk<small>Kommt bald</small></span></div>
+        <a class="su-game" href="tuktuk.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V11c0-3 2-5 5-5h11c4 0 6 6 8 12v5h-3M4 23h1M11 23h8M4 15h23M17 6v9M4 9H2"/><circle cx="8" cy="23.500" r="3"/><circle cx="22" cy="23.500" r="3"/></svg><span>Tuk-Tuk<small>Sri Lanka</small></span></a>
       </nav>
     <h3>Schwierigkeit</h3><div class="seg" role="group" aria-label="Schwierigkeit"><button type="button" data-diff="leicht">Gemütlich</button><button type="button" data-diff="normal">Normal</button><button type="button" data-diff="schwer">Sportlich</button><button type="button" data-diff="extrem">Extrem</button></div><p id="diffInfo"></p>
     <h3>Level</h3><div class="stepper" data-stepper role="group" aria-label="Level wählen"><button type="button" data-lv="-1" aria-label="Voriges Level">‹</button><div aria-live="polite"><b data-lvname>Level 1</b><small data-lvgoal></small></div><button type="button" data-lv="1" aria-label="Nächstes Level">›</button></div>
@@ -234,7 +234,7 @@
         <a class="su-game" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20l25 7M19 5.5a2.4 2.4 0 1 0 .1 0M17 11l-5 4 5 3-2 5M17 11l5 3 4-1M12 15l-4 6"/></svg><span>Snowboard<small>Piste &amp; Tricks</small></span></a>
         <a class="su-game" href="flug.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 15L16 5l14 10-14-3zM16 12v9M9 13.500l7 7.500 7-7.500M9 23c5-3 10-3 14 0"/></svg><span>Fliegen<small>Glider &amp; Wingsuit</small></span></a>
         <div class="su-game" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h9l4-6h6l-2 6h9c-1 4-4 6-8 6H9c-3 0-5-2-6-6zM15 12l-2-4h-3M3 28c3-2 6-2 9 0s6 2 9 0 5-2 8 0"/></svg><span>Jetski<small>Wellen &amp; Tricks</small></span></div>
-        <div class="su-game soon" aria-disabled="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V11c0-3 2-5 5-5h11c4 0 6 6 8 12v5h-3M4 23h1M11 23h8M4 15h23M17 6v9M4 9H2"/><circle cx="8" cy="23.500" r="3"/><circle cx="22" cy="23.500" r="3"/></svg><span>Tuk-Tuk<small>Kommt bald</small></span></div>
+        <a class="su-game" href="tuktuk.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V11c0-3 2-5 5-5h11c4 0 6 6 8 12v5h-3M4 23h1M11 23h8M4 15h23M17 6v9M4 9H2"/><circle cx="8" cy="23.500" r="3"/><circle cx="22" cy="23.500" r="3"/></svg><span>Tuk-Tuk<small>Sri Lanka</small></span></a>
       </nav>
       </div>
       <div class="su-bottom">
@@ -258,7 +258,7 @@
   <section class="overlay" id="pauseOverlay" hidden role="dialog" aria-label="Pause"><div class="panel">
     <h2>Pause</h2><p id="pauseText"></p>
     <button class="btn primary" id="btnResume" type="button">Weiterfahren</button>
-    <div class="over-row"><button class="btn" id="btnPauseRestart" type="button">Level neu starten</button><button class="btn" id="btnPauseSettings" type="button">Einstellungen</button><button class="btn" id="btnStop" type="button">Beenden</button></div>
+    <div class="over-row"><button class="btn" id="btnPauseRestart" type="button">Level neu starten</button><button class="btn" id="btnPauseSettings" type="button">Einstellungen</button><button class="btn" id="btnPauseSound" type="button">Ton</button><button class="btn" id="btnPauseCam" type="button">Perspektive</button><button class="btn" id="btnPauseFs" type="button">Vollbild</button><button class="btn" id="btnStop" type="button">Beenden</button></div>
   </div></section>
   <section class="overlay" id="overOverlay" hidden><div class="panel">
     <h2>Fahrt vorbei!</h2><div class="big-score"><span id="finalScore">0</span> Punkte</div>
@@ -943,7 +943,7 @@ function loadLevel(n,flow){ // flow: während der Fahrt weiter, Lage und Tempo b
 var veil=1;
 function gone(){ ['startOverlay','overOverlay','pauseOverlay'].forEach(function(i){ $(i).hidden=true; }); shell.classList.remove('menu'); }
 function resetInput(){ keys.left=keys.right=keys.up=keys.down=false; pointerSteer=pointerFB=null; drag.id=null; drag.on=false; drag.steer=drag.fb=0; }
-function startGame(){ tilt.calibrated=false; initAudio(); restartIn=0; levelDirty=false; pausedBySettings=false; settingsPanel.hidden=true; resetInput(); state.score=state.dist=state.rings=state.tricks=state.bestCombo=state.stars=0; state.maxLives=state.lives=diff.lives; state.missTotal=0; loadLevel(state.level); state.mode='playing'; gone(); syncMenus(); syncPause(); updateHUD(); showTrick('LEVEL '+state.level+' · '+levelDef(state.level)[0].toUpperCase()); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); pokeUI(); if(state.level===1) hint('Fahre zwischen den Bojen durch. '+(MOBILE?'Neigen oder wischen lenkt, hochwischen am Rand zeigt das Menü.':'Pfeiltasten lenken, ↑ gibt Gas, ↓ bremst, Leertaste springt.'),5200); }
+function startGame(){ tilt.calibrated=false; initAudio(); restartIn=0; levelDirty=false; pausedBySettings=false; settingsPanel.hidden=true; resetInput(); state.score=state.dist=state.rings=state.tricks=state.bestCombo=state.stars=0; state.maxLives=state.lives=diff.lives; state.missTotal=0; loadLevel(state.level); state.mode='playing'; gone(); syncMenus(); syncPause(); updateHUD(); showTrick('LEVEL '+state.level+' · '+levelDef(state.level)[0].toUpperCase()); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); pokeUI(); if(state.level===1) hint('Fahre zwischen den Bojen durch. '+(MOBILE?'Neigen oder wischen lenkt. Einstellungen findest du in der Pause.':'Pfeiltasten lenken, ↑ gibt Gas, ↓ bremst, Leertaste springt.'),5200); }
 function showUi(){ shell.classList.remove('ui-hidden'); clearTimeout(uiTimer); }
 var cloud=null, moodB=null, lvFlash=0; // Levelwechsel: Die Fahrt führt ohne Pause durch eine Nebelbank in die nächste Landschaft
 function moodGrab(){ return { c:[U.uHaze.value,U.uMid.value,U.uZen.value,U.uGlow.value,U.uSunC.value,sunL.color,hemi.color,hemi.groundColor].map(function(c){ return c.clone(); }), n:[sunL.intensity,hemi.intensity,renderer.toneMappingExposure], f:U.uFogD.value, r:U.uRidge.value.z }; }
@@ -968,7 +968,7 @@ function syncMenus(){ var n=state.level; document.querySelectorAll('[data-lvname
 function changed(){ restartIn=0; updateRestart(); if(state.mode==='paused') levelDirty=true; else if(state.mode==='idle'||state.mode==='over') loadLevel(state.level); syncMenus(); beep(700,0.05,'sine',0.04); }
 document.querySelectorAll('[data-lv]').forEach(function(b){ b.addEventListener('click',function(){ state.level=clamp(state.level+Number(b.getAttribute('data-lv')),1,reached); changed(); }); });
 document.querySelectorAll('[data-diff]').forEach(function(b){ b.addEventListener('click',function(){ diffId=b.getAttribute('data-diff'); diff=DIFFS[diffId]; store('sb3d.diff',diffId); changed(); }); });
-function syncPause(){ $('pauseOverlay').hidden=!(state.mode==='paused'&&settingsPanel.hidden); $('btnPauseGame').hidden=state.mode!=='playing'; if(state.mode==='paused') $('pauseText').textContent='Level '+state.level+': '+levelDef(state.level)[0]+' · '+state.score+' Punkte'; }
+function syncPause(){ document.body.classList.toggle('game-paused',state.mode==='paused'); var pS=document.getElementById('btnPauseSound'); if(pS) pS.textContent=muted?'Ton einschalten':'Ton ausschalten'; var pF=document.getElementById('btnPauseFs'); if(pF) pF.textContent=document.fullscreenElement||fakeFull?'Vollbild beenden':'Vollbild'; $('pauseOverlay').hidden=!(state.mode==='paused'&&settingsPanel.hidden); $('btnPauseGame').hidden=state.mode!=='playing'; if(state.mode==='paused') $('pauseText').textContent='Level '+state.level+': '+levelDef(state.level)[0]+' · '+state.score+' Punkte'; }
 function pauseGame(){ if(state.mode==='playing'){ state.mode='paused'; resetInput(); showUi(); } else if(state.mode==='paused'){ if(levelDirty){ startGame(); return; } state.mode='playing'; pokeUI(); } syncPause(); }
 var lastL='';
 function goalSet(id,a,b){ var e=$(id); e.querySelector('b').textContent=a+'/'+b; e.querySelector('i').style.setProperty('--p',clamp(a/b,0,1)); }
@@ -984,7 +984,7 @@ function hideUi(){ if(state.mode!=='playing') return; clearTimeout(uiTimer); she
 window.addEventListener('pointerdown',function(e){ if(e.pointerType==='mouse'||!shell.contains(e.target)||!shell.classList.contains('ui-hidden')) pokeUI(); },{passive:true});
 // Wischgeste am unteren Rand: hoch = Menüleiste, noch einmal hoch = Einstellungen, runter = ausblenden
 var swipe=null, SWIPE_MIN=36;
-function inMenuZone(y){ var r=shell.getBoundingClientRect(); return y>r.bottom-(state.mode==='playing'?Math.max(76,r.height*0.13):Math.max(150,r.height*0.35)); }
+function inMenuZone(y){ if(state.mode==='playing') return false; /* Menü nur im Pausenmodus */ var r=shell.getBoundingClientRect(); return y>r.bottom-(state.mode==='playing'?Math.max(76,r.height*0.13):Math.max(150,r.height*0.35)); }
 function endSwipe(dy){ var open=!settingsPanel.hidden; if(dy<0){ if(state.mode!=='playing') return; if(shell.classList.contains('ui-hidden')) pokeUI(); else if(!open) toggleSettings(true); } else if(open) toggleSettings(false); else hideUi(); }
 shell.addEventListener('touchstart',function(e){ swipe=null; if(e.touches.length!==1) return; var t=e.touches[0], inP=settingsPanel.contains(e.target); if(e.target.closest('.tbtn,input,.overlay')) return; if(inP?settingsPanel.scrollTop>0:!inMenuZone(t.clientY)) return; swipe={x:t.clientX,y:t.clientY,dx:0,dy:0,panel:inP}; },{passive:true});
 shell.addEventListener('touchmove',function(e){ if(!swipe) return; var t=e.touches[0]; swipe.dx=t.clientX-swipe.x; swipe.dy=t.clientY-swipe.y; if(Math.abs(swipe.dy)<Math.abs(swipe.dx)*1.2) return; if(Math.abs(swipe.dy)>SWIPE_MIN){ var s=swipe; swipe=null; if(!(s.panel&&s.dy<0)) endSwipe(s.dy); } },{passive:true});
@@ -1107,6 +1107,10 @@ function checkUpdate(){
   if(location.protocol==='file:') return;
   fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(r){ var t=r.ok&&r.headers.get('etag'); if(!t) return; t=t.replace(/^W\//,''); if(!pageTag) pageTag=t; else if(t!==pageTag&&state.mode==='idle'&&settingsPanel.hidden) location.reload(); }).catch(function(){});
 }
+document.getElementById('btnPauseSound').addEventListener('click',function(e){ e.stopPropagation(); toggleSound(); syncPause(); });
+document.getElementById('btnPauseCam').addEventListener('click',function(e){ e.stopPropagation(); cycleCam(); });
+document.getElementById('btnPauseFs').addEventListener('click',function(e){ e.stopPropagation(); toggleFullscreen(); setTimeout(syncPause,350); });
+document.addEventListener('fullscreenchange',syncPause);
 window.addEventListener('load',checkUpdate); document.addEventListener('visibilitychange',function(){ if(!document.hidden) checkUpdate(); }); setInterval(function(){ if(!document.hidden&&state.mode==='idle') checkUpdate(); },60000);
 syncMenus(); syncPause(); updateHUD(); requestAnimationFrame(animate);
 

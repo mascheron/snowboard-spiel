@@ -267,7 +267,7 @@
         <div class="su-game" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20l25 7M19 5.5a2.4 2.4 0 1 0 .1 0M17 11l-5 4 5 3-2 5M17 11l5 3 4-1M12 15l-4 6"/></svg><span>Snowboard<small>Piste &amp; Tricks</small></span></div>
         <a class="su-game" href="flug.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 15L16 5l14 10-14-3zM16 12v9M9 13.500l7 7.500 7-7.500M9 23c5-3 10-3 14 0"/></svg><span>Fliegen<small>Glider &amp; Wingsuit</small></span></a>
         <a class="su-game" href="jetski.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h9l4-6h6l-2 6h9c-1 4-4 6-8 6H9c-3 0-5-2-6-6zM15 12l-2-4h-3M3 28c3-2 6-2 9 0s6 2 9 0 5-2 8 0"/></svg><span>Jetski<small>Wellen &amp; Tricks</small></span></a>
-        <div class="su-game soon" aria-disabled="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V11c0-3 2-5 5-5h11c4 0 6 6 8 12v5h-3M4 23h1M11 23h8M4 15h23M17 6v9M4 9H2"/><circle cx="8" cy="23.500" r="3"/><circle cx="22" cy="23.500" r="3"/></svg><span>Tuk-Tuk<small>Kommt bald</small></span></div>
+        <a class="su-game" href="tuktuk.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V11c0-3 2-5 5-5h11c4 0 6 6 8 12v5h-3M4 23h1M11 23h8M4 15h23M17 6v9M4 9H2"/><circle cx="8" cy="23.500" r="3"/><circle cx="22" cy="23.500" r="3"/></svg><span>Tuk-Tuk<small>Sri Lanka</small></span></a>
             </nav>
         <label><span>Schwierigkeit</span></label>
         <div class="seg" role="group" aria-label="Schwierigkeit"><button type="button" data-diff="leicht">Gemütlich</button><button type="button" data-diff="normal">Normal</button><button type="button" data-diff="schwer">Sportlich</button><button type="button" data-diff="extrem">Extrem</button></div>
@@ -313,7 +313,7 @@
         <div class="su-game" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20l25 7M19 5.5a2.4 2.4 0 1 0 .1 0M17 11l-5 4 5 3-2 5M17 11l5 3 4-1M12 15l-4 6"/></svg><span>Snowboard<small>Piste &amp; Tricks</small></span></div>
         <a class="su-game" href="flug.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 15L16 5l14 10-14-3zM16 12v9M9 13.500l7 7.500 7-7.500M9 23c5-3 10-3 14 0"/></svg><span>Fliegen<small>Glider &amp; Wingsuit</small></span></a>
         <a class="su-game" href="jetski.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h9l4-6h6l-2 6h9c-1 4-4 6-8 6H9c-3 0-5-2-6-6zM15 12l-2-4h-3M3 28c3-2 6-2 9 0s6 2 9 0 5-2 8 0"/></svg><span>Jetski<small>Wellen &amp; Tricks</small></span></a>
-        <div class="su-game soon" aria-disabled="true"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V11c0-3 2-5 5-5h11c4 0 6 6 8 12v5h-3M4 23h1M11 23h8M4 15h23M17 6v9M4 9H2"/><circle cx="8" cy="23.500" r="3"/><circle cx="22" cy="23.500" r="3"/></svg><span>Tuk-Tuk<small>Kommt bald</small></span></div>
+        <a class="su-game" href="tuktuk.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V11c0-3 2-5 5-5h11c4 0 6 6 8 12v5h-3M4 23h1M11 23h8M4 15h23M17 6v9M4 9H2"/><circle cx="8" cy="23.500" r="3"/><circle cx="22" cy="23.500" r="3"/></svg><span>Tuk-Tuk<small>Sri Lanka</small></span></a>
             </nav>
           </div>
           <div class="su-bottom">
@@ -331,7 +331,7 @@
           <h2>Pause</h2>
           <p id="pauseText"></p>
           <button class="btn primary" id="btnResume" type="button">Weiterfahren</button>
-          <div class="over-row"><button class="btn" id="btnPauseRestart" type="button">Level neu starten</button><button class="btn" id="btnPauseSettings" type="button">Einstellungen</button><button class="btn" id="btnStop" type="button">Beenden</button></div>
+          <div class="over-row"><button class="btn" id="btnPauseRestart" type="button">Level neu starten</button><button class="btn" id="btnPauseSettings" type="button">Einstellungen</button><button class="btn" id="btnPauseSound" type="button">Ton</button><button class="btn" id="btnPauseCam" type="button">Perspektive</button><button class="btn" id="btnPauseFs" type="button">Vollbild</button><button class="btn" id="btnStop" type="button">Beenden</button></div>
         </div>
       </div>
 
@@ -391,7 +391,7 @@
       <span class="chip teal">⚙️ Einstellungen-Button</span>
     </div>
   </section>
-    <p class="status-line" id="statusLine">Status: „Losfahren“ startet im Fullscreen mit Neigung. Alles andere stellst du über den kleinen <strong>⚙️-Button</strong> unten links ein. Hoch- oder Querformat, beides geht.</p>
+    <p class="status-line" id="statusLine">Status: „Losfahren“ startet im Fullscreen mit Neigung. Alles andere stellst du in der Pause unter <strong>Einstellungen</strong> ein. Hoch- oder Querformat, beides geht.</p>
 
     <section>
       <h2>So spielst du – Neigen, Trick-Tasten & Perspektiven</h2>
@@ -401,7 +401,7 @@
         <li><span class="num">3</span><div><b>Vor / Zurück neigen = Tempo, Bremsen & Tricks</b><span>Auf dem Boden bremst du sanft, wenn du nach vorn neigst. Nach hinten neigen macht schneller. Sobald du fliegst, bestimmt der Neigungswinkel das Dreh-Tempo: leicht neigen dreht langsam, stark neigen schnell. Hältst du das Handy gerade, stoppt die Drehung und der Fahrer richtet sich zur Landung aus. Seitliches Neigen lenkt zugleich die Flugrichtung. Alternativ nimmst du die <strong>Trick-Tasten</strong>, die in der Luft einblenden: Spin L/R, Backflip, Frontflip, Grab und Method – wie die Trick-Buttons in SSX oder Steep, antippen und halten. Eine Landehilfe zieht die Drehung kurz vor dem Aufsetzen auf die volle Umdrehung, und das Flug-Badge zeigt dir den Fortschritt in Prozent.</span></div></li>
         <li><span class="num">4</span><div><b>Fullscreen spielen – hoch oder quer</b><span>Mit dem Fullscreen-Button (oder „Losfahren“) füllt das Spiel den ganzen Bildschirm – ohne Browserleiste, wie eine echte App. Neu: Du kannst im <strong>Hoch- oder Querformat</strong> spielen und das Handy sogar während der Fahrt drehen – Spielfeld, Kamera und Neigungssteuerung passen sich automatisch an. Beim Drehen fährt der Fahrer kurz geradeaus, danach gilt deine neue Haltung als Mitte.</span></div></li>
         <li><span class="num">5</span><div><b>Perspektiven per Augen-Button 👁</b><span>Unten rechts sitzt der Augen-Button. Jeder Tipp wechselt die Kamera wie in SSX oder Steep: <strong>Verfolger</strong> (klassisch von hinten), <strong>Nah dran</strong> (tief und dicht am Fahrer), <strong>Helm-Kamera</strong> (Ich-Perspektive – du siehst Board und Piste wie der Fahrer), <strong>Seite</strong> (fährt neben dir her, perfekt für Trick-Videos) und <strong>Front</strong> (Kamera fährt vor dir und filmt dich an). Am Desktop geht das auch mit <kbd>C</kbd>.</span></div></li>
-        <li><span class="num">6</span><div><b>Pause und ausgeblendete Buttons</b><span>Sobald du fährst, verschwindet die Menüleiste nach 3 Sekunden, damit die Bergwelt frei sichtbar ist. Nur die Pausetaste unten links bleibt sichtbar. Wische von unten nach oben, um die Leiste zu holen. Noch einmal hochwischen öffnet die Einstellungen, nach unten wischen blendet alles wieder aus. Die Einstellungen schließen sich nach 3 Sekunden, außer du stellst gerade etwas ein. Die Trick-Tasten leuchten hell auf, sobald du in der Luft bist.</span></div></li>
+        <li><span class="num">6</span><div><b>Pause und Einstellungen</b><span>Beim Fahren siehst du nur die Pausetaste unten links. In der Pause findest du Einstellungen, Ton, Perspektive und Vollbild. Die Einstellungen schließen sich nach 3 Sekunden, außer du stellst gerade etwas ein. Die Trick-Tasten leuchten hell auf, sobald du in der Luft bist.</span></div></li>
         <li><span class="num">7</span><div><b>Tore, Levels und Schwierigkeit</b><span>Ein Level ist geschafft, sobald du die nötigen Punkte, Tore oder gelandeten Tricks erreichst. Eines davon genügt. Das nächste Level beginnt fließend, ohne die Fahrt zu unterbrechen, und füllt deine Heilpunkte auf. Auf „Normal“ darfst du höchstens 3 Tore nacheinander auslassen, beim vierten ist Schluss. Außerdem kosten je zwei ausgelassene Tore ein Leben. Tore, die du überspringst, zählen nicht als verpasst. Nach einem Game over geht es im erreichten Level weiter. Die Schwierigkeit wählst du auf dem Startbildschirm oder in den Einstellungen.</span></div></li>
       </ol>
 
@@ -1345,7 +1345,7 @@ function spawnObstacle(){
 
 function resetGame(){ resetSwipe(); fade=null; lvFlash=0.001; state.missed=0; state.missTotal=0; state.landT=0; state.gateX=0; state.gateT=0; state.maxLives=diff().lives; state.bumpJump=false; state.score=0; state.dist=0; state.lives=state.maxLives; state.bonusPts=0; state.tricks=0; state.speed=0; state.baseSpeed=14; state.time=0; state.playerX=0; state.velX=0; state.playerY=0; state.velY=0; state.airborne=false; state.invuln=0; state.spawnT=0.6; state.rotX=0; state.rotY=0; state.trickRotX=0; state.trickRotY=0; state.trickVelX=0; state.trickVelY=0; state.grabKind=''; padInput.spin=0; padInput.flip=0; padInput.grab=''; shell.classList.remove('airborne'); obstacles.forEach(function(o){ scene.remove(o.mesh); }); obstacles=[]; trD.length=0; spD.forEach(function(p){ p.life=0; }); shake=0; state.carve=0; state.airT=0; state.grabHold=''; if(rig){ rig.sw=0; rig.swAng=0; rig.land=0; } if(player){ player.visible=true; player.position.set(0,0,6); if(riderGroup) riderGroup.rotation.set(0,0,0); } startLevel(); updateHUD(); }
 function startGame(){ if(!scene) return; tilt.calibrated=false; /* Haltung beim Start = Mitte */ initAudio(); restartIn=0; levelDirty=false; resetGame(); state.mode='playing'; startOverlay.hidden=true; overOverlay.hidden=true; shell.classList.remove('menu'); camPos.set(0,4,13.2); camLook.set(0,1.2,-12); camera.fov=state.baseFov; btnPause.disabled=false; btnPause.textContent='Pause'; setStatus('Los geht\u2019s! <strong>Neigen zum Lenken</strong>, über einen <strong>Bump</strong> fahren zum Springen – in der Luft neigen oder <strong>Trick-Tasten</strong> nutzen!'); pokeUI(); }
-function syncPause(){ // Pausenmenü zeigen, solange pausiert und die Einstellungen zu sind
+function syncPause(){ document.body.classList.toggle('game-paused',state.mode==='paused'); var pS=document.getElementById('btnPauseSound'); if(pS) pS.textContent=muted?'Ton einschalten':'Ton ausschalten'; var pF=document.getElementById('btnPauseFs'); if(pF) pF.textContent=document.fullscreenElement||fakeFull?'Vollbild beenden':'Vollbild'; // Pausenmenü zeigen, solange pausiert und die Einstellungen zu sind
   var on=state.mode==='paused'&&settingsPanel.hidden; document.getElementById('pauseOverlay').hidden=!on; document.getElementById('btnPauseGame').hidden=state.mode!=='playing';
   if(on) document.getElementById('pauseText').textContent='Level '+state.level+': '+levelName(state.level)+' · '+Math.floor(state.score)+' Punkte';
 }
@@ -1566,6 +1566,10 @@ function checkUpdate(){
   if(location.protocol==='file:') return;
   fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(function(r){ var t=r.ok&&r.headers.get('etag'); if(!t) return; t=t.replace(/^W\//,''); if(!pageTag) pageTag=t; else if(t!==pageTag&&state.mode==='idle'&&settingsPanel.hidden) location.reload(); }).catch(function(){});
 }
+document.getElementById('btnPauseSound').addEventListener('click',function(e){ e.stopPropagation(); toggleSound(); syncPause(); });
+document.getElementById('btnPauseCam').addEventListener('click',function(e){ e.stopPropagation(); cycleCam(); });
+document.getElementById('btnPauseFs').addEventListener('click',function(e){ e.stopPropagation(); toggleFullscreen(); setTimeout(syncPause,350); });
+document.addEventListener('fullscreenchange',syncPause);
 window.addEventListener('load',checkUpdate); document.addEventListener('visibilitychange',function(){ if(!document.hidden) checkUpdate(); }); setInterval(function(){ if(!document.hidden&&state.mode==='idle') checkUpdate(); },60000);
 document.getElementById('btnPauseGame').addEventListener('click', function(e){ e.stopPropagation(); if(state.mode==='playing') pauseGame(); });
 document.getElementById('btnResume').addEventListener('click', pauseGame);
@@ -1647,7 +1651,7 @@ window.addEventListener('pointerdown', function(e){ // Tipp blendet nichts mehr 
 },{passive:true});
 // Wischgeste: hoch = Menüleiste, noch einmal hoch = Einstellungen, runter = wieder ausblenden
 var swipe=null, SWIPE_MIN=36;
-function inMenuZone(y){ var r=shell.getBoundingClientRect(); return !state.airborne && y>r.bottom-(state.mode==='playing'?Math.max(76,r.height*0.13):Math.max(150,r.height*0.35)); }
+function inMenuZone(y){ if(state.mode==='playing') return false; /* Menü nur im Pausenmodus */ var r=shell.getBoundingClientRect(); return !state.airborne && y>r.bottom-(state.mode==='playing'?Math.max(76,r.height*0.13):Math.max(150,r.height*0.35)); }
 function endSwipe(dy){
   var panelOpen=!settingsPanel.hidden;
   if(dy<0){ if(state.mode!=='playing') return; if(shell.classList.contains('ui-hidden')) pokeUI(); else if(!panelOpen) toggleSettings(true); }
@@ -1762,7 +1766,7 @@ window.addEventListener('load', function(){
   if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission!=='function' && 'DeviceOrientationEvent' in window){
     try{ enableTilt(); }catch(e){}
   }
-  setStatus('Bereit: <strong>„Losfahren“ startet im Fullscreen mit Neigung.</strong> Einstellungen jederzeit über den ⚙️-Button unten links.');
+  setStatus('Bereit: <strong>„Losfahren“ startet im Fullscreen mit Neigung.</strong> Einstellungen findest du in der Pause.');
 });
 // PWA code display
 var MANIFEST_TEXT=JSON.stringify({name:'Snowboard 3D',short_name:'Snowboard 3D',description:'3D Snowboard-Spiel, per Handy-Neigung gesteuert, mit Bumps und Tricks. Ohne Kamera.',lang:'de',start_url:'.',scope:'.',display:'fullscreen',orientation:'any',background_color:'#0b2a4a',theme_color:'#0b2a4a',icons:[{src:'icon-192.png',sizes:'192x192',type:'image/png',purpose:'any'},{src:'icon-512.png',sizes:'512x512',type:'image/png',purpose:'any'}]},null,2);

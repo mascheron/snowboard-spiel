@@ -1,0 +1,105 @@
+{
+  "id": "/",
+  "name": "Snowboard 3D",
+  "short_name": "Snowboard 3D",
+  "description": "Fünf Spiele in einer App: Snowboard, Fliegen, Jetski, Tuk-Tuk und Monkey Jump. Auch ohne Internet.",
+  "lang": "de",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0b2a4a",
+  "theme_color": "#0b2a4a",
+  "categories": [
+    "games"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Fliegen",
+      "url": "/flug.html",
+      "icons": [
+        {
+          "src": "icons/flug-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Jetski",
+      "url": "/jetski.html",
+      "icons": [
+        {
+          "src": "icons/jetski-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Tuk-Tuk",
+      "url": "/tuktuk.html",
+      "icons": [
+        {
+          "src": "icons/tuktuk-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Monkey Jump",
+      "url": "/monkey.html",
+      "icons": [
+        {
+          "src": "icons/monkey-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "icons/bild-index.webp",
+      "sizes": "720x1480",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Snowboard"
+    },
+    {
+      "src": "icons/bild-jetski.webp",
+      "sizes": "720x1480",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Jetski"
+    },
+    {
+      "src": "icons/bild-monkey.webp",
+      "sizes": "720x1480",
+      "type": "image/webp",
+      "form_factor": "narrow",
+      "label": "Monkey Jump"
+    }
+  ]
+}

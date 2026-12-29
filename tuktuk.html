@@ -168,6 +168,11 @@
   @media (max-width:374px){ .su-game{ gap:7px; padding:8px; } .su-game svg{ width:28px; height:28px; } }
   @media (orientation:landscape) and (max-height:560px){ .su .su-games{ grid-template-columns:1fr 1fr; max-width:380px; } .su .su-game{ padding:6px 10px; } .settings-panel .su-games{ grid-template-columns:1fr 1fr; } }
   @media (orientation:landscape) and (max-height:350px){ .su{ gap:14px; padding-top:8px; padding-bottom:6px; } .su h1{ font-size:1.8rem; } .su-bottom{ gap:5px; } .su-go{ min-height:44px; font-size:1.15rem; } .su .su-game{ min-height:46px; padding:4px 7px; gap:6px; font-size:.82rem; } .su .su-game svg{ width:20px; height:20px; flex:none; } .su-bottom small{ font-size:.68rem; } }
+  /* Menütasten nur im Pausenmodus: beim Spielen bleibt allein die Pausetaste */
+  #btnSettings,#btnSound,#btnCam,.fs-hint{ display:none !important; }
+  #btnPauseGame{ left:calc(12px + env(safe-area-inset-left,0px)) !important; }
+  #pauseOverlay .over-row .btn{ flex:1 1 40%; min-width:0; }
+  @media (orientation:landscape) and (max-height:560px){ #pauseOverlay .over-row .btn{ flex:1 1 30%; min-height:42px; padding:6px 8px; } #pauseOverlay .btn.primary{ min-height:48px; } }
   /* vier Spiele: 2 x 2 */
   .su .su-games,.settings-panel .su-games{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-width:460px; }
   .su .su-game,.settings-panel .su-game{ flex-direction:row; justify-content:flex-start; text-align:left; gap:9px; padding:7px 11px; min-width:0; }
@@ -176,11 +181,6 @@
   .su .su-game.soon,.settings-panel .su-game.soon{ opacity:1; cursor:default; border-style:dashed; } .su-game.soon svg,.su-game.soon span{ opacity:.72; }
   @media (max-width:350px){ .su .su-game,.settings-panel .su-game{ gap:7px; padding:6px 8px; } .su .su-game svg,.settings-panel .su-game svg{ width:24px; height:24px; } .su-game small{ font-size:.68rem; } }
   @media (orientation:landscape) and (max-height:560px){ .su .su-games{ max-width:400px; } .su .su-game{ min-height:50px; } }
-  /* Menütasten nur im Pausenmodus: beim Spielen bleibt allein die Pausetaste */
-  #btnSettings,#btnSound,#btnCam,.fs-hint{ display:none !important; }
-  #btnPauseGame{ left:calc(12px + env(safe-area-inset-left,0px)) !important; }
-  #pauseOverlay .over-row .btn{ flex:1 1 40%; min-width:0; }
-  @media (orientation:landscape) and (max-height:560px){ #pauseOverlay .over-row .btn{ flex:1 1 30%; min-height:42px; padding:6px 8px; } #pauseOverlay .btn.primary{ min-height:48px; } }
 </style>
 </head>
 <body>

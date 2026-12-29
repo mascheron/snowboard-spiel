@@ -160,6 +160,11 @@
   @media (orientation:portrait) and (max-width:699px){ .hint{ bottom:auto; top:calc(124px + var(--st)); } .trick-toast{ top:calc(208px + var(--st)); } }
   #pauseOverlay .btn.primary,#overOverlay .btn.primary{ width:100%; min-height:58px; font-size:1.1rem; margin-bottom:10px; } .over-row{ display:flex; flex-wrap:wrap; gap:8px; } .over-row .btn{ flex:1 1 130px; }
   .trick-pad.wait .tbtn{ opacity:.55; } .tbtn.turbo{ position:relative; overflow:hidden; } @media (max-width:374px){ .trick-pad .grp{ gap:5px; } .tbtn{ min-width:54px; padding:6px 4px; font-size:.7rem; } } #turboBar{ position:absolute; left:0; bottom:0; height:5px; width:100%; background:#ffd23f; }
+  /* Menütasten nur im Pausenmodus: beim Spielen bleibt allein die Pausetaste */
+  #btnSettings,#btnSound,#btnCam,.fs-hint{ display:none !important; }
+  #btnPauseGame{ left:calc(12px + env(safe-area-inset-left,0px)) !important; }
+  #pauseOverlay .over-row .btn{ flex:1 1 40%; min-width:0; }
+  @media (orientation:landscape) and (max-height:560px){ #pauseOverlay .over-row .btn{ flex:1 1 30%; min-height:42px; padding:6px 8px; } #pauseOverlay .btn.primary{ min-height:48px; } }
   /* vier Spiele: 2 x 2 */
   .su .su-games,.settings-panel .su-games{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-width:460px; }
   .su .su-game,.settings-panel .su-game{ flex-direction:row; justify-content:flex-start; text-align:left; gap:9px; padding:7px 11px; min-width:0; }

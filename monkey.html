@@ -229,10 +229,9 @@
     <h3>Level</h3><div class="stepper" data-stepper role="group" aria-label="Level wählen"><button type="button" data-lv="-1" aria-label="Voriges Level">‹</button><div aria-live="polite"><b data-lvname>Level 1</b><small data-lvgoal></small></div><button type="button" data-lv="1" aria-label="Nächstes Level">›</button></div>
     <p>Wer unterwegs etwas davon ändert, startet das Level neu.</p>
     <div class="settings-grid">
-      <button class="btn" id="setTilt" type="button">Neigung: an</button>
       <button class="btn" id="setHand" type="button">Laufen: rechts</button>
       <button class="btn" id="setSound" type="button">Ton ausschalten</button>
-      <button class="btn" id="setFs" type="button">Vollbild</button>
+      <button class="btn" style="grid-column:1/-1" id="setFs" type="button">Vollbild</button>
       <button class="btn primary" style="grid-column:1/-1" id="setClose" type="button">Fertig</button>
     </div>
   </section>
@@ -251,7 +250,7 @@
       </div>
       <div class="su-bottom">
         <div class="su-help" id="startHelp" hidden><ul>
-          <li><b>Rechter Daumen</b> seitlich ziehen, <b>Handy neigen</b> oder ← →: laufen</li>
+          <li><b>Rechter Daumen</b> seitlich ziehen oder ← →: laufen</li>
           <li><b>Rechts hochwischen</b> oder Leertaste: springen. <b>Oben halten</b> oder noch einmal hochwischen: höher. <b>Dreimal hochziehen</b>: riesiger Sprung für hohe Wände. Kurz tippen springt ebenfalls</li>
           <li><b>Rechts nach unten ziehen</b> oder ↓: ducken und kriechen, in der Luft stampfen. An Ranken hoch und runter: klettern</li>
           <li><b>Links tippen</b> oder X: Kokosnuss werfen, seitlich wischen bestimmt die Richtung</li>
@@ -284,6 +283,6 @@
 <script src="pwa.js"></script>
 <script src="daumen.js?v=2"></script>
 <script src="action.js?v=2"></script>
-<script src="monkey/spiel.js?v=2"></script>
+<script src="monkey/spiel.js?v=3"></script>
 </body>
 </html>

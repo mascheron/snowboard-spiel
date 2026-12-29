@@ -384,15 +384,15 @@ updateFsStatus();
 // ---------- Jetski, Schwierigkeit, Level ----------
 var craft={ id:'jet', vT:23, turn:.98 };
 var DIFFS={
-  leicht:{ name:'Gemütlich', speed:0.86, dens:0.55, ring:1.30, miss:4, lives:5, goal:0.8, gap:4.8 },
-  normal:{ name:'Normal', speed:1, dens:1, ring:1.08, miss:3, lives:5, goal:1, gap:4.2 },
-  schwer:{ name:'Sportlich', speed:1.14, dens:1.4, ring:0.92, miss:2, lives:4, goal:1.2, gap:3.8 },
-  extrem:{ name:'Extrem', speed:1.28, dens:1.8, ring:0.78, miss:1, lives:3, goal:1.4, gap:3.4 }
+  leicht:{ name:'Gemütlich', speed:0.86, dens:0.55, ring:1.30, miss:4, lives:5, goal:0.8, gap:4.8, tor:2.5 },
+  normal:{ name:'Normal', speed:1, dens:1, ring:1.08, miss:3, lives:5, goal:1, gap:4.2, tor:2.5 },
+  schwer:{ name:'Sportlich', speed:1.14, dens:1.4, ring:0.92, miss:2, lives:4, goal:1.2, gap:3.8, tor:2.5 },
+  extrem:{ name:'Extrem', speed:1.28, dens:1.8, ring:0.78, miss:1, lives:3, goal:1.4, gap:3.4, tor:2 }
 };
 var LEVELS=[ ['Türkisbucht','coast','day'], ['Canyonfluss','canyon','sunset'], ['Offener Ozean','ocean','day'], ['Bergsee','alpine','day'], ['Nebelfluss','karst','mist'], ['Sturmküste','coast','storm'], ['Mondsee','alpine','night'],
   ['Canyon bei Dämmerung','canyon','dusk'], ['Karst im Abendlicht','karst','sunset'], ['Ozean im Abendlicht','ocean','sunset'], ['Mondbucht','coast','night'], ['Gewittersee','alpine','storm'], ['Canyon am Mittag','canyon','day'], ['Dämmerung im Karst','karst','dusk'], ['Sturm auf hoher See','ocean','storm'], ['Alpenglühen','alpine','sunset'], ['Küste bei Dämmerung','coast','dusk'], ['Ozean bei Nacht','ocean','night'] ];
 function levelDef(n){ return n<=LEVELS.length?LEVELS[n-1]:LEVELS[(n-1)%LEVELS.length]; }
-function goalsFor(n){ var f=diff.goal; return { pts:Math.round(Math.min(24000,3000+1000*n)*f/100)*100, rings:Math.round(Math.min(90,16+4*n)*f), tricks:Math.round(Math.min(50,10+2*n)*f) }; }
+function goalsFor(n){ var f=diff.goal; return { pts:Math.round(Math.min(14000,1900+600*n)*f/100)*100, rings:Math.round(Math.min(36,6+1.6*n)*f), tricks:Math.round(Math.min(38,8+1.5*n)*f) }; }
 var diffId=store('sb3d.diff'); if(!DIFFS.hasOwnProperty(diffId)) diffId='normal'; var diff=DIFFS[diffId];
 var reached=clamp(parseInt(store('sb3d.jet.level'),10)||1,1,999), selLevel=reached;
 
@@ -782,23 +782,24 @@ function updateWake(dt){ var d=wake.d, w=wake, c=Math.cos(state.yaw), s=Math.sin
 // ---------- Parcours: Bojentore, Rampen, Hindernisse, Sterne, Herzen, Glücksklee ----------
 var nodes=[], obs=[], ramps=[], picks=[], routeR=null, nextRing=null, PT={x:0,yaw:0}, guide=null, heartIn=3, rampIn=1, nodeN=0, tubeIn=3, shipIn=1, gateIn=2, lanes=[];
 function ringR(){ return 8.2*diff.ring*Math.max(.82,1-(state.level-1)*.013); }
+var torIn=1; function torHier(){ if(--torIn>.01) return false; torIn+=diff.tor; return true; } // Nur jeder zweite bis dritte Streckenpunkt trägt ein Tor, die übrigen führen bloß die Linie
 function addNode(){
   var R=routeR, b=BI[biome], a=nodes[nodes.length-1], D=craft.vT*state.sf*diff.gap*(.94+R()*.2)*(nodeN===0?1.25:1), z=a.z-D, tb=--tubeIn===0, TL=0, L=tb?6:b.lim*.62, reach=D*(.20+.06*Math.min(2,diff.dens)), o0=a.x-cx(a.z), off=clamp(o0*.55+(R()*2-1)*reach,-L,L), x=clamp(cx(z)+off,a.x-D*.42,a.x+D*.42);
   if(tb){ tubeIn=7+Math.floor(R()*3); TL=craft.vT*state.sf*(4.8+R()*2.2); z=a.z-TL-64; x=cx(z)+clamp(o0*.4,-6,6); D=TL+64; }
-  nodes.push({tube:TL,x:x,z:z,R:ringR(),done:false,ring:null,i:nodeN++,D:D}); if(nodes.length>2) decorate(nodes[nodes.length-3],nodes[nodes.length-2]); }
+  nodes.push({tor:torHier(),tube:TL,x:x,z:z,R:ringR(),done:false,ring:null,i:nodeN++,D:D}); if(nodes.length>2) decorate(nodes[nodes.length-3],nodes[nodes.length-2]); }
 function cr(a,b,c,d,t){ return .5*((2*b)+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t); }
 function pathAt(z,o){ o=o||PT; var i=0; while(i<nodes.length-2&&nodes[i+1].z>z) i++; var b=nodes[i],c=nodes[i+1],a=nodes[i-1]||b,d=nodes[i+2]||c,t=clamp((b.z-z)/(b.z-c.z),0,1); o.x=cr(a.x,b.x,c.x,d.x,t); var e=clamp(t+.04,0,1),f=clamp(t-.04,0,1),dz=(b.z-c.z)*(e-f)||1; o.yaw=Math.atan2(cr(a.x,b.x,c.x,d.x,e)-cr(a.x,b.x,c.x,d.x,f),dz); return o; }
 function free(x,z,r){ return obs.every(function(o){ return Math.abs(o.z-z)>r+o.r+4||Math.abs(o.x-x)>r+o.r+2; })&&ramps.every(function(o){ return Math.abs(o.z-z)>16||Math.abs(o.x-x)>r+6; }); }
 function decorate(a,b){
-  var R=routeR, i, z, s; pathAt(b.z); b.nx=Math.sin(PT.yaw); b.nz=-Math.cos(PT.yaw); var gk=gateKind(b,R); b.kind=gk; b.R*=GATES[gk].r; b.R0=b.R; b.gx=b.x; b.gz=b.z; b.ring=makeGate(b,PT.yaw); if(b.i===0) return;
-  if(b.tube){ z=a.z-20; pathAt(z-b.tube/2); addTube(z,b.tube,PT.x>cx(z-b.tube/2)?-1:1); for(i=0;i<7;i++){ var zt=z-46-i*(b.tube-86)/6; pathAt(zt); addPick(i===3&&R()<.5?'klee':'star',PT.x+Math.sin(i*1.1)*1.8,.35,zt); } return; }
+  var R=routeR, i, z, s; pathAt(b.z); b.nx=Math.sin(PT.yaw); b.nz=-Math.cos(PT.yaw); b.gx=b.x; b.gz=b.z; if(b.tor){ var gk=gateKind(b,R); b.kind=gk; b.R*=GATES[gk].r; b.R0=b.R; b.ring=makeGate(b,PT.yaw); } else b.done=true; if(b.i===0) return;
+  if(b.tube){ z=a.z-20; pathAt(z-b.tube/2); addTube(z,b.tube,PT.x>cx(z-b.tube/2)?-1:1); for(i=0;i<4;i++){ var zt=z-46-i*(b.tube-86)/3; pathAt(zt); addPick(i===2&&R()<.5?'klee':'star',PT.x+Math.sin(i*2.2)*1.8,.35,zt); } return; }
   var ramp=--rampIn<=0, sea=biome==='ocean', wv=ramp&&R()<(sea?.86:biome==='coast'?.62:.45), sh=sea&&--shipIn<=0; if(sh) wv=ramp=true;
-  if(wv){ rampIn=1+Math.floor(R()*(sea?1.5:2.3)); if(sh){ shipIn=2+Math.floor(R()*2); z=mix(a.z,b.z,.20); pathAt(z-55); s=PT.yaw; pathAt(z); s=s-PT.yaw>0?1:-1; /* Schiff innen in der Kurve: ein gerader Sprung führt von ihm weg */ var ty=R()<.55?'container':'ferry', o1=bigShip(ty,z-SHIP[ty].L-2,s); lanes.push(o1.w); } else { z=mix(a.z,b.z,.20); pathAt(z); lanes.push(addSwell(PT.x,z,PT.yaw,(sea?2.9:biome==='coast'?2.6:mood.rain?2.4:2.1)*(.92+R()*.2),sea?60:27)); }
-    var wl=lanes[lanes.length-1], wA=wl.A, wf=craft.vT*state.sf, wy=Math.min(12,(wf+4.6)*wA*.86/wl.wf*.92), wT=(wy+Math.sqrt(wy*wy+2*GRAV*wA*.6))/GRAV; for(i=0;i<4;i++){ var tt=wT*(.22+i*.19), zz=wl.zm+5-wf*tt; pathAt(zz); addPick('star',PT.x,wA*.6+wy*tt-.5*GRAV*tt*tt,zz); } }
-  else if(ramp){ rampIn=1+Math.floor(R()*2.3); z=mix(a.z,b.z,.20); pathAt(z); addRamp(PT.x,z,PT.yaw); lanes.push(ramps[ramps.length-1]); var vy=RAMP.vy, f=craft.vT*state.sf, T=(vy+Math.sqrt(vy*vy+2*GRAV*RAMP.h))/GRAV; for(i=0;i<4;i++){ var t=T*(.2+i*.2); z=ramps[ramps.length-1].ez-f*t*Math.cos(PT.yaw); addPick('star',ramps[ramps.length-1].ex+Math.sin(PT.yaw)*f*t,RAMP.h+vy*t-.5*GRAV*t*t,z); } if(R()<.45){ pathAt(ramps[ramps.length-1].ez-f*T*.42); addLog(PT.x,ramps[ramps.length-1].ez-f*T*.42,PT.yaw,R,true); } }
-  if(!ramp&&R()<.62){ var n=4+Math.floor(R()*2), sd=(R()*2-1)*2.5; for(i=0;i<n;i++){ z=mix(a.z,b.z,.24+i*.09); pathAt(z); addPick('star',PT.x+sd*Math.sin(i/n*3.1),0,z); } }
-  if(--heartIn<=0){ heartIn=2+Math.floor(R()*3); z=mix(a.z,b.z,.80); pathAt(z); addPick(Math.random()<(state.lives<state.maxLives?.62:.25)?'klee':'heart',PT.x+(R()*2-1)*3.5,0,z); }
-  var dens=diff.dens*Math.min(1.9,.95+.10*state.level), m=Math.floor(dens)+(R()<dens%1?1:0); m=Math.min(m+1,5); var tight=clamp(1.25-diff.dens*.25-state.level*.015,.4,1.2);
+  if(wv){ rampIn=2+Math.floor(R()*(sea?1.5:2.3)); if(sh){ shipIn=4+Math.floor(R()*2); z=mix(a.z,b.z,.20); pathAt(z-55); s=PT.yaw; pathAt(z); s=s-PT.yaw>0?1:-1; /* Schiff innen in der Kurve: ein gerader Sprung führt von ihm weg */ var ty=R()<.55?'container':'ferry', o1=bigShip(ty,z-SHIP[ty].L-2,s); lanes.push(o1.w); } else { z=mix(a.z,b.z,.20); pathAt(z); lanes.push(addSwell(PT.x,z,PT.yaw,(sea?2.9:biome==='coast'?2.6:mood.rain?2.4:2.1)*(.92+R()*.2),sea?60:27)); }
+    var wl=lanes[lanes.length-1], wA=wl.A, wf=craft.vT*state.sf, wy=Math.min(12,(wf+4.6)*wA*.86/wl.wf*.92), wT=(wy+Math.sqrt(wy*wy+2*GRAV*wA*.6))/GRAV; for(i=0;i<3;i++){ var tt=wT*(.22+i*.28), zz=wl.zm+5-wf*tt; pathAt(zz); addPick('star',PT.x,wA*.6+wy*tt-.5*GRAV*tt*tt,zz); } }
+  else if(ramp){ rampIn=2+Math.floor(R()*2.3); z=mix(a.z,b.z,.20); pathAt(z); addRamp(PT.x,z,PT.yaw); lanes.push(ramps[ramps.length-1]); var vy=RAMP.vy, f=craft.vT*state.sf, T=(vy+Math.sqrt(vy*vy+2*GRAV*RAMP.h))/GRAV; for(i=0;i<3;i++){ var t=T*(.2+i*.3); z=ramps[ramps.length-1].ez-f*t*Math.cos(PT.yaw); addPick('star',ramps[ramps.length-1].ex+Math.sin(PT.yaw)*f*t,RAMP.h+vy*t-.5*GRAV*t*t,z); } if(R()<.45){ pathAt(ramps[ramps.length-1].ez-f*T*.42); addLog(PT.x,ramps[ramps.length-1].ez-f*T*.42,PT.yaw,R,true); } }
+  if(!ramp&&R()<.42){ var n=3, sd=(R()*2-1)*2.5; for(i=0;i<n;i++){ z=mix(a.z,b.z,.24+i*.14); pathAt(z); addPick('star',PT.x+sd*Math.sin(i/n*3.1),0,z); } }
+  if(--heartIn<=0){ heartIn=3+Math.floor(R()*3); z=mix(a.z,b.z,.80); pathAt(z); addPick(Math.random()<(state.lives<state.maxLives?.62:.25)?'klee':'heart',PT.x+(R()*2-1)*3.5,0,z); }
+  var dens=.9*diff.dens*Math.min(1.9,.95+.10*state.level), m=Math.floor(dens)+(R()<dens%1?1:0); m=Math.min(m,3); var tight=clamp(1.25-diff.dens*.25-state.level*.015,.4,1.2);
   for(i=0;i<m;i++){ z=mix(a.z,b.z,.16+.70*(i+R()*.8)/m); s=R()<.5?-1:1; pathAt(z); var gap=(ramp?5.5:4.0)+R()*10*tight, w=WEI[biome], q=R()*w.reduce(function(p,k){ return p+k[1]; },0), t='rock',k; for(k=0;k<w.length;k++){ q-=w[k][1]; if(q<=0){ t=w[k][0]; break; } }
     var r=t==='rock'?1.3+R()*2.0:(t==='log'?3.4:(t==='sail'?4.2:(t==='cutter'?7:(t==='yacht'?8:3.6)))), x=PT.x+s*(gap+r*(t==='rock'?1:.75)); if(ramp&&inLane(x,z,r)) continue; if(Math.abs(x-cx(z))>BI[biome].lim+4||H(x,z)>-2.5||!free(x,z,r)) continue;
     if(t==='rock') addRock(x,z,r,R); else if(t==='log') addLog(x,z,PT.yaw,R,false); else if(t==='cutter'||t==='yacht') addShip(t,x+s*2,z,PT.yaw+(R()-.5)*.8+(R()<.5?Math.PI:0)); else addBoat(t,x,z,R,s,t==='motor'&&R()<.55&&!tubeNear(z)?b.R+5.5+R()*4:0); }
@@ -986,7 +987,7 @@ function makeGang(){
     daneben:function(){ addScore(40); ACT.plus(4); spawnFloat('Ausgewichen +40','bonus'); },
     treffer:function(f,dir){ if(state.invuln>0||cloud) return; state.seit=dir*12; state.v*=.86; splash(20,1); state.invuln=.7; if(!REDUCED) shake=Math.max(shake,.6); ACT.knall(mix(f.m.position.x,state.x,.5),state.y+.8,mix(f.m.position.z,state.z,.5),0xff5a3a,.8); whump(.9,900,.3); beep(150,.2,'square',.05); spawnFloat(dir?'Gerammt!':'Aufgefahren!','bad'); ACT.weh(dir?16:11,'Von Gegnern zermürbt'); } });
 }
-var ACT=Action({shell:shell,playing:function(){ return state.mode==='playing'; },diff:function(){ return diffId; },level:function(){ return state.level; },beep:beep,whump:whump,toast:showTrick,hell:.86,glanz:.75,ort:function(){ return [state.x,state.y+.4,state.z,ACT.fluss[0],0,ACT.fluss[2]]; },
+var ACT=Action({shell:shell,ruhig:true,playing:function(){ return state.mode==='playing'; },diff:function(){ return diffId; },level:function(){ return state.level; },beep:beep,whump:whump,toast:showTrick,hell:.86,glanz:.75,ort:function(){ return [state.x,state.y+.4,state.z,ACT.fluss[0],0,ACT.fluss[2]]; },
   onLeer:function(why){ if(state.mode!=='playing') return; state.lives--; hudT=0; if(!REDUCED) shake=.7; flash=.7; if(state.lives<=0) gameOver('Kein Leben mehr: '+why+'.'); else showTrick(why.toUpperCase()+' · −1 LEBEN'); }});
 function hit(why){ if(state.mode!=='playing'||state.invuln>0||cloud) return; if(DEBUG) dlog.push(why+' L'+state.level+' z'+Math.round(state.z)); if(!ACT.weh(45,why)){ state.invuln=.6; spawnFloat('DURCHBRUCH','bonus'); return; } state.invuln=2.4; state.hit=.9; state.combo=0; state.trick=null; state.turbo=0; state.spinA=state.loopA=0; state.v=Math.max(9,state.v*.55); state.jolt=3; if(!REDUCED) shake=.6; flash=1; spawnFloat(why,'bad'); splash(24,1); whump(.9,700,.45); beep(130,.25,'square',.05); if(navigator.vibrate) try{ navigator.vibrate(60); }catch(e){} hudT=0; }
 function near(txt,p0){ if(state.mode!=='playing'||state.invuln>0) return; var p=(p0||40)*mult(); addScore(p); ACT.plus(5); spawnFloat(txt+' +'+p,'bonus'); beep(1180,.08,'sine',.045); }
@@ -1064,7 +1065,7 @@ function placeCraft(dt){ var s=Math.sin(state.yaw),c=-Math.cos(state.yaw), p,r, 
 // ---------- Level, Anzeige, Menüs ----------
 function goalText(n){ var g=goalsFor(n); return g.pts+' Punkte, '+g.rings+' Tore oder '+g.tricks+' Tricks'; }
 function loadLevel(n,flow){ // flow: während der Fahrt weiter, Lage und Tempo bleiben
-  var d=levelDef(n), R; biome=d[1]; mood=MOODS[d[2]]; runSeed++; seedN=(n*137+runSeed*53)%6000+11; R=Rng(seedN*7+3); cp=[R()*6.28,R()*6.28,R()*6.28,R()*6.28]; cside=R()<.5?-1:1; routeR=Rng(seedN*13+5); clearWorld(); bursts.forEach(clearBurst); bursts=[]; nodeN=0; heartIn=2; rampIn=biome==='ocean'?1:2; tubeIn=4; shipIn=2; gateIn=2; onRamp=null;
+  var d=levelDef(n), R; biome=d[1]; mood=MOODS[d[2]]; runSeed++; seedN=(n*137+runSeed*53)%6000+11; R=Rng(seedN*7+3); cp=[R()*6.28,R()*6.28,R()*6.28,R()*6.28]; cside=R()<.5?-1:1; routeR=Rng(seedN*13+5); clearWorld(); bursts.forEach(clearBurst); bursts=[]; nodeN=0; heartIn=2; rampIn=biome==='ocean'?1:2; tubeIn=4; shipIn=2; gateIn=2; torIn=1; onRamp=null;
   ampT=biome==='ocean'?(mood.rain?1.05:.8):mood.rain?.95:(biome==='coast'?.55:(biome==='karst'?.30:.36)); if(!flow) U.uAmp.value=ampT; state.sf=diff.speed*(1+Math.min(.30,(n-1)*.016)); state.z=0; var lat=flow?clamp(state.x-state.cx0,-12,12):0; state.x=cx(0)+lat; state.yaw=state.dir=valleyYaw(-10); state.missed=0; var h=flow&&state.air?state.y:0; state.y=wave(state.x,0)+h;
   if(!flow){ cloud=null; lvFlash=0; $('hudLvlBox').classList.remove('done'); U.uCl.value=0; state.bank=state.spinA=state.loopA=state.vy=state.jolt=state.dip=0; state.air=state.ramped=false; state.trick=null; state.v=craft.vT*state.sf*.8; state.steer=state.fb=0; state.combo=0; state.turbo=state.turboCd=0; tubeK=0; state.waved=false; state.lvScore=state.lvRings=state.lvTricks=0; hopCool=0; }
   state.invuln=0; state.cool=0; prev={x:state.x,z:state.z}; nodes=[{x:state.x,z:0,R:6,done:true,ring:null,i:-1}]; nodes[0].gx=state.x; nodes[0].gz=0; extendRoute(); updateSwells(); chunks.forEach(function(c){ c.k=null; c.g.visible=false; }); updateChunks(!flow); if(flow) updateChunks(false); applyMood(); moodB=moodGrab(); if(!flow){ veil=1; cInit=true; wake.d.length=0; } nextRing=null; rings();

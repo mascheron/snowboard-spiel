@@ -17,8 +17,12 @@ var st=document.createElement('style'); st.textContent=css; document.head.append
 function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
 function buzz(n){ var v=null; try{ v=localStorage.getItem('sb3d.vibr'); }catch(e){} if(navigator.vibrate&&v!=='aus') try{ navigator.vibrate(n); }catch(e){} }
 
+// Ruhige Gangart (Option ruhig): Wo weniger auf der Strecke liegt, sinkt die Energie langsamer, jedes Item lädt mehr und Gegner kommen seltener
+function sanft(s){ return {zahl:Math.max(1,s.zahl-1),takt:s.takt*1.9,weh:s.weh,plus:s.plus*1.6,sink:s.sink*.6,warn:s.warn}; }
+var SANFT={}; Object.keys(STUFE).forEach(function(k){ SANFT[k]=sanft(STUFE[k]); });
+
 window.Action=function(o){
-  var A={ e:80, rausch:0, kombo:0, koT:0, checks:0, stufe:function(){ return STUFE[o.diff()]||STUFE.normal; }, buzz:buzz }, hud=o.shell.querySelector('.hud'), row=document.createElement('div'), bar, fill, ghost, lab, veil=document.createElement('div'), gh=80, last='', plusT=0, langs=0, slowT=0, slowK=1;
+  var ST=o.ruhig?SANFT:STUFE, ERST=o.ruhig?10:5, A={ e:80, rausch:0, kombo:0, koT:0, checks:0, stufe:function(){ return ST[o.diff()]||ST.normal; }, buzz:buzz }, hud=o.shell.querySelector('.hud'), row=document.createElement('div'), bar, fill, ghost, lab, veil=document.createElement('div'), gh=80, last='', plusT=0, langs=0, slowT=0, slowK=1;
   row.className='en'; row.innerHTML='<div class="en-b" role="meter" aria-label="Energie" aria-valuemin="0" aria-valuemax="100"><u></u><i></i><span></span></div>'; hud.appendChild(row); bar=row.firstChild; ghost=bar.children[0]; fill=bar.children[1]; lab=bar.children[2]; veil.className='en-v'; o.shell.appendChild(veil);
   var wl=document.createElement('div'), wr=document.createElement('div'); wl.className='en-w l'; wr.className='en-w r'; o.shell.appendChild(wl); o.shell.appendChild(wr);
   function mass(){ var a=row.getBoundingClientRect(), b=o.shell.getBoundingClientRect(); if(a.height) o.shell.style.setProperty('--enb',Math.round(a.bottom-b.top)+'px'); } window.addEventListener('resize',function(){ setTimeout(mass,60); }); if(window.ResizeObserver) new ResizeObserver(mass).observe(hud);
@@ -113,11 +117,11 @@ window.Action=function(o){
         ko(f,info), treffer(f,dir), hindernis(f) optional, max optional, frei() optional}
      Ablauf eines Dränglers: an (holt auf) > bei (neben dir) > droh (Warnung !) > ramm > zurück oder taumel, wenn er ins Leere rammt. */
   A.bande=function(b){
-    marke=marke||{pfeil:zeichen('v','#ff4b3a'),ruf:zeichen('!','#ffd23f')}; var L=[], tNeu=5, dash={t:0,dir:0,cd:0,hit:0}, G={liste:L,dash:dash}, gap=1.7, neben=3, dyn=typeof b.abstand==='function'; function masse(){ gap=dyn?b.abstand():b.abstand||1.7; neben=b.neben||Math.max(gap*1.35,gap+1.4); } masse();
+    marke=marke||{pfeil:zeichen('v','#ff4b3a'),ruf:zeichen('!','#ffd23f')}; var L=[], tNeu=ERST, dash={t:0,dir:0,cd:0,hit:0}, G={liste:L,dash:dash}, gap=1.7, neben=3, dyn=typeof b.abstand==='function'; function masse(){ gap=dyn?b.abstand():b.abstand||1.7; neben=b.neben||Math.max(gap*1.35,gap+1.4); } masse();
     function neu(art,x,d){ var a=b.arten[art===undefined?Math.floor(Math.random()*b.arten.length):art], ich=b.ich(), r=b.rand(), s=Math.random()<.5?-1:1, m=new THREE.Group(), k=new THREE.Mesh(a.geos[0],a.mat), z=new THREE.Sprite(marke.pfeil); k.castShadow=true; k.frustumCulled=false; m.add(k); z.position.y=b.hoehe||2.6; z.scale.setScalar(b.marke||.8); z.renderOrder=9; m.add(z); b.scene.add(m);
       if(ich.x+s*3>r[1]) s=-1; else if(ich.x+s*3<r[0]) s=1; var f={a:a,m:m,k:k,z:z,x:x===undefined?clamp(ich.x+s*5,r[0],r[1]):x,d:d===undefined?(a.blockt||Math.random()<.65?(b.weit||46):-11):d,vx:0,s:s,hp:a.hp||1,st:'an',t:0,al:0,h:0,vh:0,dreh:0,lean:0,rams:0}; L.push(f); b.stell(f,0); return f; }
     function weg(i){ L[i].tot=true; b.scene.remove(L[i].m); L.splice(i,1); }
-    G.neu=neu; G.leeren=function(){ while(L.length) weg(0); tNeu=5; dash.t=dash.cd=0; A.warn(0); };
+    G.neu=neu; G.leeren=function(){ while(L.length) weg(0); tNeu=ERST; dash.t=dash.cd=0; A.warn(0); };
     function ko(f,dir,info){ if(f.st==='flug') return; info=info||{}; f.st='flug'; f.t=0; f.dir=dir; f.vx=dir*(10+Math.random()*4); f.vh=6.5+Math.random()*2; f.vd=-3-Math.random()*4; f.z.visible=false; info.kombo=A.komboPlus(); A.checks++; info.punkte=Math.round((info.konter?200:info.domino?150:100)*Math.min(5,info.kombo)); buzz(info.konter?[30,20,50]:40); A.zeitlupe(info.konter?.28:.45,info.konter?.34:.16); o.whump(.9,900,.3); o.beep(info.konter?990:660,.12,'square',.05); o.beep(180,.2,'sawtooth',.05); b.ko(f,info); A.plus(info.konter?24:15); }
     G.ko=ko; G.masse=function(){ return gap; };
     function hau(f,dir,info){ f.hp--; if(f.hp>0&&!(A.rausch>0)&&!(info&&info.konter)){ f.st='taumel'; f.t=.9; f.vx=dir*9; b.wank&&b.wank(f); o.whump(.6,700,.2); buzz(25); A.zeitlupe(.5,.08); } else ko(f,dir,info); }

@@ -53,7 +53,7 @@ window.Daumen=function(o){
     if(!P.used&&vert&&Math.abs(dy)>42&&n-P.t<450){ P.used=true; P.fl=n; P.fd=dir; o.flick(dir,false); if(!o.mehr){ P.sy=c[1]; return [0,0]; } }
     if(o.mehr){ // laufen und springen mit einem Finger: jeder kurze Ruck zählt
       P.h.push([n,c[0],c[1]]); while(P.h.length>1&&n-P.h[1][0]>150) P.h.shift(); var vx=c[0]-P.h[0][1], vy=c[1]-P.h[0][2], d=vy<0?'u':'d';
-      if((P.used||n-P.t>450)&&Math.abs(vy)>30&&Math.abs(vy)>1.2*Math.abs(vx)&&n-(P.fl||0)>(d===P.fd?170:420)){ P.fl=n; P.fd=d; P.h=[[n,c[0],c[1]]]; o.flick(d,false); }
+      if((P.used||n-P.t>450)&&Math.abs(vy)>30&&Math.abs(vy)>1.2*Math.abs(vx)&&n-(P.fl||0)>(d===P.fd?170:d==='u'?240:420)){ P.fl=n; P.fd=d; P.h=[[n,c[0],c[1]]]; o.flick(d,false); }
       if(n-P.t>450) P.used=true; }
     if(dx>g) P.sx=c[0]-g; else if(dx<-g) P.sx=c[0]+g; if(!o.mehr){ if(dy>g) P.sy=c[1]-g; else if(dy<-g) P.sy=c[1]+g; } // Gegenlenken wirkt sofort
     dx=Math.max(-g,Math.min(g,dx)); dy=Math.max(-g,Math.min(g,dy));

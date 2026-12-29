@@ -171,8 +171,13 @@
   .su .su-game:not([aria-current]){ background:rgba(6,24,42,.84); }
   .su .su-game{ min-height:58px; font-size:clamp(.92rem,3.9vw,1.05rem); } .su .su-game svg{ width:30px; height:30px; } .su-game small{ font-size:.72rem; }
   .su .su-game.soon,.settings-panel .su-game.soon{ opacity:1; cursor:default; border-style:dashed; } .su-game.soon svg,.su-game.soon span{ opacity:.72; }
+  .su-games .su-game:last-child:nth-child(odd){ grid-column:1/-1; }
   @media (max-width:350px){ .su .su-game,.settings-panel .su-game{ gap:7px; padding:6px 8px; } .su .su-game svg,.settings-panel .su-game svg{ width:24px; height:24px; } .su-game small{ font-size:.68rem; } }
   @media (orientation:landscape) and (max-height:560px){ .su .su-games{ max-width:400px; } .su .su-game{ min-height:50px; } }
+  /* Zwei Daumen: links Aktionen, rechts Wischkreuz, unten mittig nur Pause */
+  :root{ --sbx:env(safe-area-inset-bottom,0px); }
+  .game-shell #btnPauseGame{ left:50% !important; right:auto; margin-left:-24px; bottom:calc(10px + env(safe-area-inset-bottom,0px)) !important; opacity:.85; }
+  @media (orientation:landscape) and (max-height:560px){ .daumen .hint{ bottom:auto; top:27%; max-width:56vw; font-size:.82rem; } }
 </style>
 </head>
 <body>
@@ -213,6 +218,7 @@
         <div class="su-game" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 15L16 5l14 10-14-3zM16 12v9M9 13.500l7 7.500 7-7.500M9 23c5-3 10-3 14 0"/></svg><span>Fliegen<small>Glider &amp; Wingsuit</small></span></div>
         <a class="su-game" href="jetski.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h9l4-6h6l-2 6h9c-1 4-4 6-8 6H9c-3 0-5-2-6-6zM15 12l-2-4h-3M3 28c3-2 6-2 9 0s6 2 9 0 5-2 8 0"/></svg><span>Jetski<small>Wellen &amp; Tricks</small></span></a>
         <a class="su-game" href="tuktuk.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V11c0-3 2-5 5-5h11c4 0 6 6 8 12v5h-3M4 23h1M11 23h8M4 15h23M17 6v9M4 9H2"/><circle cx="8" cy="23.500" r="3"/><circle cx="22" cy="23.500" r="3"/></svg><span>Tuk-Tuk<small>Sri Lanka</small></span></a>
+        <a class="su-game" href="monkey.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="15" r="9.500"/><circle cx="5" cy="15" r="3.500"/><circle cx="27" cy="15" r="3.500"/><path d="M10.500 17c0 9 11 9 11 0-1.500-3-4-3-5.500-1-1.500-2-4-2-5.500 1zM13 13h.1M19 13h.1M13.500 20.500q2.500 2 5 0"/></svg><span>Monkey Jump<small>Jump and Run im Dschungel</small></span></a>
       </nav>
     <h3>Fluggerät</h3><div class="seg two" role="group" aria-label="Fluggerät"><button type="button" data-craft="glider">Hängegleiter</button><button type="button" data-craft="wingsuit">Wingsuit</button></div>
     <h3>Flughilfe für den Wingsuit</h3><div class="seg two" role="group" aria-label="Flughilfe für den Wingsuit"><button type="button" data-help="1">An, einfach</button><button type="button" data-help="0">Aus, für Profis</button></div>
@@ -227,6 +233,7 @@
       <button class="btn" id="setCam" type="button">👁 Kamera</button>
       <button class="btn" id="setSound" type="button">🔊 Ton an</button>
       <button class="btn" id="setFullscreen" type="button">⛶ Vollbild</button>
+      <button class="btn" style="grid-column:1/-1" id="setHand" type="button">Lenken: rechter Daumen</button>
       <button class="btn" id="setRestart" type="button">↻ Neustart</button>
       <button class="btn primary" style="grid-column:1/-1" id="setClose" type="button">Fertig</button>
     </div>
@@ -243,6 +250,7 @@
         <div class="su-game" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 15L16 5l14 10-14-3zM16 12v9M9 13.500l7 7.500 7-7.500M9 23c5-3 10-3 14 0"/></svg><span>Fliegen<small>Glider &amp; Wingsuit</small></span></div>
         <a class="su-game" href="jetski.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h9l4-6h6l-2 6h9c-1 4-4 6-8 6H9c-3 0-5-2-6-6zM15 12l-2-4h-3M3 28c3-2 6-2 9 0s6 2 9 0 5-2 8 0"/></svg><span>Jetski<small>Wellen &amp; Tricks</small></span></a>
         <a class="su-game" href="tuktuk.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V11c0-3 2-5 5-5h11c4 0 6 6 8 12v5h-3M4 23h1M11 23h8M4 15h23M17 6v9M4 9H2"/><circle cx="8" cy="23.500" r="3"/><circle cx="22" cy="23.500" r="3"/></svg><span>Tuk-Tuk<small>Sri Lanka</small></span></a>
+        <a class="su-game" href="monkey.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="15" r="9.500"/><circle cx="5" cy="15" r="3.500"/><circle cx="27" cy="15" r="3.500"/><path d="M10.500 17c0 9 11 9 11 0-1.500-3-4-3-5.500-1-1.500-2-4-2-5.500 1zM13 13h.1M19 13h.1M13.500 20.500q2.500 2 5 0"/></svg><span>Monkey Jump<small>Jump and Run im Dschungel</small></span></a>
       </nav>
       </div>
       <div class="su-bottom">
@@ -250,7 +258,8 @@
           <li><b>Seitlich neigen</b> oder ← →: Kurve fliegen. Beim <b>Wingsuit</b> reicht das: Die Flughilfe hält die Höhe und zieht dich sanft zum Ring. In den Einstellungen kannst du sie ausschalten</li>
           <li><b>Nach vorn neigen</b> oder ↓: Sturzflug und mehr Tempo</li>
           <li><b>Nach hinten neigen</b> oder ↑: steigen und langsamer werden. Zu langsam reißt die Strömung ab. Der Wingsuit stürzt steiler, wird dabei viel schneller und bremst beim Steigen nur leicht</li>
-          <li><b>Finger ziehen</b> lenkt ebenfalls. Kurz seitlich wischen: Rolle, kurz hochwischen: Looping, <b>kurz runterwischen: Turbo</b></li>
+          <li><b>Rechter Daumen:</b> seitlich ziehen lenkt, die Neigung bestimmt dabei die Höhe. Kurz seitlich wischen: Rolle, hoch: Looping, runter: Turbo. Länger hoch oder runter ziehen: steigen und sinken</li>
+          <li><b>Linker Daumen:</b> tippen oder halten schießt, seitlich wischen: Rolle, hoch: Looping, runter: Turbo</li>
           <li><b>Q</b> und <b>E</b> für Rollen, <b>Leertaste</b> für Loopings, <b>Umschalt</b> für Turbo oder die Tasten am Rand. Ringe laden den Turbo schneller auf</li>
           <li><b>Ringe durchfliegen:</b> höchstens <span data-miss>3</span> in Folge auslassen, je zwei verpasste kosten ein Leben. Goldene, bewegte und rot-gelbe Sturzflugringe geben mehr Punkte</li>
           <li><b>Antippen</b>, Schuss-Taste oder <b>Enter</b>: schießen. Luftballons, Vögel, Drohnen und Ballons zerplatzen für Punkte, Kisten füllen den Turbo oder schenken ein Leben</li>
@@ -279,6 +288,7 @@
     <a class="link" href="index.html" style="margin-top:6px">Zum Snowboard-Spiel</a>
   </div></section>
 </main>
+<script src="daumen.js"></script>
 <script>
 (function(){
 "use strict";
@@ -407,14 +417,14 @@ var bot=false; // nur für Tests
 function currentSteer(){
   if(keys.left||keys.right) return (keys.right?1:0)-(keys.left?1:0);
   if(state.trick) return 0; // ein Trick gilt allein, Neigung und Finger mischen sich nicht ein
-  if(drag.on) return drag.steer; // Wischen lenkt vor Neigung
+  if(Math.abs(drag.steer)>.04) return drag.steer; // Wischen lenkt vor Neigung, ohne Wischen zählt die Neigung
   if(tilt.active && tilt.seen) return tilt.steerX;
   return pointerSteer!==null&&!pointerMute ? pointerSteer : 0;
 }
 function currentFB(){ // + = nach vorn: Sturzflug
   if(keys.down||keys.up) return (keys.down?1:0)-(keys.up?1:0);
   if(state.trick) return 0;
-  if(drag.on) return drag.fb;
+  if(Math.abs(drag.fb)>.04) return drag.fb; // sonst bestimmt die Neigung das Tempo, auch während der Finger lenkt
   if(tilt.active && tilt.seen) return tilt.fb;
   return pointerFB!==null&&!pointerMute ? pointerFB : 0;
 }
@@ -1111,8 +1121,8 @@ function loadLevel(n,flow){ // flow: im Flug weiter, Lage und Tempo bleiben
 }
 var veil=1;
 function gone(){ ['startOverlay','overOverlay','pauseOverlay'].forEach(function(i){ $(i).hidden=true; }); shell.classList.remove('menu'); }
-function resetInput(){ fireHeld=false; keys.left=keys.right=keys.up=keys.down=false; pointerSteer=pointerFB=null; drag.id=null; drag.on=false; drag.steer=drag.fb=0; }
-function startGame(){ tilt.calibrated=false; initAudio(); restartIn=0; levelDirty=false; pausedBySettings=false; settingsPanel.hidden=true; resetInput(); state.score=state.dist=state.rings=state.tricks=state.bestCombo=state.therm=0; state.maxLives=state.lives=diff.lives; state.missTotal=0; loadLevel(state.level); state.mode='playing'; gone(); syncMenus(); syncPause(); updateHUD(); showTrick('LEVEL '+state.level+' · '+levelDef(state.level)[0].toUpperCase()); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); pokeUI(); if(state.level===1) hint(helpOn()?'Lenke nur links und rechts, die Höhe hält der Wingsuit selbst. Nach vorn neigen: Sturzflug.':'Fliege durch die Ringe. '+(MOBILE?'Neigen oder wischen lenkt. Einstellungen findest du in der Pause.':'Pfeiltasten lenken, ↓ stürzt, ↑ steigt.'),5200); }
+function resetInput(){ DM.reset(); fireHeld=false; keys.left=keys.right=keys.up=keys.down=false; pointerSteer=pointerFB=null; drag.id=null; drag.on=false; drag.steer=drag.fb=0; }
+function startGame(){ tilt.calibrated=false; initAudio(); restartIn=0; levelDirty=false; pausedBySettings=false; settingsPanel.hidden=true; resetInput(); state.score=state.dist=state.rings=state.tricks=state.bestCombo=state.therm=0; state.maxLives=state.lives=diff.lives; state.missTotal=0; loadLevel(state.level); state.mode='playing'; gone(); syncMenus(); syncPause(); updateHUD(); showTrick('LEVEL '+state.level+' · '+levelDef(state.level)[0].toUpperCase()); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); pokeUI(); if(state.level===1) hint(helpOn()?'Lenke nur links und rechts, die Höhe hält der Wingsuit selbst. Nach vorn neigen: Sturzflug.':'Fliege durch die Ringe. '+(MOBILE?'Rechts ziehen oder neigen lenkt, links tippen schießt.':'Pfeiltasten lenken, ↓ stürzt, ↑ steigt.'),5200); }
 function showUi(){ shell.classList.remove('ui-hidden'); clearTimeout(uiTimer); }
 var cloud=null, moodB=null, lvFlash=0; // Levelwechsel: Der Flug führt ohne Pause durch eine Wolkenbank in die nächste Landschaft
 function moodGrab(){ return { c:[U.uHaze.value,U.uMid.value,U.uZen.value,U.uGlow.value,U.uSunC.value,sunL.color,hemi.color,hemi.groundColor].map(function(c){ return c.clone(); }), n:[sunL.intensity,hemi.intensity,renderer.toneMappingExposure], f:U.uFogD.value, r:U.uRidge.value.z }; }
@@ -1161,7 +1171,8 @@ shell.addEventListener('touchmove',function(e){ if(!swipe) return; var t=e.touch
 shell.addEventListener('touchcancel',function(){ if(swipe&&!swipe.panel&&Math.abs(swipe.dy)>12&&Math.abs(swipe.dy)>Math.abs(swipe.dx)*1.2) endSwipe(swipe.dy); swipe=null; }); shell.addEventListener('touchend',function(){ swipe=null; });
 // Wischsteuerung: Finger ziehen lenkt, kurzer schneller Wisch macht den Trick
 function tapFire(e){ var r=container.getBoundingClientRect(); fire(e.clientX-r.left,e.clientY-r.top); }
-function dragStart(e){ if(state.mode==='playing'&&(e.pointerType==='mouse'?e.button===0:drag.id!==null)&&!e.target.closest('button,a,input,.overlay,.settings-panel')&&!(e.pointerType!=='mouse'&&inMenuZone(e.clientY))){ tapFire(e); return; } if(e.pointerType==='mouse'||state.mode!=='playing'||drag.id!==null||e.target.closest('button,a,input,.overlay,.settings-panel')) return; var r=shell.getBoundingClientRect(); drag.id=e.pointerId; drag.x=drag.sx=drag.bx=e.clientX-r.left; drag.y=drag.sy=drag.by=e.clientY-r.top; drag.t=performance.now(); drag.steer=drag.fb=0; drag.menu=inMenuZone(e.clientY); }
+function dragStart(e){ if(e.pointerType!=='mouse') return; // Finger: siehe daumen.js
+  if(state.mode==='playing'&&(e.pointerType==='mouse'?e.button===0:drag.id!==null)&&!e.target.closest('button,a,input,.overlay,.settings-panel')&&!(e.pointerType!=='mouse'&&inMenuZone(e.clientY))){ tapFire(e); return; } if(e.pointerType==='mouse'||state.mode!=='playing'||drag.id!==null||e.target.closest('button,a,input,.overlay,.settings-panel')) return; var r=shell.getBoundingClientRect(); drag.id=e.pointerId; drag.x=drag.sx=drag.bx=e.clientX-r.left; drag.y=drag.sy=drag.by=e.clientY-r.top; drag.t=performance.now(); drag.steer=drag.fb=0; drag.menu=inMenuZone(e.clientY); }
 function dragMove(e){ if(e.pointerId!==drag.id) return; var r=shell.getBoundingClientRect(), g=clamp(r.width*0.16,50,110); drag.x=e.clientX-r.left; drag.y=e.clientY-r.top; if(drag.menu) return; var dx=drag.x-drag.sx, dy=drag.y-drag.sy;
   if(dx>g) drag.sx=drag.x-g; else if(dx<-g) drag.sx=drag.x+g; if(dy>g) drag.sy=drag.y-g; else if(dy<-g) drag.sy=drag.y+g; // Anker wandert mit, Gegenlenken wirkt sofort
   drag.steer=Math.abs(dx)<8?0:clamp(dx/g,-1,1); drag.fb=Math.abs(dy)<12?0:clamp(dy/g,-1,1); }
@@ -1170,6 +1181,13 @@ function updateDrag(dt){ if(drag.id!==null&&!drag.menu&&!drag.on&&performance.no
   if(drag.id===null&&drag.on){ var k=Math.max(0,1-dt*6); drag.steer*=k; drag.fb*=k; if(Math.abs(drag.steer)+Math.abs(drag.fb)<0.08){ drag.on=false; drag.steer=drag.fb=0; } } }
 shell.addEventListener('pointerdown',dragStart); shell.addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse') dragMove(e); }); ['pointerup','pointercancel'].forEach(function(v){ window.addEventListener(v,dragEnd); });
 window.addEventListener('keydown',function(e){ if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].indexOf(e.code)<0) pokeUI(); });
+var dmL=null, dmLeise=false, DM=Daumen({shell:shell,playing:function(){ return state.mode==='playing'; },pad:{u:true,d:true,l:true,r:true},
+  onPad:function(x,y,an){ drag.id=an?'d':null; if(an){ drag.steer=x; drag.fb=y; drag.on=Math.abs(x)+Math.abs(y)>.04; } },
+  act:{tap:{ic:'✹',t:'Schuss',on:function(){ fireHeld=true; fire(); },off:function(){ fireHeld=false; }},l:{ic:'⟲',t:'Rolle',on:function(){ startTrick('roll',-1); }},r:{ic:'⟳',t:'Rolle',on:function(){ startTrick('roll',1); }},u:{ic:'⤴',t:'Looping',on:function(){ startTrick('loop',1); }},d:{ic:'»',t:'Turbo',on:startTurbo}},
+  flick:function(q){ if(q==='u') startTrick('loop',1); else startTurbo(); }, seit:function(s){ startTrick('roll',s); }, padTap:tapFire});
+function dmTick(){ if(state.mode!=='playing') return; DM.dim('d',state.turboCd>0&&state.turbo<=0); if(!dmLeise&&DM.used()>14){ dmLeise=true; DM.quiet(true); } }
+function zeigHand(){ $('setHand').textContent='Lenken: '+(DM.swap()?'linker':'rechter')+' Daumen'; }
+$('setHand').addEventListener('click',function(e){ e.stopPropagation(); DM.swap(!DM.swap()); zeigHand(); }); zeigHand();
 function bindTrick(id,kind,dir){ var el=$(id); el.addEventListener('pointerdown',function(e){ e.preventDefault(); e.stopPropagation(); el.classList.add('on'); startTrick(kind,dir); pokeUI(); }); ['pointerup','pointerleave','pointercancel'].forEach(function(ev){ el.addEventListener(ev,function(){ el.classList.remove('on'); }); }); el.addEventListener('contextmenu',function(e){ e.preventDefault(); }); el.addEventListener('click',function(e){ if(e.detail===0) startTrick(kind,dir); }); }
 bindTrick('tpRollL','roll',-1); bindTrick('tpRollR','roll',1); bindTrick('tpLoop','loop',1); $('btnTurbo').addEventListener('pointerdown',function(e){ e.preventDefault(); e.stopPropagation(); startTurbo(); }); $('btnFire').addEventListener('pointerdown',function(e){ e.preventDefault(); e.stopPropagation(); fireHeld=true; fire(); $('btnFire').classList.add('on'); }); ['pointerup','pointerleave','pointercancel'].forEach(function(v){ $('btnFire').addEventListener(v,function(){ fireHeld=false; $('btnFire').classList.remove('on'); }); }); $('btnFire').addEventListener('contextmenu',function(e){ e.preventDefault(); }); $('btnFire').addEventListener('click',function(e){ e.stopPropagation(); if(!e.detail) fire(); });
 $('btnTurbo').addEventListener('click',function(e){ e.stopPropagation(); if(!e.detail) startTurbo(); });
@@ -1263,7 +1281,7 @@ function frame(dt){
   weather(dt); updateFoes(dt); if(state.mode==='paused') return; updateCloud(dt); updateBursts(dt); updateDrag(dt); menuTimers(dt); if(state.mode==='paused') return; var n=dt>0.02?2:1, h=dt/n; treeW=Math.max(0,treeW-dt);
   for(var i=0;i<n;i++){ prev.x=state.x; prev.y=state.y; prev.z=state.z; fly(h); if(state.mode==='playing') collide(); else state.y=Math.max(state.y,solid(state.x,state.z)+7); rings(); takePicks(); if(state.mode==='playing'&&!state.trick&&!cloud){ var g=goalsFor(state.level); if(state.lvScore>=g.pts||state.lvRings>=g.rings||state.lvTricks>=g.tricks) levelDone(); } }
   extendRoute(); updateChunks(false); updateObs(dt); updateRings(dt); placeCraft(dt); updateSpray(dt); updateCamera(dt); camera.updateMatrixWorld(); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); updateAudio(dt); hudT-=dt; if(hudT<=0){ hudT=0.1; updateHUD(); } updateArrow(); updateLock();
-  veil=Math.max(0,veil-dt*1.6); $('veil').style.opacity=veil.toFixed(3); flash=Math.max(0,flash-dt*2.2); $('flash').style.opacity=(flash*0.8).toFixed(3); $('trickPad').classList.toggle('wait',!!state.trick); $('btnTurbo').classList.toggle('on',state.turbo>0); $('turboBar').style.width=(100-(state.turboCd||0)/5.5*100).toFixed(0)+'%';
+  veil=Math.max(0,veil-dt*1.6); $('veil').style.opacity=veil.toFixed(3); flash=Math.max(0,flash-dt*2.2); $('flash').style.opacity=(flash*0.8).toFixed(3); $('trickPad').classList.toggle('wait',!!state.trick); $('btnTurbo').classList.toggle('on',state.turbo>0); dmTick(); $('turboBar').style.width=(100-(state.turboCd||0)/5.5*100).toFixed(0)+'%';
 }
 var DEBUG=/[?&]debug/.test(location.search), manualTime=false;
 function animate(now){ requestAnimationFrame(animate); if(manualTime){ return; } var raw=Math.max(0,(now-clockLast)/1000); clockLast=now; if(raw>0) watchPerf(raw); frame(Math.min(raw,0.05)); checkSize(); renderer.render(scene,camera); }

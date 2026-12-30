@@ -1101,10 +1101,10 @@ var MOODS=[
   { name:'Polarnacht', sun:[-0.42,0.42,-0.80], haze:0x223a5c, mid:0x142a4d, top:0x060f26, glow:0xaec8ff, sunC:0x9dbcff, sunI:1.15, sky:0x3f62a6, gnd:0x4a659a, hemi:0.62, exp:1.05, near:30, far:150, wind:0.45, snow:1.0, cloud:0, night:1, tint:0xb4c8ec, mix:[.35,.27,.22] }
 ];
 var DIFFS={
-  leicht:{ name:'Gemütlich', speed:0.82, miss:4, lives:5, goal:0.75, dens:0.88, tor:11, assist:1.8 },
-  normal:{ name:'Normal', speed:1, miss:3, lives:5, goal:1, dens:1, tor:10, assist:1.1 },
-  schwer:{ name:'Sportlich', speed:1.18, miss:2, lives:4, goal:1.25, dens:1.15, tor:9, assist:0.5 },
-  extrem:{ name:'Extrem', speed:1.38, miss:1, lives:3, goal:1.5, dens:1.35, tor:7.5, assist:0 }
+  leicht:{ name:'Gemütlich', speed:0.82, miss:4, lives:5, goal:0.75, dens:0.88, tor:5.6, assist:1.8 },
+  normal:{ name:'Normal', speed:1, miss:3, lives:5, goal:1, dens:1, tor:4.9, assist:1.1 },
+  schwer:{ name:'Sportlich', speed:1.18, miss:2, lives:4, goal:1.25, dens:1.15, tor:4.3, assist:0.5 },
+  extrem:{ name:'Extrem', speed:1.38, miss:1, lives:3, goal:1.5, dens:1.35, tor:3.7, assist:0 }
 };
 var mood=null, hemi=null, sunL=null, diffId='normal', unlocked=1;
 function load(k,d){ try{ var v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } }
@@ -1112,7 +1112,7 @@ function save(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 (function(){ var d=load('sb3d.diff','normal'); diffId=DIFFS[d]?d:'normal'; unlocked=clamp(parseInt(load('sb3d.snow.level','1'),10)||1,1,999); state.level=unlocked; })();
 function diff(){ return DIFFS[diffId]; }
 function levelName(n){ var m=MOODS[(n-1)%MOODS.length].name, k=Math.floor((n-1)/MOODS.length); return m+(k?' '+(k+1):''); }
-function goals(n){ var g=diff().goal; return { pts:Math.round((2800+700*(n-1))*g/100)*100, gates:Math.round((8+1.5*(n-1))*g), tricks:Math.round((9+1.5*(n-1))*g) }; }
+function goals(n){ var g=diff().goal; return { pts:Math.round((3200+800*(n-1))*g/100)*100, gates:Math.round((15+3*(n-1))*g), tricks:Math.round((9+1.5*(n-1))*g) }; }
 function goalText(n){ var g=goals(n); return g.pts+' Punkte, '+g.gates+' Tore oder '+g.tricks+' Tricks'; }
 var ACT=Action({shell:shell,ruhig:true,hell:.93,glanz:.55,playing:function(){ return state.mode==='playing'; },diff:function(){ return diffId; },level:function(){ return state.level; },beep:beep,whump:whump,toast:showTrick,ort:function(){ return [state.playerX,state.playerY+.6,6,0,0,0]; },
   onLeer:function(why){ if(state.mode!=='playing') return; state.lives--; state.invuln=1.6; shake=Math.max(shake,.8); beep(130,.3,'sawtooth',.06); if(state.lives<=0) gameOver(why+'. Sammle Items, lande Tricks und checke Gegner, das lädt Energie auf.'); else { showTrick('💔 '+why.toUpperCase()+' · −1 HERZ'); updateHUD(); } }});
@@ -1374,10 +1374,10 @@ function poseRider(dt){
 var RIDER_SIDE=[[0,0.17],[0.09,0.315],[0.2,0.315],[0.42,0.285],[0.7,0.33],[0.84,0.31],[0.94,0.17],[1,0.13]], RIDER_DEPTH=[[0,0.15],[0.09,0.255],[0.2,0.25],[0.42,0.215],[0.68,0.235],[0.84,0.185],[0.94,0.14],[1,0.12]];
 var RIDER_LEG=[[0,0.17],[0.12,0.205],[0.3,0.188],[0.5,0.152],[0.66,0.155],[0.85,0.155],[1,0.172]], RIDER_ARM=[[0,0.10],[0.1,0.150],[0.28,0.135],[0.5,0.112],[0.7,0.112],[0.93,0.090],[1,0.088]];
 
+function spawnGate(){ state.gateNext=state.time+diff().tor*rand(.9,1.1); var z=-125, reach=2.5+6.5*(state.time-state.gateT), gx=clamp(rand(-TRACK+4,TRACK-4),state.gateX-reach,state.gateX+reach); state.gateX=gx; state.gateT=state.time; // vom vorigen Tor aus immer erreichbar
+  var o={type:'gate', mesh:makeGate(), x:gx, z:z, half:3.4, scored:false}; o.mesh.position.set(gx,0,z); scene.add(o.mesh); obstacles.push(o); }
 function spawnObstacle(){
   var roll=Math.random(), mx=mood.mix, c1=mx[0], c2=c1+mx[1], c3=c2+mx[2]; var x=rand(-TRACK+2, TRACK-2); var z=-125;
-  if(state.mode==='playing'&&state.time>=state.gateNext){ state.gateNext=state.time+diff().tor*rand(.9,1.15); var reach=2.5+6.5*(state.time-state.gateT), gx=clamp(rand(-TRACK+4,TRACK-4),state.gateX-reach,state.gateX+reach); state.gateX=gx; state.gateT=state.time; // vom vorigen Tor aus immer erreichbar
-    var o3={type:'gate', mesh:makeGate(), x:gx, z:z, half:3.4, scored:false}; o3.mesh.position.set(gx,0,z); scene.add(o3.mesh); obstacles.push(o3); return; }
   if(roll<c1){ var bump={type:'bump', mesh:makeBump(), x:rand(-TRACK+3.5,TRACK-3.5), z:z, used:false}; bump.mesh.position.set(bump.x,0,z); scene.add(bump.mesh); obstacles.push(bump); if(Math.random()<.45) spawnFlakeArc(bump.x,z); }
   else if(roll<c2){ var o1={type:'tree', mesh:makeTree(), x:x, z:z, r:1.2}; o1.mesh.position.set(x,0,z); scene.add(o1.mesh); obstacles.push(o1); }
   else if(roll<c3){ var o2={type:'rock', mesh:makeRock(), x:x, z:z, r:1.1}; o2.mesh.position.set(x,0,z); scene.add(o2.mesh); obstacles.push(o2); }
@@ -1515,7 +1515,8 @@ function update(dt){
   scrollGround(state.speed*dt);
   // spawn
   state.spawnT-=dt; var interval=clamp(1.9-(state.level-1)*0.07-(state.time-state.gateTime0)*0.003,1.1,1.9)/diff().dens;
-  if(state.spawnT<=0){ spawnObstacle(); state.spawnT=interval*rand(0.75,1.3); }
+  if(state.time>=state.gateNext){ spawnGate(); state.spawnT=Math.max(state.spawnT,.6); } // Tore im eigenen Takt, davor und dahinter bleibt Platz
+  else if(state.spawnT<=0&&state.gateNext-state.time>.5){ spawnObstacle(); state.spawnT=interval*rand(0.75,1.3); }
   ACT.gang.tick(dt); if(state.mode!=='playing') return;
   if(!state.lernt&&ACT.gang.liste.length&&ACT.gang.liste[0].d<12){ state.lernt=true; showTrick(DM.touch()?'LINKS TIPPEN = WEGCHECKEN':'X = WEGCHECKEN'); DM.pulse('tap',4000); }
   // obstacles

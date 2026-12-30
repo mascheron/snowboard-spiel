@@ -33,13 +33,16 @@
   .naechste{ margin-top:6px; font-size:.8rem; font-weight:800; line-height:1.4; text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.5); white-space:nowrap; } .naechste div{ min-height:1.1em; }
   #karte{ width:104px; height:104px; filter:drop-shadow(0 1px 3px rgba(0,0,0,.4)); }
   .tacho{ display:none; position:absolute; z-index:6; left:0; top:0; transform:translate(var(--tx,50vw),var(--ty,80vh)) translate(-50%,calc(-50% - 15px)); width:148px; color:#fff; pointer-events:none; text-align:center; font-weight:800; font-variant-numeric:tabular-nums; text-shadow:0 1px 4px rgba(0,0,0,.9); }
-  .faehrt .tacho{ display:block; } .tacho div{ display:flex; justify-content:center; align-items:baseline; gap:6px; line-height:1; } .tacho b.z{ font-family:"Bricolage Grotesque",sans-serif; font-size:2.1rem; min-width:2.6ch; text-align:right; } .tacho small{ font-size:.75rem; }
-  .tacho em{ font-style:normal; background:#ffd23f; color:#10233b; text-shadow:none; border-radius:6px; padding:3px 7px; font-size:.95rem; }
+  .faehrt .tacho{ display:block; } .tacho div{ display:flex; justify-content:center; align-items:baseline; gap:6px; line-height:1; } .tacho b.z{ font-family:"Bricolage Grotesque",sans-serif; font-size:2.1rem; min-width:2.6ch; text-align:right; } .tacho small{ position:relative; font-size:.75rem; }
+  .tacho em{ position:relative; z-index:1; font-style:normal; background:#ffd23f; color:#10233b; text-shadow:none; border-radius:6px; padding:3px 7px; font-size:.95rem; }
   .tacho u{ position:relative; display:block; height:6px; margin-top:5px; border-radius:4px; background:rgba(6,24,42,.65); overflow:hidden; } .tacho u i{ position:absolute; inset:0; transform-origin:0 50%; transform:scaleX(0); } .tacho u.fb i{ left:50%; }
-  .ideal.grenze svg{ display:none; }
-  /* Kurventempo: heller Geisterbalken = ideales Tempo des Sektors, davor das eigene. Der Platz bleibt immer frei, damit nichts springt */
-  .ideal{ opacity:0; transition:opacity .25s; } .ideal.an{ opacity:1; } .tacho .ideal u{ height:10px; border-radius:5px; } .tacho .ideal u i{ background:#ffd23f; transition:background .15s; } .tacho .ideal u b{ position:absolute; top:0; bottom:0; left:0; width:66.67%; background:rgba(255,255,255,.34); border-right:3px solid #fff; }
-  .tacho .ideal p{ margin:3px 0 0; font-size:.95rem; line-height:1.05; opacity:.72; } .ideal p svg{ width:15px; height:15px; vertical-align:-2px; margin-right:4px; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; } .ideal.links svg{ transform:scaleX(-1); }
+  /* Idealtempo der Kurve: große Zahl hinter dem eigenen Tempo, im Tachometer ein breiter Zeiger, dezent in der Farbe des Halbkreises. Sie liegt nur dahinter und verschiebt nichts */
+  .tacho .zahl{ position:relative; display:inline-block; } .tacho .zahl b{ position:relative; display:block; } .geist{ opacity:0; transition:opacity .3s; } .an .geist{ opacity:1; }
+  .zahl .geist{ position:absolute; right:-.12em; bottom:-.02em; font:800 3.9rem/1 "Bricolage Grotesque",sans-serif; color:rgba(206,214,222,.62); text-shadow:0 0 4px rgba(6,24,42,.45); transition:opacity .3s,color .2s; letter-spacing:-.02em; }
+  /* Halbkreis über dem Tempo: grau zu langsam, grün passend, orange bis rot zu schnell. Oben markiert ein weißer Strich das Idealtempo, der Punkt ist das eigene */
+  .digi{ position:relative; } .bogen{ position:absolute; left:50%; bottom:-2px; width:164px; height:88px; margin-left:-82px; overflow:visible; pointer-events:none; } .bogen .st{ transition:opacity .12s; } .bogen .pkt{ transform-origin:82px 82px; transition:transform .1s linear; }
+  .uhr{ display:none; width:148px; height:112px; margin:0 auto -8px; overflow:visible; } .tacho.rund .uhr{ display:block; } .tacho.rund .digi{ display:none; }
+  .uhr text{ font:800 11px "Nunito Sans",system-ui,sans-serif; fill:#fff; text-anchor:middle; } .uhr .zeiger{ transition:transform .06s linear; transform-origin:74px 70px; } .uhr .geist{ transform-origin:74px 70px; }
   .game-shell:not(.daumen) .tacho{ left:auto; top:auto; right:calc(22px + var(--sr)); bottom:calc(20px + var(--sb)); transform:scale(1.35); transform-origin:100% 100%; }
   .boost{ display:none; position:absolute; left:0; top:0; z-index:7; width:calc(82px*var(--k,1)); height:calc(82px*var(--k,1)); padding:0; border:0; border-radius:50%; color:#fff; font:800 14px/1.05 "Nunito Sans",system-ui,sans-serif; text-shadow:0 1px 3px rgba(0,0,0,.9); background:radial-gradient(closest-side,rgba(196,62,8,.95) 0 84%,transparent 86%),conic-gradient(#ffd23f var(--t,100%),rgba(6,24,42,.7) 0); flex-direction:column; align-items:center; justify-content:center; gap:1px; touch-action:none; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none; }
   .boost b{ font-size:26px; line-height:.9; } .boost.leer{ opacity:.6; } .boost.on{ box-shadow:0 0 0 7px rgba(255,210,63,.4); } .faehrt.daumen #boostTouch{ display:flex; }
@@ -96,7 +99,7 @@
   <div class="ampel" id="ampel" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="toast" id="toast" role="status"></div>
   <div class="hint" id="hint" role="status"></div>
-  <div class="tacho" id="tacho" aria-hidden="true"><div><em id="tGang">1</em><b class="z" id="tKmh">0</b><small>km/h</small></div><div class="ideal" id="ideal" style="display:block"><u><i id="idFuell"></i><b></b></u><p><svg viewBox="0 0 24 24"><path d="M6 21v-8a5 5 0 0 1 5-5h8M14 3l5 5-5 5"/></svg><span id="idWort">ideal</span> <span id="idWert">0</span></p></div><u><i id="tDreh"></i></u><u class="fb"><i id="tFb"></i></u></div>
+  <div class="tacho" id="tacho" aria-hidden="true"><div class="digi"><svg class="bogen geist" id="bogen" viewBox="0 0 164 88"></svg><em id="tGang">1</em><span class="zahl"><span class="geist" id="idWert">0</span><b class="z" id="tKmh">0</b></span><small>km/h</small></div><svg class="uhr" id="uhr" viewBox="0 0 148 112"></svg><u><i id="tDreh"></i></u><u class="fb"><i id="tFb"></i></u></div>
   <button class="boost" id="boostTouch" type="button" aria-label="Boost, gedrückt halten"><b>»</b>Boost</button>
   <button class="boost" id="btnBoostPc" type="button" aria-label="Boost, gedrückt halten (Umschalt)"><b>»</b>Boost</button>
   <button class="pause-btn" id="btnPauseGame" type="button" aria-label="Pause" title="Pause (P)" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.500"/><rect x="14" y="4" width="5" height="16" rx="1.500"/></svg></button>
@@ -121,7 +124,7 @@
         <li><b>Ausweichen:</b> mit den Tasten « und » oder Q und E ein Stück zur Seite ziehen</li>
         <li><b>Drängeln:</b> Berühren und Schieben ist erlaubt, für alle gleich. Lenke gegen den Nachbarn und halte dagegen: Wer von der Strecke gerät, stürzt</li>
         <li><b>Ideallinie:</b> Grün heißt Gas, Gelb rollen lassen, Rot bremsen. Dicht hinter anderen hilft der Windschatten</li>
-        <li><b>Kurventempo:</b> Vor und in jeder Kurve zeigt der helle Balken unter dem Tempo die ideale Geschwindigkeit. Grün heißt passend, Rot zu schnell. Auf Wiese und Randstreifen steht dort das Höchsttempo, das der Boden zulässt</li>
+        <li><b>Kurventempo:</b> Kurz vor und in der Kurve steht das ideale Tempo groß hinter deinem eigenen. Im Halbkreis darüber zeigt der Punkt, wie du liegst: Grau ist zu langsam, Grün passt, Orange bis Rot ist zu schnell. Der weiße Strich markiert das Idealtempo. In der Pause wechselst du zwischen Digitalanzeige und Tachometer</li>
         <li><b>Motocross:</b> In der Luft hebt Gas das Vorderrad, Bremse senkt es. Ab „Sportlich“ musst du die Landung selbst treffen</li>
         <li><b>Schwierigkeit:</b> „Gemütlich“ und „Normal“ helfen beim Bremsen und Lenken</li></ul></div>
       <div class="wahl" role="group" aria-label="Motorrad wählen"><button type="button" id="radL" aria-label="Voriges Motorrad">‹</button><div aria-live="polite"><b id="radName"></b><small><span id="radInfo"></span><span id="radNr" hidden></span></small><small id="radWesen"></small></div><button type="button" id="radR" aria-label="Nächstes Motorrad">›</button>
@@ -135,7 +138,7 @@
 
   <section class="overlay" id="pauseOverlay" hidden role="dialog" aria-label="Pause"><div class="panel"><h2>Pause</h2><p id="pauseText"></p>
     <button class="btn primary" id="btnResume" type="button">Weiterfahren</button>
-    <div class="reihe over-row"><button class="btn" id="btnPauseRestart" type="button">Neu starten</button><button class="btn" id="btnPauseSettings" type="button">Einstellungen</button><button class="btn" id="btnPauseSound" type="button">Ton ausschalten</button><button class="btn" id="btnPauseCam" type="button">Kamera</button><button class="btn" id="btnStop" type="button">Beenden</button></div></div></section>
+    <div class="reihe over-row"><button class="btn" id="btnPauseRestart" type="button">Neu starten</button><button class="btn" id="btnPauseSettings" type="button">Einstellungen</button><button class="btn" id="btnPauseSound" type="button">Ton ausschalten</button><button class="btn" id="btnPauseCam" type="button">Kamera</button><button class="btn" id="btnPauseTacho" type="button">Tempo: digital</button><button class="btn" id="btnStop" type="button">Beenden</button></div></div></section>
   <section class="overlay" id="overOverlay" hidden role="dialog" aria-label="Ergebnis"><div class="panel"><h2 id="overTitle"></h2><p id="overText"></p><table><tbody id="tabelle"></tbody></table>
     <button class="btn primary" id="btnAgain" type="button">Nochmal fahren</button><div class="reihe"><button class="btn" id="btnMenu" type="button">Motorrad und Strecke wählen</button></div></div></section>
   <section class="settings-panel" id="settingsPanel" hidden role="dialog" aria-label="Einstellungen"><h2>Einstellungen</h2>
@@ -147,6 +150,6 @@
 <script src="daumen.js?v=2"></script>
 <script src="motorrad/strecke.js?v=3"></script>
 <script src="motorrad/maschinen.js?v=1"></script>
-<script src="motorrad/spiel.js?v=4"></script>
+<script src="motorrad/spiel.js?v=5"></script>
 </body>
 </html>

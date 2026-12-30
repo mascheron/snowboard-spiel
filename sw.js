@@ -10,7 +10,7 @@ const DATEIEN = [
   'motorrad.html', 'motorrad/strecke.js?v=4', 'motorrad/stadt.js?v=1', 'motorrad/maschinen.js?v=2',
   'motorrad/sport.js?v=1', 'motorrad/klang.js?v=1', 'motorrad/spiel.js?v=8',
   'rallye.html', 'rallye/strecke.js?v=1', 'rallye/autos.js?v=2', 'rallye/cockpit.js?v=1', 'rallye/klang.js?v=1', 'rallye/spiel.js?v=2',
-  'blockdrop.html', 'blockdrop/spiel.js?v=5',
+  'blockdrop.html', 'blockdrop/spiel.js?v=6',
   'lib/three-r128.min.js', 'lib/schriften.css', 'lib/bricolage-grotesque.woff2', 'lib/nunito-sans.woff2',
   'bildschirm.js?v=1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'
 ];

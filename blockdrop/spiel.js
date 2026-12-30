@@ -58,9 +58,37 @@ function ton(f,l,art,v,w,f2){ if(!AC||stumm) return; var t=w||AC.currentTime, o=
 function zisch(l,f,v,w){ if(!AC||stumm) return; var t=w||AC.currentTime, s=AC.createBufferSource(), q=AC.createBiquadFilter(), g=AC.createGain(); s.buffer=rausch; q.type='lowpass'; q.frequency.value=f; g.gain.setValueAtTime(v,t); g.gain.exponentialRampToValueAtTime(.0001,t+l); s.connect(q); q.connect(g); g.connect(haupt); s.start(t); s.stop(t+l); }
 function klang(k,n){ if(!AC||S.mode==='idle') return; var t=AC.currentTime; if(k==='zug') ton(320,.045,'square',.025); else if(k==='dreh') ton(430,.08,'triangle',.09,0,640); else if(k==='fest'){ ton(150,.12,'sine',.22,0,70); zisch(.05,1200,.06); } else if(k==='drop'){ ton(190,.2,'sine',.42,0,42); zisch(.12,900,.2); }
   else if(k==='weg') [0,4,7,12,16,19].slice(0,n+2).forEach(function(h,i){ ton(392*Math.pow(2,h/12),.32,'triangle',.13,t+.05+i*.055); if(n>3) ton(784*Math.pow(2,h/12),.4,'sine',.07,t+.08+i*.055); }); else if(k==='level') [0,5,9,12,17].forEach(function(h,i){ ton(523*Math.pow(2,h/12),.4,'triangle',.13,t+i*.085); }); else if(k==='boden'){ ton(70,.35,'sawtooth',.1,0,48); zisch(.3,300,.25); } else if(k==='ende') [0,-3,-7,-12].forEach(function(h,i){ ton(330*Math.pow(2,h/12),.5,'triangle',.14,t+i*.17); }); }
-// Eigene kleine Begleitung: Bass und gebrochene Akkorde, wird mit jedem Level etwas schneller
-var AKK=[[45,57,60,64],[41,53,57,60],[48,55,60,64],[43,55,59,62]], LAUF=[1,2,3,2,1,3,2,3];
-function musik(){ if(!AC||stumm||!musikAn||S.mode!=='playing') { mT=0; return; } var t=AC.currentTime; if(mT<t) mT=t+.05; while(mT<t+.18){ var a=AKK[Math.floor(mI/16)%4], s=mI%16, hz=function(m){ return 440*Math.pow(2,(m-69)/12); }; if(s%4===0) ton(hz(a[0]-(s===8?0:12)),.22,'triangle',.1,mT); if(s%2===0||s===7) ton(hz(a[LAUF[(s>>1)%8]]+12),.17,'sine',.034,mT); if(s%4===2) zisch(.03,7000,.018,mT); mI++; mT+=60/(98+S.level*4)/4; } }
+// Eigene Musik, im Spiel erzeugt: Fünf Stücke mit eigener Tonart, Harmonie, Begleitung und eigenem Schlagzeug. Jedes Level beginnt mit einem anderen, nach einem Durchgang (36 Takte, etwa 60 bis 85 Sekunden) folgt das nächste.
+// t Grundton, m Tonleiter, A und B Akkorde (Stufen) für zwei Teile, bass: 0 Grundton, 4 Quinte, 7 Oktave, bum/tik/zz Schlagzeug je Sechzehntel, w Wellenform der Melodie, sw Swing
+var MOLL=[0,2,3,5,7,8,10], DUR=[0,2,4,5,7,9,11], DOR=[0,2,3,5,7,9,10];
+var LIEDER=[
+  {t:57,m:MOLL,A:[0,5,2,6],B:[3,0,4,4],bass:'0...0...7...0...',bum:'x.......x.......',tik:'....x.......x...',zz:'..x...x...x...x.',w:'triangle',sw:0},
+  {t:60,m:DUR, A:[0,4,5,3],B:[3,4,2,5],bass:'0..0..4.0..0..7.',bum:'x..x....x..x....',tik:'....x.......x..x',zz:'x.x.x.x.x.x.x.x.',w:'square',sw:0},
+  {t:62,m:DOR, A:[0,3,0,6],B:[2,3,5,6],bass:'0.0...7.0.4...7.',bum:'x.....x...x.....',tik:'....x..x....x...',zz:'..x...x...x..xx.',w:'triangle',sw:.22},
+  {t:55,m:DUR, A:[0,5,3,4],B:[1,4,0,5],bass:'0.....0.4.....7.',bum:'x.........x.....',tik:'........x.......',zz:'x..x..x.x..x..x.',w:'sine',sw:0},
+  {t:64,m:MOLL,A:[0,6,5,6],B:[5,6,0,2],bass:'0.7.0.7.0.7.0.7.',bum:'x...x...x...x...',tik:'....x.......x...',zz:'..x...x...x...x.',w:'square',sw:0}];
+// Teile eines Durchgangs: Takte, Akkordfolge, a Begleitfigur, l Melodie, d Schlagzeug (1 leise, 2 voll), f liegende Akkorde
+var ABLAUF=[{n:4,k:'A',a:1,l:0,d:1},{n:8,k:'A',a:1,l:1,d:2},{n:8,k:'B',a:1,l:1,d:2,f:1},{n:4,k:'A',a:0,l:1,d:0,f:1},{n:4,k:'B',a:1,l:0,d:1},{n:8,k:'A',a:1,l:1,d:2,f:1}];
+var FIGUREN=[[0,2,4,2,7,4,2,4],[0,4,7,4,9,7,4,2],[7,4,2,4,0,2,4,7],[0,-1,4,7,-1,4,2,-1],[4,-1,7,4,-1,2,4,-1]], RHYTHMEN=[[0,3,6,8,12],[0,4,6,8,14],[0,2,4,8,11],[0,6,8,10,12],[2,4,6,8,12],[0,3,6,10]];
+var lied=null, teilNr=0, teilT=0, liedNr=0, liedLv=0, akk=0, figur=0, melodie=[], bpm=0;
+function wahl(n){ return Math.floor(Math.random()*n); }
+function note(d,o){ return 440*Math.pow(2,(lied.t+lied.m[((d%7)+7)%7]+12*(Math.floor(d/7)+(o||0))-69)/12); }
+// Melodie für einen Teil: Motiv, Antwort, Motiv, Schluss. Auf den Schlägen Akkordtöne, dazwischen kleine Schritte, damit es immer passt
+function dichten(n,folge){ var a={r:RHYTHMEN[wahl(6)],z:[]}, b={r:RHYTHMEN[wahl(6)],z:[]}, p=7+wahl(4), aus=[], i; [a,b].forEach(function(q){ q.r.forEach(function(){ q.z.push([-2,-1,-1,1,1,2][wahl(6)]); }); });
+  for(i=0;i<n;i++){ var q=i%2?b:a, ende=i%4===3, takt=new Array(16).fill(null), g=folge[i%4]; if(i%4===0) p=clamp(p,7,11);
+    q.r.forEach(function(s,x){ if(ende&&x>2) return; p+=q.z[x]; if(p>14) p-=3; if(p<5) p+=3; if(s%4===0||(ende&&x===2)){ var best=p, w=9; for(var c=p-2;c<=p+2;c++){ var e=(((c-g)%7)+7)%7; if((e===0||e===2||e===4)&&Math.abs(c-p)<w){ w=Math.abs(c-p); best=c; } } p=best; } takt[s]={d:p,l:ende&&x===2?.9:.3}; }); aus.push(takt); }
+  return aus; }
+function neuerTeil(){ var f=figur, p=ABLAUF[teilNr]; while(f===figur) f=wahl(FIGUREN.length); figur=f; melodie=p.l?dichten(p.n,lied[p.k]):[]; teilT=0; }
+function musikSchritt(w){ var s=mI%16, T, x, d;
+  if(s===0){ if(!lied||mI===0||liedLv!==S.level){ liedLv=S.level; liedNr=(S.level-1)%LIEDER.length; lied=LIEDER[liedNr]; teilNr=mI===0?0:1; neuerTeil(); } else if(++teilT>=ABLAUF[teilNr].n){ teilNr=(teilNr+1)%ABLAUF.length; if(!teilNr){ liedNr=(liedNr+1)%LIEDER.length; lied=LIEDER[liedNr]; } neuerTeil(); } bpm=98+S.level*4; }
+  T=ABLAUF[teilNr]; akk=lied[T.k][teilT%4]; if(s%2) w+=lied.sw*60/bpm/4; var fuell=T.d===2&&teilT===T.n-1&&s>=12;
+  if(s===0&&T.f) [0,2,4].forEach(function(q){ ton(note(akk+q),60/bpm*3.8,'triangle',.022,w); });
+  x=lied.bass[s]; if(x!=='.'&&(T.d||s%8===0)) ton(note(akk+ +x,lied.t<60?-1:-2),T.d?.2:.5,'triangle',.11,w);
+  if(T.a&&s%2===0){ d=FIGUREN[figur][(s>>1)%8]; if(d>=0) ton(note(akk+d),.17,'sine',T.l?.026:.036,w); }
+  if(T.l&&(x=melodie[teilT][s])) ton(note(x.d),x.l,lied.w,lied.w==='square'?.016:lied.w==='sine'?.05:.045,w);
+  if(T.d){ if(lied.bum[s]==='x') ton(120,.13,'sine',T.d===2?.1:.065,w,45); if(T.d===2&&lied.tik[s]==='x') zisch(.08,2600,.03,w); if(lied.zz[s]==='x') zisch(.03,7000,.018,w); if(fuell) zisch(.06,1500+s*250,.03,w); }
+  mI++; return 60/bpm/4; }
+function musik(){ if(!AC||stumm||!musikAn||S.mode!=='playing') { mT=0; return; } var t=AC.currentTime; if(mT<t) mT=t+.05; while(mT<t+.18) mT+=musikSchritt(mT); }
 
 /* ---- 3D-Bild ---- */
 var R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'}), szene=new T.Scene(), cam=new T.PerspectiveCamera(3,1,1,4000), pr=Math.min(window.devicePixelRatio||1,2), bw=0, bh=0; R.setPixelRatio(pr); R.outputEncoding=T.sRGBEncoding; R.toneMapping=T.ACESFilmicToneMapping; R.toneMappingExposure=1.12; $('game3d').appendChild(R.domElement);

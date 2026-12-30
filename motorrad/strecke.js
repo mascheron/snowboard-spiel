@@ -82,9 +82,12 @@ M.Strecke=function(id){
   for(i=0;i<N;i++){ var grip=bo.quer*.8+Math.abs(BE[i])*2.2; VI[i]=Math.min(cross?30:112,Math.sqrt(grip/Math.max(1e-4,Math.abs(LK[i])))); if(welle[i]) VI[i]=Math.min(VI[i],15.5); }
   for(var r=0;r<2;r++) for(i=N-1;i>=0;i--){ j=id_(i+1); VI[i]=Math.min(VI[i],Math.sqrt(VI[j]*VI[j]+2*bo.brems*.72*ds)); }
 
+  // Randsteine liegen an den Kurven: CU ist dort die engste Krümmung in der Nähe, sonst 0
+  var CU=new Float32Array(N); if(!cross) for(i=0;i<N;i++){ var cm=0; for(j=-7;j<=7;j++) cm=Math.max(cm,Math.abs(KR[id_(i+j)])); CU[i]=cm>.0075?cm:0; }
+
   var S={ id:id, K:K, cross:cross, L:L, N:N, ds:ds, X:X,Z:Z,Y:Y,B:B,TX:TX,TZ:TZ,KR:KR,BE:BE,LW:LW,LK:LK,VI:VI,HU:HU, spruenge:spruenge, kurven:kurven, halb:K.halb, grenze:K.halb+K.rand-1.2, start:K.start };
   function lin(A,s){ var u=s/ds, i=Math.floor(u), f=u-i; i=id_(i); return A[i]+(A[(i+1)%N]-A[i])*f; }
-  S.lin=lin; S.krumm=function(s){ return lin(KR,s); }; S.linie=function(s){ return lin(LW,s); }; S.bogen=function(s){ return lin(LK,s); }; S.soll=function(s){ return lin(VI,s); };
+  S.lin=lin; S.krumm=function(s){ return lin(KR,s); }; S.linie=function(s){ return lin(LW,s); }; S.bogen=function(s){ return lin(LK,s); }; S.soll=function(s){ return lin(VI,s); }; S.curb=function(s){ return CU[id_(Math.floor(s/ds))]; };
   function seitlich(s,w){ // Höhe quer zur Fahrbahn: Steilkurve außen, Fahrbahnkante fällt zum Umland ab
     var h=0, a=Math.abs(w); if(cross){ var b=lin(BE,s), o=b*w>0?a:0; if(o>.8) h+=1.9*Math.abs(b)*Math.pow(clamp((o-.8)/(K.halb+.4),0,1),2); }
     return h; }
@@ -161,7 +164,7 @@ M.Welt=function(S){
     S.kies=function(s,w){ return Math.abs(w)>H+3&&-w*weit[((Math.floor(s/S.ds)%N)+N)%N]>.35*Math.abs(w); };
     [-1,1].forEach(function(v){ var q=[H,H+1.4,H+3,H+5,H+8,H+11,aussen,aussen+4]; q=v<0?q.map(function(x){ return -x; }).reverse():q; band(q,lambert({map:kornT}),function(c,w,i){ c.copy(gr); var a=Math.abs(w); if(a>H+3.2&&a<aussen+.5&&-w*weit[i]>0) c.lerp(kies,clamp(Math.abs(weit[i])*1.6-.3,0,1)); c.multiplyScalar(.86+rausch2(i*.21,w*.5)*.26); },5,5,function(j){ return Math.abs(q[j])>aussen?-3:0; }); });
     var kr=tex(leinwand(64,256,function(g,w,h){ g.fillStyle='#e8e8e4'; g.fillRect(0,0,w,h); g.fillStyle='#c8201c'; g.fillRect(0,0,w,h/2); g.globalAlpha=.25; g.fillStyle='#333'; for(var i=0;i<260;i++) g.fillRect(rnd()*w,rnd()*h,rnd()*10,1.5); }));
-    var kw=function(i){ var m=0; for(var j=-7;j<=7;j++) m=Math.max(m,Math.abs(S.KR[(i+j+N)%N])); return m>.0075; }, km=new THREE.MeshPhongMaterial({map:kr,vertexColors:true,shininess:30,specular:0x333333}), eins=function(c){ c.setRGB(1,1,1); };
+    var kw=function(i){ return S.curb((i%N+.5)*S.ds)>0; }, km=new THREE.MeshPhongMaterial({map:kr,vertexColors:true,shininess:30,specular:0x333333}), eins=function(c){ c.setRGB(1,1,1); };
     band([-H-1.15,-H-.6,-H],km,eins,1.2,2.4,function(j){ return [.07,.09,.015][j]; },kw); band([H,H+.6,H+1.15],km,eins,1.2,2.4,function(j){ return [.015,.09,.07][j]; },kw);
   } else {
     var sand=K.boden==='sand', dreck=tex(leinwand(512,512,function(g,w,h){ koernung(g,w,h,196,110,26000,rnd,4); for(var i=0;i<520;i++){ g.fillStyle='rgba('+(rnd()<.5?'70,60,50':'245,240,230')+','+(rnd()*.3)+')'; g.beginPath(); g.ellipse(rnd()*w,rnd()*h,1+rnd()*4,1+rnd()*3,rnd()*3,0,7); g.fill(); } g.lineWidth=5; for(i=0;i<16;i++){ g.strokeStyle='rgba(60,45,30,'+(.10+rnd()*.14)+')'; var x=rnd()*w; g.beginPath(); g.moveTo(x,0); g.bezierCurveTo(x+(rnd()-.5)*50,h*.3,x+(rnd()-.5)*50,h*.7,x,h); g.stroke(); } }));

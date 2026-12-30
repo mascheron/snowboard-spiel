@@ -36,6 +36,7 @@
   .faehrt .tacho{ display:block; } .tacho div{ display:flex; justify-content:center; align-items:baseline; gap:6px; line-height:1; } .tacho b.z{ font-family:"Bricolage Grotesque",sans-serif; font-size:2.1rem; min-width:2.6ch; text-align:right; } .tacho small{ font-size:.75rem; }
   .tacho em{ font-style:normal; background:#ffd23f; color:#10233b; text-shadow:none; border-radius:6px; padding:3px 7px; font-size:.95rem; }
   .tacho u{ position:relative; display:block; height:6px; margin-top:5px; border-radius:4px; background:rgba(6,24,42,.65); overflow:hidden; } .tacho u i{ position:absolute; inset:0; transform-origin:0 50%; transform:scaleX(0); } .tacho u.fb i{ left:50%; }
+  .ideal.grenze svg{ display:none; }
   /* Kurventempo: heller Geisterbalken = ideales Tempo des Sektors, davor das eigene. Der Platz bleibt immer frei, damit nichts springt */
   .ideal{ opacity:0; transition:opacity .25s; } .ideal.an{ opacity:1; } .tacho .ideal u{ height:10px; border-radius:5px; } .tacho .ideal u i{ background:#ffd23f; transition:background .15s; } .tacho .ideal u b{ position:absolute; top:0; bottom:0; left:0; width:66.67%; background:rgba(255,255,255,.34); border-right:3px solid #fff; }
   .tacho .ideal p{ margin:3px 0 0; font-size:.95rem; line-height:1.05; opacity:.72; } .ideal p svg{ width:15px; height:15px; vertical-align:-2px; margin-right:4px; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; } .ideal.links svg{ transform:scaleX(-1); }
@@ -95,7 +96,7 @@
   <div class="ampel" id="ampel" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="toast" id="toast" role="status"></div>
   <div class="hint" id="hint" role="status"></div>
-  <div class="tacho" id="tacho" aria-hidden="true"><div><em id="tGang">1</em><b class="z" id="tKmh">0</b><small>km/h</small></div><div class="ideal" id="ideal" style="display:block"><u><i id="idFuell"></i><b></b></u><p><svg viewBox="0 0 24 24"><path d="M6 21v-8a5 5 0 0 1 5-5h8M14 3l5 5-5 5"/></svg>ideal <span id="idWert">0</span></p></div><u><i id="tDreh"></i></u><u class="fb"><i id="tFb"></i></u></div>
+  <div class="tacho" id="tacho" aria-hidden="true"><div><em id="tGang">1</em><b class="z" id="tKmh">0</b><small>km/h</small></div><div class="ideal" id="ideal" style="display:block"><u><i id="idFuell"></i><b></b></u><p><svg viewBox="0 0 24 24"><path d="M6 21v-8a5 5 0 0 1 5-5h8M14 3l5 5-5 5"/></svg><span id="idWort">ideal</span> <span id="idWert">0</span></p></div><u><i id="tDreh"></i></u><u class="fb"><i id="tFb"></i></u></div>
   <button class="boost" id="boostTouch" type="button" aria-label="Boost, gedrückt halten"><b>»</b>Boost</button>
   <button class="boost" id="btnBoostPc" type="button" aria-label="Boost, gedrückt halten (Umschalt)"><b>»</b>Boost</button>
   <button class="pause-btn" id="btnPauseGame" type="button" aria-label="Pause" title="Pause (P)" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.500"/><rect x="14" y="4" width="5" height="16" rx="1.500"/></svg></button>
@@ -120,7 +121,7 @@
         <li><b>Ausweichen:</b> kurz seitlich wischen oder Q und E</li>
         <li><b>Drängeln:</b> Berühren und Schieben ist erlaubt, für alle gleich. Lenke gegen den Nachbarn und halte dagegen: Wer von der Strecke gerät, stürzt</li>
         <li><b>Ideallinie:</b> Grün heißt Gas, Gelb rollen lassen, Rot bremsen. Dicht hinter anderen hilft der Windschatten</li>
-        <li><b>Kurventempo:</b> Vor und in jeder Kurve zeigt der helle Balken unter dem Tempo die ideale Geschwindigkeit. Grün heißt passend, Rot zu schnell</li>
+        <li><b>Kurventempo:</b> Vor und in jeder Kurve zeigt der helle Balken unter dem Tempo die ideale Geschwindigkeit. Grün heißt passend, Rot zu schnell. Auf Wiese und Randstreifen steht dort das Höchsttempo, das der Boden zulässt</li>
         <li><b>Motocross:</b> In der Luft hebt Gas das Vorderrad, Bremse senkt es. Ab „Sportlich“ musst du die Landung selbst treffen</li>
         <li><b>Schwierigkeit:</b> „Gemütlich“ und „Normal“ helfen beim Bremsen und Lenken</li></ul></div>
       <div class="wahl" role="group" aria-label="Motorrad wählen"><button type="button" id="radL" aria-label="Voriges Motorrad">‹</button><div aria-live="polite"><b id="radName"></b><small><span id="radInfo"></span><span id="radNr" hidden></span></small><small id="radWesen"></small></div><button type="button" id="radR" aria-label="Nächstes Motorrad">›</button>
@@ -144,8 +145,8 @@
 <script src="bildschirm.js?v=1"></script>
 <script src="pwa.js"></script>
 <script src="daumen.js?v=2"></script>
-<script src="motorrad/strecke.js?v=2"></script>
+<script src="motorrad/strecke.js?v=3"></script>
 <script src="motorrad/maschinen.js?v=1"></script>
-<script src="motorrad/spiel.js?v=2"></script>
+<script src="motorrad/spiel.js?v=3"></script>
 </body>
 </html>

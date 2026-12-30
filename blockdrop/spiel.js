@@ -28,7 +28,7 @@ function passt(k,r,x,y){ return TEILE[k].r[r].every(function(q){ var a=x+q[0], b
 function tempo(){ var d=DIFFS[diffId], ende=Math.min(1,Math.max(Math.pow(.84,LV.length-1),1/MAXT/d)); return d*Math.pow(ende,(S.level-1)/(LV.length-1)); }
 function takt(){ return S.level<6||diffId==='leicht'?0:Math.max(5,Math.round((11-(S.level-6)*.6)*B/10)); } // so viele Teile ohne geräumte Reihe, dann steigt der Boden
 function neuesTeil(k){ var t=TEILE[k], u=Math.min.apply(null,t.c.map(function(q){ return q[1]; })), x=Math.floor((B-t.n)/2), y=H-2-u, i; for(i=0;i<3;i++) if(passt(k,0,x,y+i)){ P={k:k,r:0,x:x,y:y+i,fall:0,liegt:0,zug:0,dz:0,vx:x,vy:y+i+.6,rz:0}; ziel(); return true; } P=null; return false; }
-function naechstes(){ var k=S.next; S.next=ziehen(); S.getauscht=false; bilder(); if(!neuesTeil(k)) ende(); else { if(halt.d) halt.d.t=Math.max(halt.d.t,.16); bodenAnzeige(); } }
+function naechstes(){ var k=S.next; S.next=ziehen(); S.getauscht=false; bilder(); if(!neuesTeil(k)) ende(); else { nachholen(); if(halt.d) halt.d.t=Math.max(halt.d.t,.16); bodenAnzeige(); } }
 function ziel(){ if(!P) return; var y=P.y; while(passt(P.k,P.r,P.x,y-1)) y--; P.gy=y; }
 function beruehrt(){ if(P.liegt>0&&P.zug<15){ P.liegt=0; P.zug++; } } // kurzes Schieben auf dem Boden bleibt möglich
 function schieb(dx){ if(!P||!passt(P.k,P.r,P.x+dx,P.y)) return false; P.x+=dx; beruehrt(); ziel(); klang('zug'); return true; }
@@ -131,57 +131,56 @@ function bodenAnzeige(){ var t=takt(), r=t-S.ohne; $('hSteigt').hidden=!(t&&r<=3
 var ruT=0, hiT=0; function ruf(a,b){ if(S.mode==='idle') return; var e=$('toast'); e.textContent=a; if(b){ var s=document.createElement('small'); s.textContent=b; e.appendChild(s); } e.classList.add('show'); clearTimeout(ruT); ruT=setTimeout(function(){ e.classList.remove('show'); },900); }
 function hinweis(t,ms){ var e=$('hint'); e.textContent=t; e.classList.add('show'); clearTimeout(hiT); hiT=setTimeout(function(){ e.classList.remove('show'); },ms||2600); }
 var vollfeld=store('sb3d.block.feld2')==='voll'; // Standard: Feld endet über der Steuerung. Wahlweise ganzer Schirm, dann liegt sie durchsichtig darauf
-var touch=MOBIL, tausch=store('sb3d.hand')==='links', kr={x:0,y:0,f:1}, PLATZ={l:[-80,6],ul:[-38,-33],ur:[38,-33],r:[80,6]};
+var touch=MOBIL, tausch=store('sb3d.hand')==='links';
 if(touch) shell.classList.add('daumen');
 function pos(e,x,y,w,h){ var s=e.style; s.left=Math.round(x)+'px'; s.top=Math.round(y)+'px'; if(w) s.width=Math.round(w)+'px'; if(h) s.height=Math.round(h)+'px'; }
-function feldTaste(z){ return $('kreuz').querySelector('[data-z='+z+']'); }
 function layout(){ var r=shell.getBoundingClientRect(), W=r.width, HH=r.height, c=getComputedStyle($('rand')), st=parseFloat(c.paddingTop)||0, sr=parseFloat(c.paddingRight)||0, sb=parseFloat(c.paddingBottom)||0, sl=parseFloat(c.paddingLeft)||0; if(!W||!HH) return; bw=W; bh=HH; R.setSize(W,HH,false);
-  var iw=W-sl-sr, ih=HH-st-sb, quer=iw>ih*1.05, menue=S.mode==='idle', d=touch?quer?Math.min(224,iw*.28):Math.min(224,iw*.545):0, kh=d*.54, ve=$('vor'), sd=$('stand'), me=$('btnMerken'), pa=$('btnPauseGame'), vb=iw<330?56:112, f;
+  var iw=W-sl-sr, ih=HH-st-sb, quer=iw>ih*1.05, menue=S.mode==='idle', bs=touch?Math.min(58,quer?iw*.09:iw*.165):0, d=touch?Math.min(168,quer?iw*.34-bs-36:(iw-bs-42)/2):0, zh=Math.min(76,d*.52), kh=touch?Math.max(2*bs+8,zh+50):0, ve=$('vor'), sd=$('stand'), me=$('btnMerken'), pa=$('btnPauseGame'), vb=iw<330?56:112, f;
   if(menue){ f=quer?{x:sl+iw*.34,y:st+14,w:iw*.27,h:ih-28}:{x:sl+16,y:st+ih*.24,w:iw-32,h:ih*.42}; if(quer&&HH>560) f={x:sl+iw*.52,y:st+24,w:iw*.42,h:ih-48}; }
-  else if(quer){ var sp1=touch?d+28:Math.min(260,iw*.28); f={x:sl+sp1,y:st+2,w:iw-2*sp1,h:ih-4}; }
+  else if(quer){ var sp1=touch?d+bs+34:Math.min(260,iw*.28); f={x:sl+sp1,y:st+2,w:iw-2*sp1,h:ih-4}; }
   else { var y0=st+50, y1=st+ih-(vollfeld?3:touch?kh+20:76); f={x:sl+2,y:y0,w:iw-4,h:y1-y0}; }
   frei=f; shell.classList.toggle('oben',!quer); shell.classList.toggle('auf',!quer&&vollfeld); shell.classList.toggle('quer',quer); einpassen(); if(menue) return;
   // Kanten des Schachts, damit die Anzeigen dicht daneben sitzen
   var g=grenzen(), li=g[0], re=g[1];
-  if(quer){ var brV=Math.min(118,Math.max(92,ih*.3)); if(touch){ pos(sd,sl+10,st+8); sd.style.maxWidth=(li-sl-18)+'px'; pos(ve,tausch?W-sr-60-brV:W-sr-d/2-14-brV/2,st+6,brV); if(ve.offsetHeight+kh+22>ih) pos(ve,re+8,st+6,Math.min(brV,W-sr-54-re-8)); }
+  if(quer){ var brV=Math.min(118,Math.max(92,ih*.3)); if(touch){ pos(sd,sl+10,st+8); sd.style.maxWidth=(li-sl-18)+'px'; pos(ve,W-sr-60-brV,st+6,brV); if(ve.offsetHeight+kh+22>ih) pos(ve,re+8,st+6,Math.min(brV,W-sr-54-re-8)); }
     else { pos(sd,Math.max(sl+10,li-170),st+20); sd.style.maxWidth='158px'; pos(ve,re+16,st+20,150); } sd.style.width=touch?'':'150px'; }
   else { pos(ve,W-sr-53-vb,st+3,vb); pos(sd,sl+3,st+3); sd.style.width=''; sd.style.maxWidth=(W-sr-sl-53-vb-7)+'px'; }
-  // Steuerkreuz für den einen Daumen, gegenüber Drop und Runter, darüber klein Merken und Pause
-  var ms=d?44:quer?Math.min(66,ih*.2):64, mx, my, px, py;
+  // Unten links drehen, unten rechts verschieben (tauschbar), dazwischen Drop und Runter, klein darüber Merken und Pause
+  var ms=d?42:quer?Math.min(66,ih*.2):64, mx, my, px, py;
   if(!d){ mx=quer?li-ms-26:sl+14; my=HH-sb-ms-(quer?20:6); px=quer?re+26:W-sr-62; py=HH-sb-(quer?68:60); }
-  else { var u=HH-sb-10, bs=Math.min(quer?72:68,(iw-d-46)/2), ax=tausch?W-sr-12-bs:sl+12, bx=tausch?ax-10-bs:ax+10+bs, m=(bs-ms)/2;
-    kr.f=d/212; kr.x=tausch?sl+12+d/2:W-sr-12-d/2; kr.y=u-kh/2; pos($('kreuz'),kr.x-d/2,kr.y-kh/2,d,kh);
-    Object.keys(PLATZ).forEach(function(z){ var s=feldTaste(z).style; s.left='calc(50% + '+PLATZ[z][0]*kr.f+'px)'; s.top='calc(50% + '+PLATZ[z][1]*kr.f+'px)'; });
-    pos($('btnDrop'),ax,u-bs,bs,bs); pos($('btnRunter'),bx,u-bs,bs,bs); mx=ax+m; px=bx+m; my=py=Math.min(u-kh,u-bs-ms-6); }
+  else { var u=HH-sb-10, x1=sl+10, x2=W-sr-10-d, cx=quer?(re+x2)/2-bs/2:sl+(iw-bs)/2;
+    pos($(tausch?'pSchieb':'pDreh'),x1,u-zh,d,zh); pos($(tausch?'pDreh':'pSchieb'),x2,u-zh,d,zh);
+    pos($('btnDrop'),cx,u-2*bs-8,bs,bs); pos($('btnRunter'),cx,u-bs,bs,bs); mx=x1+(d-ms)/2; px=x2+(d-ms)/2; my=py=u-zh-8-ms; }
   me.style.width=me.style.height=ms+'px'; pa.style.width=pa.style.height=d?ms+'px':'48px';
-  pos(me,mx,my); pos(pa,px,py); pos($('toast'),(li+re)/2,g[2]+(g[3]-g[2])*.34); pos($('hint'),(li+re)/2,g[2]+(g[3]-g[2])*.5); $('hint').style.maxWidth=quer&&d?Math.max(160,Math.min(340,2*(Math.abs(kr.x-(li+re)/2)-d/2)-12))+'px':''; }
+  pos(me,mx,my); pos(pa,px,py); pos($('toast'),(li+re)/2,g[2]+(g[3]-g[2])*.34); pos($('hint'),(li+re)/2,g[2]+(g[3]-g[2])*.5); $('hint').style.maxWidth=quer&&d?Math.max(160,re-li+60)+'px':''; }
 
 /* ---- Steuerung ---- */
-var halt={}, finger=null, WDH=.17, FOLGE=.05; // erst nach 170 ms wiederholen, dann alle 50 ms
-function druck(a){ if(S.mode!=='playing') return; if(a==='l'||a==='r'){ delete halt[a==='l'?'r':'l']; halt[a]={t:WDH}; schieb(a==='l'?-1:1); } else if(a==='d'){ halt.d={t:FOLGE}; if(P&&runter()){ punkte(1); klang('zug'); } } else if(a==='u'||a==='ur') drehen(1); else if(a==='ul') drehen(-1); else if(a==='drop') fallen(); }
+var halt={}, warte=[], WDH=.17, FOLGE=.05; // erst nach 170 ms wiederholen, dann alle 50 ms
+// Tipps, während eine Reihe verschwindet, gelten für das nächste Teil. DROP bewusst nicht
+function nachholen(){ var w=warte; warte=[]; w.forEach(function(a){ if(a==='l'||a==='r') schieb(a==='l'?-1:1); else drehen(a==='ul'?-1:1); }); }
+function druck(a){ if(S.mode!=='playing') return; if(!P&&S.weg&&a!=='d'&&a!=='drop'&&warte.length<4) warte.push(a); if(a==='l'||a==='r'){ delete halt[a==='l'?'r':'l']; halt[a]={t:WDH}; schieb(a==='l'?-1:1); } else if(a==='d'){ halt.d={t:FOLGE}; if(P&&runter()){ punkte(1); klang('zug'); } } else if(a==='u'||a==='ur') drehen(1); else if(a==='ul') drehen(-1); else if(a==='drop') fallen(); }
 function los(a){ delete halt[a]; }
 function haltTick(dt){ ['l','r'].forEach(function(a){ var h=halt[a]; if(!h) return; h.t-=dt; while(h.t<=0){ h.t+=FOLGE; if(!schieb(a==='l'?-1:1)){ h.t=.02; break; } } }); var h=halt.d; if(h&&P){ h.t-=dt; while(h.t<=0){ h.t+=Math.min(FOLGE,tempo()); if(P&&runter()) punkte(1); else break; } if(h.t<0) h.t=0; } }
-// Richtung aus dem Winkel zum Ausgangspunkt. Schieben hat einen breiten Bereich, damit ein schräger Daumen nicht aus Versehen dreht;
-// die gerade aktive Richtung bleibt an den Grenzen noch 9 Grad länger gültig
-var WINKEL=[['r',-29,65],['l',115,209],['ul',209,270],['ur',270,331]];
-function richtung(dx,dy,a){ var w=Math.atan2(dy,dx)*180/Math.PI, i, q, v; if(w<-29) w+=360; for(i=0;i<4;i++){ q=WINKEL[i]; if(q[0]===a){ v=w-(q[1]+q[2])/2; v=((v+540)%360)-180; if(Math.abs(v)<=(q[2]-q[1])/2+9) return a; } } for(i=0;i<4;i++){ q=WINKEL[i]; if(w>=q[1]&&w<q[2]) return q[0]; } return ''; } // gerade nach unten: nichts
-function leuchten(a){ Object.keys(PLATZ).forEach(function(q){ feldTaste(q).classList.toggle('an',q===a); }); }
-function knopf(dx,dy){ var l=Math.hypot(dx,dy), m=34*kr.f, s=l>m?m/l:1; $('knopf').style.transform=l?'translate('+(dx*s).toFixed(1)+'px,'+(dy*s*.8).toFixed(1)+'px)':''; $('kreuz').classList.toggle('zieht',!!finger); }
 function ort(e){ var r=shell.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; }
-shell.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse'&&!touch){ touch=true; shell.classList.add('daumen'); layout(); } if(S.mode!=='playing'||e.target.closest('button,a,input,.overlay,.settings-panel')||!touch) return; if(e.cancelable) e.preventDefault(); var c=ort(e), dx=c[0]-kr.x, dy=c[1]-kr.y, f=kr.f; if(finger||Math.abs(dx)>118*f||Math.abs(dy)>68*f) return;
-  // In der Mitte aufgesetzt: ab hier zählt nur das Schieben. Auf einem Symbol: wirkt sofort
-  var mitte=Math.hypot(dx,dy)<24*f; finger={id:e.pointerId,a:'',x:mitte?c[0]:kr.x,y:mitte?c[1]:kr.y,frei:mitte}; schieben(c); });
-function schieben(c){ var dx=c[0]-finger.x, dy=c[1]-finger.y, l=Math.hypot(dx,dy), f=kr.f, z=l<(finger.a?11:17)*f?'':richtung(dx,dy,finger.a);
-  if(finger.frei&&l>52*f){ finger.x+=dx*(1-52*f/l); finger.y+=dy*(1-52*f/l); } // Ausgangspunkt wandert mit, so bleibt der Rückweg kurz
-  knopf(dx,dy); if(z===finger.a) return; los(finger.a); finger.a=z; leuchten(z); if(z){ buzz(6); druck(z); } }
-window.addEventListener('pointermove',function(e){ if(finger&&e.pointerId===finger.id) schieben(ort(e)); });
-['pointerup','pointercancel'].forEach(function(v){ window.addEventListener(v,function(e){ if(finger&&e.pointerId===finger.id){ los(finger.a); finger=null; leuchten(''); knopf(0,0); } }); });
+shell.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse'&&!touch){ touch=true; shell.classList.add('daumen'); layout(); } });
+// Tastenpaare: jede Hälfte ist ganz Taste, ohne Lücke dazwischen. Jeder Finger zählt für sich, auch wenn der vorige noch liegt.
+// Beim Verschieben darf der Daumen auf die andere Seite rutschen, beim Drehen löst nur das Aufsetzen aus
+var paare=[{id:'pDreh',z:['ul','ur']},{id:'pSchieb',z:['l','r'],rutscht:true}].map(function(p){
+  var el=$(p.id), hz=el.querySelectorAll('span'), da=[];
+  function seite(e,alt){ var m=el.offsetLeft+el.offsetWidth/2, x=ort(e)[0]-m; if(alt!==undefined&&Math.abs(x)<8) return alt; return x<0?0:1; }
+  function zeig(){ [0,1].forEach(function(i){ hz[i].classList.toggle('an',da.some(function(f){ return f.s===i; })); }); }
+  function weg(f){ da.splice(da.indexOf(f),1); if(p.rutscht&&!da.some(function(q){ return q.s===f.s; })){ los(p.z[f.s]); if(da.length) halt[p.z[da[da.length-1].s]]={t:WDH}; } zeig(); }
+  function suche(e){ return da.filter(function(f){ return f.id===e.pointerId; })[0]; }
+  el.addEventListener('pointerdown',function(e){ if(e.cancelable) e.preventDefault(); if(S.mode!=='playing') return; var f={id:e.pointerId,s:seite(e)}; da.push(f); zeig(); buzz(6); druck(p.z[f.s]); });
+  if(p.rutscht) window.addEventListener('pointermove',function(e){ var f=suche(e), s; if(!f) return; s=seite(e,f.s); if(s===f.s) return; los(p.z[f.s]); f.s=s; zeig(); buzz(6); druck(p.z[s]); });
+  ['pointerup','pointercancel'].forEach(function(v){ window.addEventListener(v,function(e){ var f=suche(e); if(f) weg(f); }); });
+  return function(){ da=[]; zeig(); }; });
 shell.addEventListener('touchmove',function(e){ if(S.mode==='playing'&&e.cancelable) e.preventDefault(); },{passive:false}); shell.addEventListener('contextmenu',function(e){ if(S.mode==='playing') e.preventDefault(); });
 $('btnMerken').addEventListener('pointerdown',function(e){ e.preventDefault(); if(S.mode==='playing'){ buzz(8); merken(); } });
 [['btnDrop','drop'],['btnRunter','d']].forEach(function(q){ var b=$(q[0]); b.addEventListener('pointerdown',function(e){ e.preventDefault(); if(S.mode!=='playing') return; b.classList.add('an'); buzz(6); druck(q[1]); }); ['pointerup','pointercancel','lostpointercapture'].forEach(function(v){ b.addEventListener(v,function(){ b.classList.remove('an'); if(q[1]==='d') los('d'); }); }); });
-function eingabeLeer(){ halt={}; finger=null; leuchten(''); knopf(0,0); ['btnDrop','btnRunter'].forEach(function(i){ $(i).classList.remove('an'); }); }
+function eingabeLeer(){ halt={}; warte=[]; paare.forEach(function(f){ f(); }); ['btnDrop','btnRunter'].forEach(function(i){ $(i).classList.remove('an'); }); }
 var KT={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowDown:'d',KeyS:'d',ArrowUp:'u',KeyW:'u',Space:'drop'};
-window.addEventListener('keydown',function(e){ var c=e.code; if(e.ctrlKey||e.metaKey||e.altKey) return; if(S.mode==='playing'){ if(KT[c]){ e.preventDefault(); if(!e.repeat) druck(KT[c]); return; } if(e.repeat) return; if(e.key==='y'||e.key==='z'||e.key==='Y'||e.key==='Z') drehen(-1); if(c==='KeyC'||c==='ShiftLeft'||c==='ShiftRight') merken(); } if(e.repeat) return; if(c==='KeyM') tonSchalter(); if(c==='KeyF') vollbild(); if(c==='KeyP'||c==='Escape'){ if(!$('settingsPanel').hidden) einst(false); else pause(); }
+window.addEventListener('keydown',function(e){ var c=e.code; if(e.ctrlKey||e.metaKey||e.altKey) return; if(S.mode==='playing'){ if(KT[c]){ e.preventDefault(); if(!e.repeat) druck(KT[c]); return; } if(e.repeat) return; if(e.key==='y'||e.key==='z'||e.key==='Y'||e.key==='Z') druck('ul'); if(c==='KeyC'||c==='ShiftLeft'||c==='ShiftRight') merken(); } if(e.repeat) return; if(c==='KeyM') tonSchalter(); if(c==='KeyF') vollbild(); if(c==='KeyP'||c==='Escape'){ if(!$('settingsPanel').hidden) einst(false); else pause(); }
   var auf=e.target&&e.target.closest&&e.target.closest('button,a,input'); if(c==='Enter'&&!auf&&$('settingsPanel').hidden){ if(S.mode==='idle') losgehts(); else if(S.mode==='over') neu(); else if(S.mode==='paused') pause(); } });
 window.addEventListener('keyup',function(e){ if(KT[e.code]) los(KT[e.code]); }); window.addEventListener('blur',eingabeLeer);
 
@@ -189,7 +188,7 @@ window.addEventListener('keyup',function(e){ if(KT[e.code]) los(KT[e.code]); });
 var WEG=.34, geistAn=store('sb3d.block.geist')!=='aus', rest=0, letzteS=0;
 function overlays(id){ ['startOverlay','pauseOverlay','overOverlay'].forEach(function(i){ $(i).hidden=i!==id; }); shell.classList.toggle('menu',id==='startOverlay'||id==='overOverlay'); shell.classList.toggle('game-paused',id==='pauseOverlay'); shell.classList.toggle('spielt',!id); $('btnPauseGame').hidden=!!id; }
 function frisch(mode){ S={mode:mode,level:level,score:0,reihen:0,imLevel:0,teile:0,ohne:0,kombo:-1,hold:null,getauscht:false,weg:null,fertig:false,next:null}; beutel=[]; P=null; plan=null; leeresFeld(); S.next=ziehen(); schachtBauen(); thema(true); }
-function neu(){ tonAn(); eingabeLeer(); dirty=false; rest=0; mI=0; frisch('playing'); overlays(null); $('settingsPanel').hidden=true; layout(); naechstes(); anzeige(); $('toast').classList.remove('show'); $('hint').classList.remove('show'); if(document.activeElement) document.activeElement.blur(); if(!store('sb3d.block.tipp3')){ store('sb3d.block.tipp3','1'); hinweis(touch?tausch?'Linker Daumen: aus der Mitte schieben. Rechter Daumen: fallen lassen':'Rechter Daumen: aus der Mitte schieben. Linker Daumen: fallen lassen':'↑ drehen, ← → schieben, Leertaste: fallen lassen',4200); } else ruf('LEVEL '+S.level,LV[S.level-1][0]); }
+function neu(){ tonAn(); eingabeLeer(); dirty=false; rest=0; mI=0; frisch('playing'); overlays(null); $('settingsPanel').hidden=true; layout(); naechstes(); anzeige(); $('toast').classList.remove('show'); $('hint').classList.remove('show'); if(document.activeElement) document.activeElement.blur(); if(!store('sb3d.block.tipp4')){ store('sb3d.block.tipp4','1'); hinweis(touch?(tausch?'Links schieben, rechts drehen':'Links drehen, rechts schieben')+', in der Mitte fallen lassen':'↑ drehen, ← → schieben, Leertaste: fallen lassen',4200); } else ruf('LEVEL '+S.level,LV[S.level-1][0]); }
 function besteK(){ return 'sb3d.block.best.'+B+'x'+H; }
 function ende(){ P=null; if(S.mode==='idle'){ frisch('idle'); naechstes(); return; } if(S.mode!=='playing') return; S.mode='over'; S.grau=0; eingabeLeer(); klang('ende'); buzz([40,60,90]); var b=zahl(besteK(),0,0,1e9), neuB=S.score>b; if(neuB) store(besteK(),S.score); $('btnPauseGame').hidden=true; rest=9.4; letzteS=-1; S.gezeigt=false; S.rekord=neuB&&b>0; S.alt=b; }
 function overZeigen(){ S.gezeigt=true; $('overTitle').textContent=S.rekord?'Neuer Rekord!':'Kein Platz mehr'; $('btnStay').hidden=false; overlays('overOverlay'); $('btnAgain').focus({preventScroll:true}); }
@@ -199,7 +198,7 @@ function pause(){ if(S.mode==='playing'){ S.mode='paused'; eingabeLeer(); overla
 function menue(){ rest=0; dirty=false; eingabeLeer(); frisch('idle'); overlays('startOverlay'); naechstes(); layout(); zeigWahl(); }
 function losgehts(){ try{ if(!DEBUG) vollbild(true); }catch(e){} neu(); }
 function zeigWahl(){ var l=LV[level-1], b=zahl(besteK(),0,0,1e9); document.querySelectorAll('[data-lvname]').forEach(function(e){ e.textContent='Level '+level+': '+l[0]; }); document.querySelectorAll('[data-lvinfo]').forEach(function(e){ e.textContent='Raster '+B+' × '+H+(b?' · Rekord '+tausend(b):' · '+RL+' Reihen pro Level'); }); document.querySelectorAll('[data-lv]').forEach(function(e){ var n=level+ +e.dataset.lv; e.disabled=n<1||n>LV.length; e.style.opacity=e.disabled?.35:1; }); document.querySelectorAll('[data-diff]').forEach(function(e){ e.setAttribute('aria-pressed',String(e.dataset.diff===diffId)); });
-  $('setB').value=B; $('setH').value=H; $('setR').value=RL; $('outB').textContent=B+' Felder'; $('outH').textContent=H+' Felder'; $('outR').textContent=RL; $('setT').value=MAXT; $('outT').textContent=MAXT+' Reihen/s'; $('setMerk').hidden=!dirty; $('setGeist').textContent='Landepunkt '+(geistAn?'an':'aus'); $('setMusik').textContent='Musik '+(musikAn?'an':'aus'); $('setHand').textContent='Steuerkreuz: '+(tausch?'links':'rechts'); $('btnPauseCam').textContent=$('setCam').textContent='Feld: '+(vollfeld?'ganzer Schirm':'über der Steuerung'); $('setSound').textContent=stumm?'Ton aus':'Ton an'; $('btnPauseSound').textContent=stumm?'Ton einschalten':'Ton ausschalten'; } // bildschirm.js liest den Ton an diesem Text ab
+  $('setB').value=B; $('setH').value=H; $('setR').value=RL; $('outB').textContent=B+' Felder'; $('outH').textContent=H+' Felder'; $('outR').textContent=RL; $('setT').value=MAXT; $('outT').textContent=MAXT+' Reihen/s'; $('setMerk').hidden=!dirty; $('setGeist').textContent='Landepunkt '+(geistAn?'an':'aus'); $('setMusik').textContent='Musik '+(musikAn?'an':'aus'); $('setHand').textContent='Drehen: '+(tausch?'rechts':'links'); $('btnPauseCam').textContent=$('setCam').textContent='Feld: '+(vollfeld?'ganzer Schirm':'über den Tasten'); $('setSound').textContent=stumm?'Ton aus':'Ton an'; $('btnPauseSound').textContent=stumm?'Ton einschalten':'Ton ausschalten'; } // bildschirm.js liest den Ton an diesem Text ab
 // Raster oder Level geändert: auf dem Startbildschirm sofort zeigen, in der Pause erst beim Schließen übernehmen
 var neuB=B, neuH=H; function geaendert(){ if(S.mode==='paused') dirty=true; else if(S.mode==='idle'){ frisch('idle'); naechstes(); layout(); } zeigWahl(); }
 function raster(b,h){ if(S.mode==='paused'){ neuB=b; neuH=h; dirty=true; $('outB').textContent=b+' Felder'; $('outH').textContent=h+' Felder'; $('setMerk').hidden=false; store('sb3d.block.breite',b); store('sb3d.block.hoehe',h); return; } B=neuB=b; H=neuH=h; store('sb3d.block.breite',b); store('sb3d.block.hoehe',h); geaendert(); }
@@ -210,7 +209,7 @@ function einst(an){ var p=$('settingsPanel'); if(an){ neuB=B; neuH=H; zeigWahl()
 function klick(i,f){ $(i).addEventListener('click',function(e){ e.stopPropagation(); f(e); }); }
 klick('btnStart',losgehts); klick('btnPauseGame',pause); klick('btnResume',pause); klick('btnPauseRestart',neu); klick('btnPauseSettings',function(){ einst(true); }); klick('btnStartSettings',function(){ einst(true); }); klick('setClose',function(){ einst(false); }); klick('btnPauseSound',tonSchalter); klick('setSound',tonSchalter); klick('btnPauseCam',feldWechsel); klick('setCam',feldWechsel); klick('btnStop',menue); klick('btnMenu',menue); klick('btnAgain',neu); klick('btnStay',function(){ rest=0; overText(0); $('btnStay').hidden=true; }); klick('setFull',function(){ vollbild(); });
 $('setT').addEventListener('input',function(){ MAXT=+this.value; store('sb3d.block.tempo',MAXT); $('outT').textContent=MAXT+' Reihen/s'; });
-klick('setGeist',function(){ geistAn=!geistAn; store('sb3d.block.geist',geistAn?'an':'aus'); $('setGeist').textContent='Landepunkt '+(geistAn?'an':'aus'); }); klick('setMusik',function(){ musikAn=!musikAn; store('sb3d.block.musik',musikAn?'an':'aus'); $('setMusik').textContent='Musik '+(musikAn?'an':'aus'); }); klick('setHand',function(){ tausch=!tausch; store('sb3d.hand',tausch?'links':'rechts'); $('setHand').textContent='Steuerkreuz: '+(tausch?'links':'rechts'); layout(); }); klick('setStd',function(){ $('setB').value=10; $('setH').value=20; raster(10,20); });
+klick('setGeist',function(){ geistAn=!geistAn; store('sb3d.block.geist',geistAn?'an':'aus'); $('setGeist').textContent='Landepunkt '+(geistAn?'an':'aus'); }); klick('setMusik',function(){ musikAn=!musikAn; store('sb3d.block.musik',musikAn?'an':'aus'); $('setMusik').textContent='Musik '+(musikAn?'an':'aus'); }); klick('setHand',function(){ tausch=!tausch; store('sb3d.hand',tausch?'links':'rechts'); $('setHand').textContent='Drehen: '+(tausch?'rechts':'links'); layout(); }); klick('setStd',function(){ $('setB').value=10; $('setH').value=20; raster(10,20); });
 klick('btnHelp',function(){ var h=$('startHelp'); h.hidden=!h.hidden; $('btnHelp').setAttribute('aria-expanded',String(!h.hidden)); if(!h.hidden) h.scrollIntoView({block:'nearest'}); });
 ['setB','setH'].forEach(function(i){ $(i).addEventListener('input',function(){ raster(+$('setB').value,+$('setH').value); }); }); $('setR').addEventListener('input',function(){ var v=+$('setR').value; store('sb3d.block.reihen',v); RL=v; if(S.mode==='paused'){ $('outR').textContent=v; anzeige(); } else zeigWahl(); });
 document.querySelectorAll('[data-lv]').forEach(function(b){ b.addEventListener('click',function(){ level=clamp(level+ +b.dataset.lv,1,LV.length); store('sb3d.block.level',level); if(S.mode==='paused'){ var g=[neuB,neuH]; dirty=true; zeigWahl(); $('setB').value=g[0]; $('setH').value=g[1]; $('outB').textContent=g[0]+' Felder'; $('outH').textContent=g[1]+' Felder'; } else { S.level=level; thema(false); zeigWahl(); } }); });

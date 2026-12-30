@@ -33,17 +33,19 @@
   .vor{ text-align:center; } .vor img{ display:block; width:100%; aspect-ratio:4/3; object-fit:contain; } .oben .stand{ flex-direction:row; align-items:stretch; gap:4px; } .oben .stand>div{ min-width:0; } .oben .stand>div,.oben .vor{ height:44px; padding:4px 8px; } .oben .stand u{ height:3px; margin-top:1px; } .oben .stand b{ display:block; line-height:1.1; }
   .spielt.oben .vor{ display:flex; align-items:center; justify-content:center; gap:2px; padding:2px 4px 2px 7px; } .oben .vor img{ width:46px; height:38px; aspect-ratio:auto; } .oben .stand .steigt{ position:absolute; top:49px; left:0; white-space:nowrap; display:flex; gap:6px; height:auto; align-items:baseline; }
   @media (max-width:350px) and (orientation:portrait){ .oben .vor small{ display:none; } .oben .stand>div{ padding:4px 6px; } .oben .stand b{ font-size:.92rem; } }
-  /* Tasten nur als Icon, ohne Rand und Fläche, zu etwa 85 % durchsichtig. Die gestapelten Schatten geben dem Icon eine Seitenwand wie bei einer Tastaturtaste.
+  /* Tasten nur als Icon, ohne Rand und Fläche, zu etwa 70 % durchsichtig. Die gestapelten Schatten geben dem Icon eine Seitenwand wie bei einer Tastaturtaste.
      Gedrückt (.an) sinkt es auf diese Wand hinunter und leuchtet leicht auf. Die Trefferflächen bleiben unsichtbar groß, bei den Paaren reichen sie über den Rand hinaus */
   .paar{ display:none; position:absolute; z-index:6; touch-action:none; cursor:pointer; color:#fff; } .spielt.daumen .paar{ display:flex; } .paar::before{ content:""; position:absolute; inset:-6px -7px -14px; border-radius:12px; }
   .paar span{ flex:1; position:relative; display:grid; place-items:center; pointer-events:none; }
   .taste,.merken,.pause-btn{ position:absolute; z-index:6; padding:0; border:0; background:none; color:#fff; touch-action:none; cursor:pointer; place-items:center; }
-  .paar svg,.taste svg,.merken svg,.pause-btn svg,.merken img{ width:42px; height:42px; overflow:visible; fill:currentColor; stroke:currentColor; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round; opacity:.16;
+  .paar svg,.taste svg,.merken svg,.pause-btn svg,.merken img{ width:42px; height:42px; overflow:visible; fill:currentColor; stroke:currentColor; stroke-width:2.8; stroke-linecap:round; stroke-linejoin:round; opacity:.3;
     filter:drop-shadow(0 1px 0 #8fa3ba) drop-shadow(0 2px 0 #5d718a) drop-shadow(0 2px 0 #33465e) drop-shadow(0 0 1px #06182a); transition:transform .15s cubic-bezier(.3,1.7,.5,1),opacity .15s,filter .15s; } .li{ fill:none; stroke-width:3.4; }
   .merken svg{ width:28px; height:28px; } .pause-btn svg{ width:26px; height:26px; stroke:none; }
-  .an svg,.an img,.pause-btn:active svg{ transform:translateY(5px); opacity:.42; filter:drop-shadow(0 0 0 #8fa3ba) drop-shadow(0 0 0 #5d718a) drop-shadow(0 0 1px #33465e) drop-shadow(0 0 7px #fff); transition-duration:.045s; transition-timing-function:ease-out; }
-  .taste{ display:none; } .spielt.daumen .taste{ display:grid; } .merken{ display:none; } .spielt .merken{ display:grid; } .merken img{ display:block; width:34px; height:24px; object-fit:contain; opacity:.35; } .merken img:not([hidden])+svg{ display:none; } .merken.aus:not(.an) img{ opacity:.18; }
+  .an svg,.an img,.pause-btn:active svg{ transform:translateY(5px); opacity:.56; filter:drop-shadow(0 0 0 #8fa3ba) drop-shadow(0 0 0 #5d718a) drop-shadow(0 0 1px #33465e) drop-shadow(0 0 7px #fff); transition-duration:.045s; transition-timing-function:ease-out; }
+  .taste{ display:none; } .spielt.daumen .taste{ display:grid; } .merken{ display:none; } .spielt .merken{ display:grid; } .merken img{ display:block; width:34px; height:24px; object-fit:contain; opacity:.45; } .merken img:not([hidden])+svg{ display:none; } .merken.aus:not(.an) img{ opacity:.25; }
   .pause-btn{ z-index:7; display:grid; }
+  /* Drop gehalten: alle Tasten leuchten langsam auf, danach hängen sie am Daumen */
+  .laedt :is(.paar,.taste,.merken,.pause-btn) :is(svg,img){ opacity:.75; transition:opacity 1.4s linear; } .umzug :is(.paar,.taste,.merken,.pause-btn) :is(svg,img){ opacity:.75; filter:drop-shadow(0 1px 1px #33465e) drop-shadow(0 0 7px #fff); }
   .toast{ position:absolute; z-index:6; transform:translate(-50%,-50%) scale(.85); color:#fff; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.5rem; line-height:1.05; text-align:center; opacity:0; pointer-events:none; transition:opacity .15s,transform .15s; text-shadow:0 2px 4px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.7); } .toast small{ display:block; font-size:1rem; margin-top:3px; } .toast.show{ opacity:1; transform:translate(-50%,-50%); }
   .hint{ position:absolute; z-index:6; transform:translate(-50%,0); width:max-content; max-width:min(80%,340px); text-align:center; background:var(--glass); color:#fff; font-size:.9rem; font-weight:700; line-height:1.35; padding:8px 13px; border-radius:14px; opacity:0; pointer-events:none; transition:opacity .25s; } .hint.show{ opacity:1; }
   .rand{ position:absolute; visibility:hidden; padding:var(--st) var(--sr) var(--sb) var(--sl); }
@@ -146,10 +148,10 @@
     <label for="setT"><span>Höchsttempo</span><output id="outT"></output></label><input type="range" id="setT" min="2" max="12" step="1" />
     <p class="merk">So schnell fallen die Blöcke höchstens im letzten Level. Wirkt sofort.</p>
     <p class="merk" id="setMerk" hidden>Raster oder Level geändert: Beim Schließen beginnt das Level neu.</p>
-    <div class="reihe"><button class="btn" id="setGeist" type="button"></button><button class="btn" id="setMusik" type="button"></button><button class="btn" id="setCam" type="button">Kamera</button><button class="btn" id="setSound" type="button">Ton an</button><button class="btn" id="setFull" type="button">Vollbild</button><button class="btn" id="setHand" type="button"></button><button class="btn primary" id="setClose" type="button">Fertig</button></div></section>
+    <div class="reihe"><button class="btn" id="setGeist" type="button"></button><button class="btn" id="setMusik" type="button"></button><button class="btn" id="setCam" type="button">Kamera</button><button class="btn" id="setSound" type="button">Ton an</button><button class="btn" id="setFull" type="button">Vollbild</button><button class="btn" id="setHand" type="button"></button><button class="btn" id="setHoehe" type="button"></button><button class="btn primary" id="setClose" type="button">Fertig</button></div></section>
 </main>
 <script src="bildschirm.js?v=1"></script>
 <script src="pwa.js"></script>
-<script src="blockdrop/spiel.js?v=6"></script>
+<script src="blockdrop/spiel.js?v=7"></script>
 </body>
 </html>

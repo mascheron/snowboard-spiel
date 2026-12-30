@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="color-scheme" content="light dark" />
+<meta name="theme-color" content="#0b2a4a" />
+<meta name="description" content="Block Drop 3D: fallende Blöcke in 3D mit Drehkreuz, 15 Leveln und frei einstellbarem Raster." />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Block Drop 3D" />
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials" />
+<link rel="icon" href="icons/blockdrop-192.png" />
+<title>Block Drop 3D – Reihen räumen in 15 Leveln</title>
+<link rel="stylesheet" href="lib/schriften.css" />
+<script src="lib/three-r128.min.js"></script>
+<style>
+  :root{ --surface:#fff; --surface2:#f2f7fa; --ink:#10233b; --muted:#4c6178; --line:#c6d8e4; --accent:#d9430c; --accent2:#ff5a1f; --teal:#087a7a; --navy:#0b2a4a; --glass:rgba(6,24,42,.82);
+    --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px); --sbx:env(safe-area-inset-bottom,0px); --sl:env(safe-area-inset-left,0px); --sr:env(safe-area-inset-right,0px); }
+  @media (prefers-color-scheme:dark){ :root{ --surface:#0d2438; --surface2:#123048; --ink:#eaf4fb; --muted:#a7bfd2; --line:#274a63; } }
+  *{ box-sizing:border-box; -webkit-tap-highlight-color:transparent; } [hidden]{ display:none !important; } html,body{ height:100%; }
+  body{ margin:0; color:var(--ink); font-family:"Nunito Sans",system-ui,sans-serif; background:#0b2a4a; overflow:hidden; }
+  h1,h2{ font-family:"Bricolage Grotesque",sans-serif; letter-spacing:-.01em; margin:0; } button{ font:inherit; } :focus-visible{ outline:3px solid #ffd23f; outline-offset:2px; }
+  .game-shell{ position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; overflow:hidden; background:#142a4a; touch-action:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; } .game-shell:fullscreen{ width:100%; height:100%; }
+  #game3d{ position:absolute; inset:0; } #game3d canvas{ display:block; width:100% !important; height:100% !important; }
+
+  /* Anzeige und Drehkreuz, Lage und Größe setzt spiel.js */
+  .werk{ display:none; } .spielt .werk{ display:block; } .spielt .stand{ display:flex; }
+  .stand,.vor{ position:absolute; z-index:5; color:#fff; pointer-events:none; font-weight:800; line-height:1.15; font-variant-numeric:tabular-nums; }
+  .stand>div,.vor{ background:rgba(6,24,42,.58); border-radius:12px; padding:5px 9px 6px; } .stand{ flex-direction:column; gap:5px; align-items:stretch; } .stand small,.vor small{ display:block; font-size:.75rem; font-weight:700; color:#bfdcf2; } .stand b{ font-size:1.02rem; white-space:nowrap; }
+  .stand u{ display:block; height:4px; margin-top:4px; border-radius:3px; background:rgba(255,255,255,.22); overflow:hidden; } .stand u i{ display:block; height:100%; width:100%; background:#ffd23f; transform-origin:0 50%; transform:scaleX(0); transition:transform .3s; } .stand .steigt{ background:rgba(168,42,10,.82); }
+  .vor{ text-align:center; } .vor img{ display:block; width:100%; aspect-ratio:4/3; object-fit:contain; } .oben .stand{ flex-direction:row; align-items:flex-start; } .oben .stand>div{ min-width:0; }
+  .kreuz{ display:none; position:absolute; z-index:6; border-radius:50%; background:rgba(6,24,42,.5); border:2px solid rgba(255,255,255,.5); touch-action:none; color:#fff; } .spielt.daumen .kreuz{ display:block; }
+  .kreuz i{ position:absolute; inset:0; border-radius:50%; font-style:normal; } .kreuz i.u{ clip-path:polygon(50% 50%,0 0,100% 0); } .kreuz i.d{ clip-path:polygon(50% 50%,0 100%,100% 100%); } .kreuz i.l{ clip-path:polygon(50% 50%,0 0,0 100%); } .kreuz i.r{ clip-path:polygon(50% 50%,100% 0,100% 100%); }
+  .kreuz i.an{ background:rgba(255,210,63,.62); } .kreuz span{ position:absolute; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; width:30%; height:30%; font:800 12px/1 "Nunito Sans",system-ui,sans-serif; text-shadow:0 1px 3px rgba(0,0,0,.95); pointer-events:none; } .kreuz span svg{ width:26px; height:26px; fill:none; stroke:#fff; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 2px rgba(0,0,0,.8)); }
+  .kreuz .tu{ left:35%; top:2%; } .kreuz .td{ left:35%; bottom:2%; } .kreuz .tl{ left:2%; top:35%; } .kreuz .tr{ right:2%; top:35%; }
+  .kreuz .drop{ position:absolute; left:31%; top:31%; width:38%; height:38%; border-radius:50%; background:#c9400b; border:2.5px solid #fff; display:grid; place-items:center; font:800 16px/1 "Bricolage Grotesque",sans-serif; letter-spacing:.02em; box-shadow:0 3px 12px rgba(0,0,0,.4); pointer-events:none; } .kreuz .drop.an{ background:#ffd23f; color:#10233b; transform:scale(.94); }
+  .merken{ display:none; position:absolute; z-index:6; width:76px; height:76px; padding:4px; border-radius:50%; border:2px solid rgba(255,255,255,.5); background:rgba(6,24,42,.55); color:#fff; font-weight:800; font-size:.78rem; line-height:1; touch-action:none; cursor:pointer; } .spielt .merken{ display:grid; place-content:center; justify-items:center; } .merken img{ display:block; width:52px; height:36px; object-fit:contain; } .merken.aus img{ opacity:.35; } .merken:active{ background:rgba(255,210,63,.6); }
+  .pause-btn{ position:absolute; z-index:7; width:48px; height:48px; padding:0; border-radius:50%; border:2px solid rgba(255,255,255,.65); background:var(--glass); color:#fff; display:grid; place-items:center; cursor:pointer; opacity:.9; }
+  .toast{ position:absolute; z-index:6; transform:translate(-50%,-50%) scale(.85); color:#fff; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.5rem; line-height:1.05; text-align:center; opacity:0; pointer-events:none; transition:opacity .15s,transform .15s; text-shadow:0 2px 4px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.7); } .toast small{ display:block; font-size:1rem; margin-top:3px; } .toast.show{ opacity:1; transform:translate(-50%,-50%); }
+  .hint{ position:absolute; z-index:6; transform:translate(-50%,0); width:max-content; max-width:min(80%,340px); text-align:center; background:var(--glass); color:#fff; font-size:.9rem; font-weight:700; line-height:1.35; padding:8px 13px; border-radius:14px; opacity:0; pointer-events:none; transition:opacity .25s; } .hint.show{ opacity:1; }
+  .rand{ position:absolute; visibility:hidden; padding:var(--st) var(--sr) var(--sb) var(--sl); }
+
+  /* Menüs */
+  .overlay{ position:absolute; inset:0; display:flex; z-index:10; overflow-y:auto; touch-action:pan-y; background:rgba(5,20,36,.42); padding:calc(12px + var(--st)) calc(12px + var(--sr)) calc(12px + var(--sb)) calc(12px + var(--sl)); }
+  .panel{ margin:auto; background:var(--surface); color:var(--ink); border-radius:18px; padding:18px; max-width:460px; width:100%; text-align:center; box-shadow:0 18px 40px rgba(0,0,0,.35); } .panel h2{ font-size:1.6rem; font-weight:800; } .panel p{ color:var(--muted); margin:5px 0 12px; font-size:.95rem; }
+  .btn{ appearance:none; cursor:pointer; border-radius:14px; padding:9px 14px; font-weight:800; font-size:.94rem; min-height:48px; background:var(--surface2); color:var(--ink); border:1.5px solid var(--line); } .btn:active{ transform:translateY(1px); } .btn.primary{ width:100%; min-height:58px; font-size:1.1rem; margin-bottom:10px; background:var(--accent); border-color:var(--accent); color:#fff; }
+  .reihe{ display:flex; flex-wrap:wrap; gap:8px; } .reihe .btn{ flex:1 1 40%; }
+  
+  .start{ display:block; padding:0; color:#fff; background:linear-gradient(180deg,rgba(4,18,34,.66) 0,rgba(4,18,34,.12) 32%,rgba(4,18,34,.06) 48%,rgba(4,18,34,.74) 78%); }
+  .su{ min-height:100%; display:flex; flex-direction:column; gap:10px; max-width:1240px; margin:0 auto; padding:max(16px,var(--st)) max(16px,var(--sr)) max(12px,var(--sb)) max(16px,var(--sl)); }
+  .su h1{ font-size:clamp(1.9rem,6.4vw,3.6rem); font-weight:800; line-height:.95; text-shadow:0 2px 18px rgba(4,18,34,.45); margin-bottom:10px; } .su h1 span{ color:var(--accent2); }
+  .su-games{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; max-width:460px; } .su-games .su-game:last-child{ grid-column:span 2; }
+  .su-game{ display:flex; align-items:center; gap:7px; min-height:50px; padding:6px 9px; border-radius:15px; font-weight:800; font-size:clamp(.78rem,3.3vw,.94rem); line-height:1.1; color:#fff; text-decoration:none; background:rgba(6,24,42,.84); border:1.5px solid rgba(255,255,255,.4); min-width:0; } .su-game svg{ width:25px; height:25px; flex:none; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; } .su-game small{ display:none; } .su-game[aria-current]{ background:#fff; color:#0b2a4a; border-color:#fff; }
+  .su-bottom{ margin-top:auto; display:flex; flex-direction:column; gap:9px; max-width:460px; width:100%; }
+  .wahl{ display:grid; grid-template-columns:48px minmax(0,1fr) 48px; align-items:center; background:rgba(6,24,42,.78); border-radius:18px; padding:6px; text-align:center; } .wahl>button{ width:48px; height:48px; border:0; border-radius:13px; background:rgba(255,255,255,.16); color:#fff; font-weight:800; font-size:1.5rem; line-height:1; cursor:pointer; } .wahl b{ font-size:1.05rem; line-height:1.25; } .wahl small{ display:block; font-size:.8rem; line-height:1.35; color:#c7dcec; }
+  
+  
+  .seg{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; background:rgba(6,24,42,.78); border-radius:16px; padding:4px; } .seg button{ min-height:44px; border:0; border-radius:12px; background:transparent; color:#fff; font-weight:800; font-size:clamp(.74rem,3.1vw,.9rem); padding:4px 2px; cursor:pointer; } .seg button[aria-pressed="true"]{ background:#fff; color:#0b2a4a; }
+  .su-go{ min-height:60px; border:0; border-radius:20px; background:var(--accent); color:#fff; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.5rem; cursor:pointer; box-shadow:0 10px 30px rgba(217,67,12,.4); } .su-go:active{ transform:scale(.98); }
+  .su-links{ display:flex; justify-content:center; gap:22px; } .su-links button{ background:none; border:0; min-height:40px; color:#fff; font-weight:700; font-size:.95rem; cursor:pointer; text-decoration:underline; text-underline-offset:4px; }
+  .su-help{ background:rgba(6,24,42,.94); border-radius:18px; padding:12px 14px; font-size:.9rem; line-height:1.45; } .su-help ul{ margin:0; padding-left:18px; }
+  .settings-panel{ position:absolute; z-index:12; left:50%; bottom:calc(12px + var(--sb)); transform:translateX(-50%); width:min(420px,calc(100% - 24px)); max-height:calc(100% - 24px); overflow-y:auto; touch-action:pan-y; background:var(--surface); color:var(--ink); border-radius:18px; padding:16px; box-shadow:0 18px 40px rgba(0,0,0,.4); } .settings-panel h2{ font-size:1.2rem; } .settings-panel label{ display:flex; justify-content:space-between; font-size:.88rem; font-weight:800; margin-top:10px; } .settings-panel input{ width:100%; margin:8px 0 10px; accent-color:var(--teal); } .settings-panel .btn.primary{ margin:0; min-height:48px; flex-basis:100%; }
+  @media (orientation:landscape) and (max-height:560px){
+    .start{ background:linear-gradient(90deg,rgba(4,18,34,.6) 0,rgba(4,18,34,.05) 36%,rgba(4,18,34,.05) 58%,rgba(4,18,34,.66) 100%); }
+    .su{ flex-direction:row; justify-content:space-between; gap:12px; padding-top:10px; padding-bottom:8px; } .su-top{ width:27%; } .su h1{ font-size:1.7rem; } .su-games{ grid-template-columns:1fr 1fr; gap:6px; } .su-game{ min-height:46px; font-size:.78rem; padding:5px 7px; gap:5px; } .su-game svg{ width:21px; height:21px; }
+    .su-bottom{ width:40%; gap:6px; margin-top:0; padding-top:30px; justify-content:center; } .wahl{ padding:4px; } .wahl>button{ height:44px; } .su-go{ min-height:46px; font-size:1.2rem; } .seg button{ min-height:40px; } .su-links button{ min-height:30px; font-size:.86rem; }
+    .panel{ max-width:560px; padding:12px 16px; } .panel h2{ font-size:1.25rem; } .panel p{ margin:2px 0 6px; } .btn.primary{ min-height:44px; margin-bottom:6px; } .btn{ min-height:42px; }
+  }
+  @media (max-width:400px) and (orientation:portrait){ .su-game{ gap:5px; padding:6px 7px; font-size:.76rem; } .su-game svg{ width:21px; height:21px; } .wahl small{ font-size:.75rem; } }
+  @media (max-height:740px) and (orientation:portrait){ .su{ gap:7px; padding-top:max(10px,var(--st)); } .su h1{ font-size:1.6rem; margin-bottom:7px; } .su-games{ gap:5px; } .su-game{ min-height:44px; } .su-bottom{ gap:6px; } .wahl{ padding:4px; } .wahl>button{ height:44px; } .su-go{ min-height:50px; font-size:1.25rem; } .su-links button{ min-height:34px; } }
+  @media (orientation:landscape) and (max-height:560px){ .su-game{ font-size:.72rem; gap:4px; } .su-game svg{ width:19px; height:19px; } .wahl{ grid-template-columns:44px 1fr 44px; } .wahl>button{ width:44px; } .wahl small{ font-size:.74rem; } .su-top{ width:29%; } }
+  @media (min-width:900px) and (min-height:561px){ .su-top{ max-width:560px; } .su{ padding:28px 36px; } .su-game small{ display:block; font-weight:600; font-size:.72rem; opacity:.85; } .su-games{ max-width:560px; } }
+  @media (prefers-reduced-motion:reduce){ .toast,.hint{ transition:none; } }
+  @media (orientation:landscape) and (max-height:560px){ .su-games .su-game:last-child{ grid-column:auto; } }
+  .settings-panel .wahl{ background:var(--surface2); border:1.5px solid var(--line); margin-top:8px; } .settings-panel .wahl>button{ background:var(--navy); } .settings-panel .wahl small{ color:var(--muted); }
+  .settings-panel .seg{ background:var(--surface2); border:1.5px solid var(--line); margin:8px 0 4px; } .settings-panel .seg button{ color:var(--ink); } .settings-panel .seg button[aria-pressed="true"]{ background:var(--navy); color:#fff; }
+  .settings-panel h3{ margin:14px 0 0; font-size:.95rem; } .settings-panel .merk{ margin:2px 0 10px; font-size:.86rem; line-height:1.35; color:var(--muted); } .settings-panel output{ font-variant-numeric:tabular-nums; }
+  @media (max-width:350px){ .su-game{ padding:6px 5px; gap:4px; font-size:.8rem; justify-content:center; } .su-game svg{ display:none; } .wahl small{ font-size:.75rem; } }
+  @media (orientation:landscape) and (max-height:560px) and (max-width:700px){ .su{ gap:6px; } .su-top{ width:33%; } .su h1{ font-size:1.4rem; white-space:nowrap; } .su-game{ padding:5px 6px; gap:4px; justify-content:center; font-size:.75rem; } .su-game svg{ display:none; } .su-bottom{ width:41%; } .seg{ grid-template-columns:repeat(4,auto); gap:2px; } .seg button{ font-size:.75rem; padding:4px 0; letter-spacing:-.02em; } .wahl{ grid-template-columns:40px minmax(0,1fr) 40px; } .wahl>button{ width:40px; } .wahl b{ font-size:.95rem; } }
+</style>
+</head>
+<body>
+<main class="game-shell menu" id="shell">
+  <div id="game3d" role="img" aria-label="3D-Spielfeld mit fallenden Blöcken"></div>
+  <div class="werk stand" id="stand"><div id="stLevel"><small>Level</small><b id="hLevel">1</b><u><i id="hBalken"></i></u></div><div><small>Punkte</small><b id="hPunkte">0</b></div><div><small>Reihen</small><b id="hReihen">0/10</b></div><div class="steigt" id="hSteigt" hidden><small style="color:#fff">Boden</small><b id="hBoden"></b></div></div>
+  <div class="werk vor" id="vor"><small>Nächstes</small><img id="vorBild" alt="" /></div>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="hint" id="hint" role="status"></div>
+  <button class="merken" id="btnMerken" type="button" aria-label="Teil merken und tauschen (C)"><img id="merkBild" alt="" hidden /><span>Merken</span></button>
+  <div class="kreuz" id="kreuz" role="group" aria-label="Drehkreuz: links, rechts, drehen, schneller fallen, in der Mitte fallen lassen"><i class="u"></i><i class="d"></i><i class="l"></i><i class="r"></i><span class="tu"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.500-5.400M17 2v5h-5"/></svg></span><span class="td"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></span><span class="tl"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><span class="tr"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span><div class="drop" id="drop">DROP</div></div>
+  <button class="pause-btn" id="btnPauseGame" type="button" aria-label="Pause" title="Pause (P)" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.500"/><rect x="14" y="4" width="5" height="16" rx="1.500"/></svg></button>
+  <div class="rand" id="rand"></div>
+
+  <section class="overlay start" id="startOverlay"><div class="su">
+    <div class="su-top" id="suTop"><h1>Block Drop <span>3D</span></h1>
+      <nav class="su-games" aria-label="Spiel wählen">
+        <a class="su-game" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 20l25 7M19 5.5a2.4 2.4 0 1 0 .1 0M17 11l-5 4 5 3-2 5M17 11l5 3 4-1M12 15l-4 6"/></svg><span>Snowboard<small>Piste &amp; Tricks</small></span></a>
+        <a class="su-game" href="flug.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 15L16 5l14 10-14-3zM16 12v9M9 13.500l7 7.500 7-7.500M9 23c5-3 10-3 14 0"/></svg><span>Fliegen<small>Glider &amp; Wingsuit</small></span></a>
+        <a class="su-game" href="jetski.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 18h9l4-6h6l-2 6h9c-1 4-4 6-8 6H9c-3 0-5-2-6-6zM15 12l-2-4h-3M3 28c3-2 6-2 9 0s6 2 9 0 5-2 8 0"/></svg><span>Jetski<small>Wellen &amp; Tricks</small></span></a>
+        <a class="su-game" href="tuktuk.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 23V11c0-3 2-5 5-5h11c4 0 6 6 8 12v5h-3M4 23h1M11 23h8M4 15h23M17 6v9M4 9H2"/><circle cx="8" cy="23.500" r="3"/><circle cx="22" cy="23.500" r="3"/></svg><span>Tuk-Tuk<small>Sri Lanka</small></span></a>
+        <a class="su-game" href="motorrad.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="6.500" cy="22" r="4.500"/><circle cx="25.500" cy="22" r="4.500"/><path d="M6.500 22l5-7.500h8l6 7.500M19.500 14.500L17 8.500h-4M11.500 14.500L8 12H3M11.500 14.500l4 7.500h4l1.500-6"/></svg><span>Motorrad<small>Rennen &amp; Cross</small></span></a>
+        <a class="su-game" href="rallye.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22v-5l4-2 4-6h10l5 6 3 2v5h-3M6 22H3M12 22h8M11 9l-1 6h16M17 9v6M24 6h5v4"/><circle cx="9" cy="22.500" r="3"/><circle cx="23" cy="22.500" r="3"/></svg><span>Rallye<small>Acht Autos, acht Länder</small></span></a>
+        <a class="su-game" href="monkey.html"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="15" r="9.500"/><circle cx="5" cy="15" r="3.500"/><circle cx="27" cy="15" r="3.500"/><path d="M10.500 17c0 9 11 9 11 0-1.500-3-4-3-5.500-1-1.500-2-4-2-5.500 1zM13 13h.1M19 13h.1M13.500 20.500q2.500 2 5 0"/></svg><span>Monkey Jump<small>Jump and Run</small></span></a>
+        <div class="su-game" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 20h8v8H4zM12 20h8v8h-8zM20 20h8v8h-8zM12 12h8v8h-8zM16 3v5M13 6l3 3 3-3"/></svg><span>Block Drop<small>3D-Tetris</small></span></div>
+      </nav>
+    </div>
+    <div class="su-bottom" id="suBottom">
+      <div class="su-help" id="startHelp" hidden><ul>
+        <li><b>Links und rechts:</b> verschieben, gedrückt halten läuft weiter. Tasten ← →</li>
+        <li><b>Oben:</b> drehen. Taste ↑, mit Y in die andere Richtung</li>
+        <li><b>Unten:</b> schneller fallen, solange du hältst. Taste ↓</li>
+        <li><b>DROP in der Mitte:</b> Teil sofort fallen lassen. Leertaste. Der helle Umriss zeigt, wo es landet</li>
+        <li><b>Merken:</b> Teil zur Seite legen und später tauschen, einmal pro Teil. Taste C</li>
+        <li><b>Reihen:</b> 1, 2, 3 oder 4 auf einmal geben 100, 300, 500 oder 800 Punkte mal Level</li>
+        <li><b>Steigender Boden:</b> Ab Level 6 schiebt sich von unten eine Reihe hoch, wenn du zu lange keine räumst. Auf „Gemütlich“ nicht</li>
+        <li><b>Raster:</b> Breite und Höhe stellst du in den Einstellungen ein</li></ul></div>
+      <div class="wahl" role="group" aria-label="Level wählen"><button type="button" data-lv="-1" aria-label="Voriges Level">‹</button><div aria-live="polite"><b data-lvname></b><small data-lvinfo></small></div><button type="button" data-lv="1" aria-label="Nächstes Level">›</button></div>
+      <div class="seg" role="group" aria-label="Schwierigkeit"><button type="button" data-diff="leicht">Gemütlich</button><button type="button" data-diff="normal">Normal</button><button type="button" data-diff="schwer">Sportlich</button><button type="button" data-diff="extrem">Extrem</button></div>
+      <button class="su-go" id="btnStart" type="button">Spiel starten</button>
+      <div class="su-links"><button type="button" id="btnHelp" aria-expanded="false" aria-controls="startHelp">Steuerung</button><button type="button" id="btnStartSettings">Einstellungen</button></div>
+    </div>
+  </div></section>
+
+  <section class="overlay" id="pauseOverlay" hidden role="dialog" aria-label="Pause"><div class="panel"><h2>Pause</h2><p id="pauseText"></p>
+    <button class="btn primary" id="btnResume" type="button">Weiterspielen</button>
+    <div class="reihe over-row"><button class="btn" id="btnPauseRestart" type="button">Level neu starten</button><button class="btn" id="btnPauseSettings" type="button">Einstellungen</button><button class="btn" id="btnPauseSound" type="button">Ton ausschalten</button><button class="btn" id="btnPauseCam" type="button">Kamera</button><button class="btn" id="btnStop" type="button">Beenden</button></div></div></section>
+  <section class="overlay" id="overOverlay" hidden role="dialog" aria-label="Spielende"><div class="panel"><h2 id="overTitle"></h2><p id="overText"></p>
+    <button class="btn primary" id="btnAgain" type="button">Nochmal spielen</button><div class="reihe"><button class="btn" id="btnStay" type="button">Countdown anhalten</button><button class="btn" id="btnMenu" type="button">Level wählen</button></div></div></section>
+  <section class="settings-panel" id="settingsPanel" hidden role="dialog" aria-label="Einstellungen"><h2>Einstellungen</h2>
+    <h3>Raster</h3>
+    <label for="setB"><span>Breite</span><output id="outB"></output></label><input type="range" id="setB" min="6" max="16" step="1" />
+    <label for="setH"><span>Höhe</span><output id="outH"></output></label><input type="range" id="setH" min="10" max="26" step="1" />
+    <div class="reihe"><button class="btn" id="setStd" type="button">Klassisch 10 × 20</button></div>
+    <h3>Level</h3><div class="wahl" role="group" aria-label="Level wählen"><button type="button" data-lv="-1" aria-label="Voriges Level">‹</button><div aria-live="polite"><b data-lvname></b><small data-lvinfo></small></div><button type="button" data-lv="1" aria-label="Nächstes Level">›</button></div><div class="seg" role="group" aria-label="Schwierigkeit"><button type="button" data-diff="leicht">Gemütlich</button><button type="button" data-diff="normal">Normal</button><button type="button" data-diff="schwer">Sportlich</button><button type="button" data-diff="extrem">Extrem</button></div>
+    <label for="setR"><span>Reihen pro Level</span><output id="outR"></output></label><input type="range" id="setR" min="3" max="20" step="1" />
+    <p class="merk" id="setMerk" hidden>Raster oder Level geändert: Beim Schließen beginnt das Level neu.</p>
+    <div class="reihe"><button class="btn" id="setGeist" type="button"></button><button class="btn" id="setMusik" type="button"></button><button class="btn" id="setCam" type="button">Kamera</button><button class="btn" id="setSound" type="button">Ton an</button><button class="btn" id="setFull" type="button">Vollbild</button><button class="btn" id="setHand" type="button"></button><button class="btn primary" id="setClose" type="button">Fertig</button></div></section>
+</main>
+<script src="bildschirm.js?v=1"></script>
+<script src="pwa.js"></script>
+<script src="blockdrop/spiel.js?v=1"></script>
+</body>
+</html>

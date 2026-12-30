@@ -12,7 +12,7 @@ var state={ mode:'idle' }, S=null, welt=null, fahrer=[], ich=null, zeit=0, start
 
 /* ---- Auswahl ---- */
 var DIFFS={ // ff: wie viel die Lenkhilfe von der Kurve übernimmt, c: Selbstaufrichten, br: Bremshilfe ab diesem Vielfachen des Richttempos
-  leicht:{ ff:.95, c:1.9, br:1.0, k:[.85,.96], druck:0, halt:.25, wand:9, zieh:.35, luft:[.16,26,1.3] }, normal:{ ff:.80, c:1.7, br:1.10, k:[.93,1.035], druck:.3, halt:.45, wand:5.5, zieh:.12, luft:[.2,22,1.2] },
+  leicht:{ ff:.95, c:1.9, br:1.0, k:[.85,.96], druck:0, halt:.25, wand:9, zieh:.35, luft:[.16,26,1.3] }, normal:{ ff:.80, c:1.7, br:1.08, k:[.93,1.035], druck:.3, halt:.45, wand:5.5, zieh:.2, luft:[.2,22,1.2] },
   schwer:{ ff:.50, c:1.2, br:0, k:[.98,1.075], druck:.55, halt:.65, wand:4, zieh:0, luft:[.42,13,.68] }, extrem:{ ff:.25, c:.9, br:0, k:[1.02,1.105], druck:.75, halt:.8, wand:3.2, zieh:0, luft:[.56,9,.58] } }; // luft: Wirkung von Gas und Bremse auf die Nase, Selbstausrichtung, erlaubter Fehler bei der Landung
 var diffId=store('sb3d.diff'); if(!DIFFS.hasOwnProperty(diffId)) diffId='normal'; var diff=DIFFS[diffId];
 var wahl=M.ORDNUNG.indexOf(store('sb3d.moto.rad')); if(wahl<0) wahl=0;
@@ -74,7 +74,7 @@ var KOMBIS=[0x202327,0xf4f4f0,0xc81e24,0x1a53c4,0x1f8a4c,0xffc21c,0x5a1f7a];
 function rund(d){ var L=S.L; return ((d%L)+L*1.5)%L-L/2; }
 function abst(a,b){ return a.weg-b.weg; } // Vorsprung in Metern über alle Runden
 function neuerFahrer(id,farbe,einfach,nr,name){ var m=M.Maschine(id,farbe,einfach,nr); szene.add(m.g); return { m:m, D:m.D, name:name, nr:nr, spieler:!einfach }; }
-function stelle(b,i){ var p=M.startplatz(S,i); Object.assign(b,{ s:p.s, w:p.w, weg:p.s-S.start, v:0, psi:0, quer:0, y:S.hoehe(p.s,p.w), vy:0, luft:false, luftT:0, nick:0, nickV:0, neig:0, stauch:0, stauchV:0, rpm:b.D.leerlauf, gang:1, schalt:0, last:0, lenk:0, fb:0, tank:1, leer:false, boost:false, kontakt:0, gedraengt:0, von:null, rutsch:0, neben:false, sturz:null, geist:0, runde:0, rundeT:0, beste:0, ziel:0, rot:0, heben:0, steh:0, eigen:zuf(.45), reakt:.12+Math.random()*.38, druckT:0, druckP:2+Math.random()*5, seite:0, seiteT:0, zack:0, zackR:0, schraeg:0, windschatten:0 }); b.m.fahrer.visible=b.m.g.visible=true; anhaengen(b); }
+function stelle(b,i){ var p=M.startplatz(S,i); Object.assign(b,{ s:p.s, w:p.w, weg:p.s-S.start, v:0, psi:0, quer:0, roll:0, rollV:0, tw:null, y:S.hoehe(p.s,p.w), vy:0, luft:false, luftT:0, nick:0, nickV:0, neig:0, stauch:0, stauchV:0, rpm:b.D.leerlauf, gang:1, schalt:0, last:0, lenk:0, fb:0, tank:1, leer:false, boost:false, kontakt:0, gedraengt:0, von:null, rutsch:0, neben:false, sturz:null, geist:0, runde:0, rundeT:0, beste:0, ziel:0, rot:0, heben:0, steh:0, eigen:zuf(.45), reakt:.12+Math.random()*.38, druckT:0, druckP:2+Math.random()*5, seite:0, seiteT:0, zack:0, zackR:0, schraeg:0, windschatten:0 }); b.m.fahrer.visible=b.m.g.visible=true; anhaengen(b); }
 function weltLaden(){ var id=kursId(); if(S&&S.id===id) return; if(welt){ szene.remove(welt.gruppe); welt.weg(); } S=M.Strecke(id); welt=M.Welt(S); szene.add(welt.gruppe); var LI=welt.licht, l=function(h){ return new THREE.Color(h).convertSRGBToLinear(); };
   hemi.color.copy(l(LI.mitte)).lerp(new THREE.Color(1,1,1),.35); hemi.groundColor.copy(l(LI.boden)); hemi.intensity=LI.amb*.72; sonne.color.copy(l(LI.sonne)); sonne.intensity=LI.kraft*.72; szene.fog=new THREE.Fog(l(LI.dunst),S.cross?90:220,S.cross?950:1900); R.toneMappingExposure=1.02; spiegelwelt(LI); karteBauen(); linieBauen(); }
 function besetzen(){ // Spieler und sieben Gegner: auf der Straße baugleich, im Gelände bunt gemischt
@@ -85,23 +85,28 @@ function besetzen(){ // Spieler und sieben Gegner: auf der Straße baugleich, im
 /* ---- Physik ---- */
 var ROLL={ strasse:30, cross:9 }, G=9.81, TANK_LEER=3, TANK_VOLL=7;
 function gaenge(D){ return D.gaenge===6?[.34,.50,.64,.77,.89,1.04]:[.36,.53,.70,.87,1.06]; }
+// Schräglage mit Trägheit: Das Motorrad legt sich wie ein gedämpftes Pendel um, bei hohem Tempo langsamer (Kreiselkräfte der Räder).
+// Die Querkraft folgt aus der Schräglage, deshalb kann nichts schneller die Richtung wechseln, als die Maschine umfällt.
+function rollen(b,aw,dt){ var c=S.cross, t=clamp(b.v/(c?28:85),0,1), wn=c?mix(8.5,6.2,t):mix(7.5,4.6,t), rmax=c?mix(2.9,2.0,t):mix(2.3,1.25,t);
+  b.rollV+=((Math.atan(aw/G)-b.roll)*wn*wn-2*wn*b.rollV)*dt; b.rollV=clamp(b.rollV,-rmax,rmax); b.roll+=b.rollV*dt; b.quer=G*Math.tan(b.roll); }
+function traege(b){ return S.cross?mix(.24,.32,clamp(b.v/28,0,1)):mix(.27,.43,clamp(b.v/85,0,1)); } // Zeit vom Lenken bis zur Querkraft
 function schritt(b,e,dt){ // e: lenk (-1..1), fb (- Gas, + Bremse), boost, quer (nur Gegner: gewünschte Querbeschleunigung)
   var D=b.D, bo=M.BODEN[D.art], cross=S.cross, k=S.krumm(b.s), a=Math.abs(b.w), gas=Math.max(0,-e.fb), br=Math.max(0,e.fb), masse=D.kg+82, acc=0, st;
   b.neben=a>S.halb+(cross?1.2:.9); var kies=b.neben&&!cross&&S.kies(b.s,b.w), berm=S.lin(S.BE,b.s), grip=bo.quer*D.grip*(b.neben?(cross?.62:kies?.40:.5):1); if(berm*b.w>0) grip+=Math.abs(berm)*Math.min(1,a/S.halb)*3.4;
-  b.geist=Math.max(0,b.geist-dt); b.gedraengt=Math.max(0,b.gedraengt-dt); b.kontakt=Math.max(0,b.kontakt-dt); b.lenk+=(e.lenk-b.lenk)*(1-Math.exp(-dt*11)); b.fb+=(e.fb-b.fb)*(1-Math.exp(-dt*12));
+  b.geist=Math.max(0,b.geist-dt); b.gedraengt=Math.max(0,b.gedraengt-dt); b.kontakt=Math.max(0,b.kontakt-dt); b.lenk+=(e.lenk-b.lenk)*(1-Math.exp(-dt*(b.spieler?7:9))); b.fb+=(e.fb-b.fb)*(1-Math.exp(-dt*12));
   // Boost: gedrückt halten, der Tank füllt sich wieder. Bremsen geht vor
   if(!e.boost||b.tank>=1) b.leer=false; b.boost=e.boost&&!b.leer&&br<.15&&b.tank>0&&los; if(b.boost){ b.tank=Math.max(0,b.tank-dt/TANK_LEER); if(!b.tank){ b.leer=true; b.boost=false; } } else b.tank=Math.min(1,b.tank+dt/TANK_VOLL);
   var kraft=D.ps*735*.9*(b.kraft||1), V=D.vmax, cw=(D.ps*735*.9/V-.5*masse)/(V*V), want=mix(ROLL[D.art],V*1.12,Math.pow(gas,.85)); if(b.boost){ kraft*=1.45; want=V*1.3; }
   b.schalt=Math.max(0,b.schalt-dt);
   if(!b.luft){
-    var max=grip*Math.sqrt(1-Math.pow(.6*br,2)), aw=e.quer!==undefined?e.quer:b.lenk*grip*.92+diff.ff*k*b.v*b.v-b.psi*b.v*diff.c; if(e.quer===undefined&&diff.zieh&&Math.abs(b.lenk)<.12) aw+=clamp((S.linie(b.s+b.v*.4)-b.w)*diff.zieh*2,-2.2,2.2);
-    var soll=aw; aw=clamp(aw,-max,max); b.quer+=(aw-b.quer)*(1-Math.exp(-dt*9)); b.rutsch+=(clamp((Math.abs(soll)-max*.97)/3,0,1)*Math.min(1,b.v/15)-b.rutsch)*(1-Math.exp(-dt*8)); if(br>.8&&b.v>8) b.rutsch=Math.max(b.rutsch,(br-.8)*2.5);
+    var max=grip*Math.sqrt(1-Math.pow(.6*br,2)), aw=e.quer!==undefined?e.quer:b.lenk*grip*.92*(b.v>30?mix(1,.88,clamp((b.v-30)/50,0,1)):1)+diff.ff*S.krumm(b.s+b.v*traege(b))*b.v*b.v-(b.psi*b.v+(b.quer-k*b.v*b.v)*traege(b)*.6)*diff.c; if(e.quer===undefined&&diff.zieh&&Math.abs(b.lenk)<.12) aw+=clamp((S.linie(b.s+b.v*.4)-b.w)*diff.zieh*2,-2.2,2.2);
+    var soll=aw; aw=clamp(aw,-max,max); rollen(b,aw,dt); b.rutsch+=(clamp((Math.abs(soll)-max*.97)/3,0,1)*Math.min(1,b.v/15)-b.rutsch)*(1-Math.exp(-dt*8)); if(br>.8&&b.v>8) b.rutsch=Math.max(b.rutsch,(br-.8)*2.5);
     if(b.v<want){ var th=clamp((want-b.v)/(V*.10),0,1)*(b.boost?1:.42+.58*gas), z=bo.zug*(D.zug||1)*(b.neben?.62:1)*(b.boost?1.12:1); acc=Math.min(z*(gas>0||b.boost?1:.55),kraft*th/(masse*Math.max(4,b.v))); b.last+=(th-b.last)*(1-Math.exp(-dt*10)); } else { b.last+=(.06-b.last)*(1-Math.exp(-dt*9)); if(!br) acc-=(cross?2.4:3.2)*Math.min(1,(b.v-want)/3); }
     if(b.schalt>0) acc*=.25; st=(S.hoehe(b.s+1.2,b.w)-S.hoehe(b.s-1.2,b.w))/2.4; acc-=cw*b.v*b.v/masse*(1-.32*b.windschatten)+(b.v>.3?.5:0)+G*clamp(st,-.3,.3)*(cross?.55:1); acc-=br*bo.brems*(b.neben?.62:1); if(b.neben&&b.v>7) acc-=cross?1.6:kies?6.2:2.6; b.beschl=acc;
     b.v=Math.max(0,b.v+acc*dt); if(!los){ b.v=0; }
     b.psi+=(b.quer/Math.max(b.v,4)-k*b.v*Math.cos(b.psi)/(1-b.w*k))*dt; if(b.v<4) b.psi*=Math.exp(-dt*3);
-    if(!cross&&b.spieler&&diff.br===0&&br>.88&&Math.abs(b.quer)>max*.93&&b.v>18){ b.ueber=(b.ueber||0)+dt; if(b.ueber>.55){ b.ueber=0; stuerze(b,'rutsch','Vorderrad weggerutscht'); return; } } else b.ueber=0; // in voller Schräglage voll gebremst
-  } else { acc=-cw*b.v*b.v/masse; b.v+=acc*dt; b.quer*=Math.exp(-dt*2.5); b.psi+=(b.lenk*.10-b.psi*.5)*dt-k*b.v*dt; b.last+=((gas>.1?.9:.1)-b.last)*(1-Math.exp(-dt*8)); b.rutsch=0; }
+    if(!cross&&b.spieler&&diff.br===0&&br>.88&&Math.abs(b.quer)>max*.93&&b.v>18){ b.ueber=(b.ueber||0)+dt; if(b.ueber>.85){ b.ueber=0; stuerze(b,'rutsch','Vorderrad weggerutscht'); return; } } else b.ueber=0; // in voller Schräglage voll gebremst
+  } else { acc=-cw*b.v*b.v/masse; b.v+=acc*dt; b.roll+=clamp((b.spieler&&!bot?b.lenk*.28:0)-b.roll,-1.1*dt,1.1*dt); b.rollV=0; b.quer=G*Math.tan(b.roll); b.psi+=(b.lenk*.10-b.psi*.5)*dt-k*b.v*dt; b.last+=((gas>.1?.9:.1)-b.last)*(1-Math.exp(-dt*8)); b.rutsch=0; }
   b.psi=clamp(b.psi,-.62,.62); if(b.zack>0){ b.zack-=dt; if(b.kontakt<=0) b.w+=Math.sin(clamp(1-b.zack/.36,0,1)*Math.PI)*b.zackR*8.5*dt; }
   var alt=b.s, ds=b.v*Math.cos(b.psi)*dt/(1-b.w*k); b.s+=ds; b.weg+=ds; b.w+=b.v*Math.sin(b.psi)*dt; if(b.s>=S.L) b.s-=S.L; if(b.s<0) b.s+=S.L;
   // Rand: Leitplanke oder Strohballen
@@ -121,7 +126,7 @@ function schritt(b,e,dt){ // e: lenk (-1..1), fb (- Gas, + Bremse), boost, quer 
   // Runde
   if(los&&alt<S.start&&(b.s>=S.start||b.s<alt-S.L/2)&&ds>0&&b.weg>b.runde*S.L-3) { ueberLinie(b); }
 }
-function ueberLinie(b){ if(b.weg<S.L*.5){ if(!b.runde){ b.runde=1; b.rundeT=zeit; } return; } var t=zeit-b.rundeT; b.rundeT=zeit; b.runde++; if(!b.beste||t<b.beste) b.beste=t; if(b.spieler&&!b.ziel){ var key='sb3d.moto.best.'+S.id+'.'+b.m.modell, alt=parseFloat(store(key)), neu=!(alt>0)||t<alt; if(neu) store(key,t.toFixed(2)); b.rekord=b.rekord||(neu&&b.altBest>0); if(b.runde<=S.K.runden) ruf((b.runde===S.K.runden?'Letzte Runde':'Runde '+b.runde)+' · '+zeitText(t),1900); }
+function ueberLinie(b){ if(b.weg<S.L*.5){ if(!b.runde){ b.runde=1; b.rundeT=zeit; } return; } var t=zeit-b.rundeT; b.rundeT=zeit; b.runde++; if(!b.beste||t<b.beste) b.beste=t; if(b.spieler&&!b.ziel){ var key='sb3d.moto.best2.'+S.id+'.'+b.m.modell, alt=parseFloat(store(key)), neu=!(alt>0)||t<alt; if(neu) store(key,t.toFixed(2)); b.rekord=b.rekord||(neu&&b.altBest>0); if(b.runde<=S.K.runden) ruf((b.runde===S.K.runden?'Letzte Runde':'Runde '+b.runde)+' · '+zeitText(t),1900); }
   if(b.runde>S.K.runden&&!b.ziel){ b.ziel=zeit; if(b.spieler) imZiel(); } }
 function zeitText(t){ var m=Math.floor(t/60), s=t-m*60; return m+':'+(s<10?'0':'')+s.toFixed(1).replace('.',','); }
 
@@ -140,7 +145,7 @@ function spritz(b,n,kraft){ var p=pkt(b,-.8), c=DRECK[S.K.boden]||QUALM; for(var
 
 /* ---- Gegner: suchen die Lücke, bremsen spät, halten dagegen, lassen aber immer eine Spur frei ---- */
 var ge={lenk:0,fb:0,boost:false,quer:0};
-function gegner(b,dt){ var v=b.v, vor=5+v*.42, tw=S.linie(b.s+vor)+b.eigen, rand=S.halb-.75, front=null, fg=1e9, neb=null, i, k=S.krumm(b.s+v*.12), tempo=S.soll(b.s+v*.10)*(b.k||.95)*(S.cross?1.075:1), voll=ich&&!ich.ziel?abst(b,ich):0;
+function gegner(b,dt){ var v=b.v, vor=5+v*.42, tw=S.linie(b.s+vor)+b.eigen, rand=S.halb-.75, front=null, fg=1e9, neb=null, i, k=S.krumm(b.s+v*.12), tempo=S.soll(b.s+v*.10)*(b.k||.95)*(diff===DIFFS.leicht||diff===DIFFS.normal?(S.cross?1.075:.945):(S.cross?1.05:.905)), voll=ich&&!ich.ziel?abst(b,ich):0;
   if(diff===DIFFS.leicht||diff===DIFFS.normal){ if(voll>70) tempo*=diff===DIFFS.leicht?.95:.975; else if(voll<-90) tempo*=1.025; }
   b.windschatten=0; b.seiteT-=dt;
   for(i=0;i<fahrer.length;i++){ var o=fahrer[i]; if(o===b||o.geist>0) continue; var d=rund(o.s-b.s), q=o.w-b.w; if(o.sturz){ if(d>0&&d<14+v*1.1&&Math.abs(o.w-tw)<1.6&&d<fg){ fg=d; front=o; } continue; } if(d>2&&d<28&&Math.abs(q)<1.3) b.windschatten=1-d/28; if(d>1.7&&d<5+Math.max(0,v-o.v)*2.6+v*.14&&Math.abs(q)<1.15&&d<fg){ fg=d; front=o; } if(Math.abs(d)<2.5&&Math.abs(q)<2&&(!neb||Math.abs(q)<Math.abs(neb.w-b.w))) neb=o; }
@@ -150,7 +155,10 @@ function gegner(b,dt){ var v=b.v, vor=5+v*.42, tw=S.linie(b.s+vor)+b.eigen, rand
   var zug=0; b.druckP-=dt; if(neb){ var s=Math.sign(neb.w-b.w)||1, da=Math.abs(neb.w-b.w), zu=(tw-b.w)*s; if(b.druckT>0){ b.druckT-=dt; tw=neb.w; zug=diff.druck*s; } else { if(zu>0) tw=neb.w-s*Math.max(.8,Math.min(1.1,da)); if(b.druckP<=0&&diff.druck&&v>10&&da<1.7){ b.druckT=.5+Math.random()*.8; b.druckP=5+Math.random()*7; } }
     var platz=S.halb-.5-neb.w*s; if(platz<.9&&b.druckT>0&&neb.spieler&&diff!==DIFFS.extrem) b.druckT=0; // nicht mutwillig von der Strecke schieben
     if(b.kontakt>0&&b.gedraengt>0&&!b.druckT) zug=diff.halt*s; } else b.druckT=0;
-  var e=tw-b.w, vl=clamp(e*1.5,-1,1)*Math.min(6.5,1.5+v*.2), aq=S.krumm(b.s)*v*v+(vl-v*Math.sin(b.psi))*4.2, gr=M.BODEN[b.D.art].quer; if(b.kontakt>0){ aq=S.krumm(b.s)*v*v+(b.gedraengt>0||b.druckT>0?zug*gr*.75:aq-S.krumm(b.s)*v*v); }
+  // Gefahren wird die Ideallinie mit ihrem echten Bogen. Ausweichen ist ein seitlicher Versatz dazu, der ruhig wandert statt zu springen.
+  // Gelenkt wird vorausschauend nach der Lage, die nach dem Umlegen erreicht ist
+  var tr=traege(b), sv=b.s+v*tr, kj=S.krumm(b.s)*v*v, off=tw-S.linie(b.s+vor); if(b.tw===null) b.tw=b.w-S.linie(b.s); b.tw+=clamp((off-b.tw)*(1-Math.exp(-dt*3.5)),-dt*3.6,dt*3.6);
+  var vq=v*Math.sin(b.psi), e=clamp(S.linie(sv)+b.tw,-rand,rand)-b.w-vq*tr, vl=v*(S.linie(sv+4)-S.linie(sv-4))/8+clamp(e*.9,-1,1)*Math.min(5.5,1.5+v*.2), ko=(S.cross?3:Math.min(4.5,1.5+v*.1))*(fg<9||Math.abs(b.w)>S.halb-.7?1.5:1), aq=S.bogen(sv)*v*v+clamp((vl-vq-(b.quer-kj)*tr)*2.2,-ko,ko), gr=M.BODEN[b.D.art].quer; if(b.kontakt>0){ aq=S.krumm(b.s)*v*v+(b.gedraengt>0||b.druckT>0?zug*gr*.75:aq-S.krumm(b.s)*v*v); }
   b.zug=b.druckT>0||b.kontakt>0?zug:0; ge.lenk=clamp(aq/gr,-1,1); ge.quer=aq; if(Math.abs(b.w)>S.halb-.4&&b.gedraengt>0&&diff.halt>.5) tempo*=.86; // am Rand zurückziehen
   // Kampflinie ist langsamer als die Ideallinie; wer trotzdem ins Rutschen oder ins Aus kommt, nimmt Tempo raus
   if(Math.abs(k)>.004) tempo*=1-.045*Math.min(2.2,Math.abs(b.w-S.linie(b.s))); tempo=Math.min(tempo,Math.sqrt((gr*.96+S.lin(S.BE,b.s)*b.w/S.halb*2.5)/Math.max(1e-4,Math.abs(S.krumm(b.s+v*.15))))); if(b.neben) tempo=Math.min(tempo,S.cross?8.5:20);
@@ -178,12 +186,12 @@ function sturzTick(b,dt){ var z=b.sturz, B=z.bike, H=z.man; z.t+=dt; var a=teilT
   if(B.knall){ if(b.spieler||Math.abs(abst(b,ich))<50) schlag(Math.min(.5,B.knall*.06),800,.3); if(b.spieler) wackel=Math.max(wackel,.5); B.knall=0; } H.knall=0;
   var ds=rund(B.s-b.s); b.s=B.s; b.weg+=ds; b.w=B.w; b.y=B.p.y-.5; b.v=sp; b.rpm+=(b.D.leerlauf-b.rpm)*dt*3;
   if(ds>0&&los&&rund(b.s-S.start)>=0&&rund(b.s-S.start)<ds) ueberLinie(b);
-  if(z.t>(b.spieler?2.7:3.4)&&sp<6||z.t>4.2){ anhaengen(b); b.sturz=null; b.w=clamp(S.linie(b.s),-S.halb+1,S.halb-1); b.v=S.cross?5:12; b.psi=0; b.quer=0; b.neig=0; b.nick=0; b.y=S.hoehe(b.s,b.w); b.vy=0; b.luft=false; b.stauch=b.stauchV=0; b.geist=2.4; b.gedraengt=0; b.von=null; b.gang=1; b.tank=Math.max(b.tank,.4); if(b.spieler) camInit=true; } }
+  if(z.t>(b.spieler?2.7:3.4)&&sp<6||z.t>4.2){ anhaengen(b); b.sturz=null; b.w=clamp(S.linie(b.s),-S.halb+1,S.halb-1); b.v=S.cross?5:12; b.psi=0; b.quer=b.roll=b.rollV=0; b.tw=null; b.neig=0; b.nick=0; b.y=S.hoehe(b.s,b.w); b.vy=0; b.luft=false; b.stauch=b.stauchV=0; b.geist=2.4; b.gedraengt=0; b.von=null; b.gang=1; b.tank=Math.max(b.tank,.4); if(b.spieler) camInit=true; } }
 function anhaengen(b){ var o=b.m; o.koerper.add(o.fahrer); o.fahrer.position.copy(o.mitte); o.fahrer.quaternion.set(0,0,0,1); o.neig.position.set(0,0,0); }
 
 /* ---- Darstellung der Fahrer ---- */
 function zeige(b,dt){ var o=b.m; if(b.sturz){ var z=b.sturz; o.g.position.copy(z.bike.p); o.g.quaternion.copy(z.bike.q); o.fahrer.position.copy(z.man.p); o.fahrer.quaternion.copy(z.man.q); o.radV.rotation.x-=b.v*dt*1.5; o.radH.rotation.x-=b.v*dt; o.g.visible=o.fahrer.visible=true; return; }
-  var p=pkt(b,0), c=S.cross, fahrt=b.v>2, ziel=fahrt?Math.atan2(b.quer,G)*(c?.86:1):0; if(b.luft) ziel=b.lenk*.35; if(b.zack>0) ziel+=b.zackR*.28; if(b.kontakt>0) ziel*=.75; ziel=clamp(ziel,-1.0,1.0); b.neig+=(ziel-b.neig)*(1-Math.exp(-dt*(c?9:7))); o.g.position.set(p.x,p.y,p.z);
+  var p=pkt(b,0), c=S.cross, fahrt=b.v>2, ziel=fahrt?b.roll*(c?.86:1):0; if(b.luft) ziel=b.roll*.86; if(b.zack>0) ziel+=b.zackR*.16; if(b.kontakt>0) ziel*=.75; ziel=clamp(ziel,-1.0,1.0); b.neig+=clamp((ziel-b.neig)*(1-Math.exp(-dt*14)),-dt*3,dt*3); o.g.position.set(p.x,p.y,p.z);
   var heb=0, bes=b.beschl||0; if(!b.luft){ if(b.last>.8&&bes>(c?4.4:6.5)&&Math.abs(b.quer)<4) heb=c?.16:.13; if(b.boost&&bes>2.5&&Math.abs(b.quer)<4) heb+=.12; if(b.fb>.75&&b.v>10) heb=-(b.fb-.75)*.26; } b.heben+=(heb-b.heben)*(1-Math.exp(-dt*5));
   o.g.rotation.set(0,p.gier-b.psi*(b.v>3?1:0)-(c&&!b.luft?b.neig*.12*b.last:0)-(b.luft?b.lenk*.22:0),0,'YXZ'); o.neig.rotation.z=-b.neig; var pi=b.nick+b.heben, dz=b.heben>0?o.geo.hz:o.geo.vz; o.nick.rotation.x=pi; o.nick.position.set(0,b.heben?Math.sin(b.heben)*dz*(b.heben>0?1:1):0,0); if(b.neig) o.neig.position.x=0;
   var fe=b.stauch+clamp(b.beschl>0?-.004:-(b.beschl||0)*.0022,0,.03); o.koerper.position.y=-fe-(b.luft?-.05:0); o.koerper.rotation.x=(b.luft?0:clamp((bes)*.0035,-.045,.03)); o.naV.position.y=o.vy+fe-(b.luft?.05:0); o.radH.position.y=o.geo.hr-0; o.dreh.rotation.y=b.v<1?0:clamp(-b.lenk*.10/(1+b.v*.04)+(c?b.neig*.18:0),-.35,.35);
@@ -226,7 +234,15 @@ var karte=$('karte'), kc=karte.getContext('2d'), kBild=null, kM=null, hudT=0;
 function karteBauen(){ var n=200, pad=16, x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,i; for(i=0;i<S.N;i++){ x0=Math.min(x0,S.X[i]); x1=Math.max(x1,S.X[i]); z0=Math.min(z0,S.Z[i]); z1=Math.max(z1,S.Z[i]); } var m=(n-2*pad)/Math.max(x1-x0,z1-z0); kM=function(x,z){ return [n/2+(x-(x0+x1)/2)*m,n/2+(z-(z0+z1)/2)*m]; };
   kBild=M.leinwand(n,n,function(g){ [['rgba(6,24,42,.75)',13],['#fff',6]].forEach(function(f){ g.strokeStyle=f[0]; g.lineWidth=f[1]; g.lineJoin='round'; g.beginPath(); for(var i=0;i<S.N;i+=4){ var p=kM(S.X[i],S.Z[i]); if(i) g.lineTo(p[0],p[1]); else g.moveTo(p[0],p[1]); } g.closePath(); g.stroke(); }); var a=S.punkt(S.start,-14/m*1,{}), b=S.punkt(S.start,14/m*1,{}), p=kM(a.x,a.z), q=kM(b.x,b.z); g.strokeStyle='#ffd23f'; g.lineWidth=5; g.beginPath(); g.moveTo(p[0],p[1]); g.lineTo(q[0],q[1]); g.stroke(); }); }
 function rang(){ return fahrer.slice().sort(function(a,b){ if(a.ziel&&b.ziel) return a.ziel-b.ziel; if(a.ziel||b.ziel) return a.ziel?-1:1; return b.weg-a.weg; }); }
-function hud(){ var r=rang(), i=r.indexOf(ich); $('hudPos').textContent=(i+1)+'.'; $('hudVon').textContent='von '+r.length; $('hudRunde').textContent=clamp(ich.runde,1,S.K.runden)+'/'+S.K.runden; $('hudZeit').textContent=zeitText(ich.ziel||zeit); var v=r[i-1], h=r[i+1], t=''; function ab(o){ return (Math.abs(abst(o,ich))/Math.max(8,ich.v)).toFixed(1).replace('.',','); } $('hudVor').textContent=v?'▲ '+v.name+' '+ab(v)+' s':'Du führst'; $('hudHin').textContent=h?'▼ '+h.name+' '+ab(h)+' s':'';
+// Ideales Kurventempo: erscheint rechtzeitig vor dem Bremspunkt und bleibt bis zum Ende des Sektors
+var idAlt='', IDEAL=1.03;
+function kurveJetzt(){ var K=S.kurven, pos=((ich.s-S.start)%S.L+S.L)%S.L, v=ich.v, br=M.BODEN[S.K.art].brems*.72, m=IDEAL, best=null, i, k, d, id;
+  for(i=0;i<K.length;i++){ k=K[i]; id=k.v*m; if(pos>=k.a&&pos<k.e){ if(!best) best=k; continue; } d=((k.a-pos)%S.L+S.L)%S.L; if(d<Math.max(0,v*v-id*id)/(2*br)+v*1.4+4&&(!best||best.v>k.v*1.05&&d<Math.max(0,v*v-id*id)/(2*br)+v*.6)) best=k; }
+  return best; }
+function idealTick(){ var el=$('ideal'), k=los&&!ich.sturz&&state.mode==='playing'?kurveJetzt():null; if(!k){ if(idAlt){ idAlt=''; el.classList.remove('an'); } return; }
+  var id=k.v*IDEAL, q=ich.v/id, z=q>1.04?'#ff4a3a':q>.92?'#5df2a0':'#ffd23f', t=k.a+z; $('idFuell').style.transform='scaleX('+clamp(q/1.5,0,1).toFixed(3)+')';
+  if(t!==idAlt){ idAlt=t; el.classList.add('an'); el.classList.toggle('links',k.r<0); $('idWert').textContent=Math.round(id*3.6); $('idFuell').style.background=z; } }
+function hud(){ idealTick();  var r=rang(), i=r.indexOf(ich); $('hudPos').textContent=(i+1)+'.'; $('hudVon').textContent='von '+r.length; $('hudRunde').textContent=clamp(ich.runde,1,S.K.runden)+'/'+S.K.runden; $('hudZeit').textContent=zeitText(ich.ziel||zeit); var v=r[i-1], h=r[i+1], t=''; function ab(o){ return (Math.abs(abst(o,ich))/Math.max(8,ich.v)).toFixed(1).replace('.',','); } $('hudVor').textContent=v?'▲ '+v.name+' '+ab(v)+' s':'Du führst'; $('hudHin').textContent=h?'▼ '+h.name+' '+ab(h)+' s':'';
   kc.clearRect(0,0,200,200); kc.drawImage(kBild,0,0); r.slice().reverse().forEach(function(b){ var p=pkt(b,0), q=kM(p.x,p.z); kc.fillStyle=b===ich?'#ffd23f':'#ff5a1f'; kc.strokeStyle='#0b2a4a'; kc.lineWidth=2.5; kc.beginPath(); kc.arc(q[0],q[1],b===ich?8:5.5,0,7); kc.fill(); kc.stroke(); });
   var kmh=Math.round(ich.v*3.6); $('tKmh').textContent=kmh; $('tGang').textContent=ich.sturz?'–':ich.v<.5&&!los?'N':ich.gang; var rp=ich.rpm/ich.D.drehmax; $('tDreh').style.transform='scaleX('+rp.toFixed(3)+')'; $('tDreh').style.background=rp>.92?'#ff4a3a':'#ffd23f'; var f=clamp(-ich.fb,-1,1); $('tFb').style.transform='scaleX('+f.toFixed(2)+')'; $('tFb').style.background=f<0?'#ff5a4a':'#5df2a0'; $('btnBoostPc').style.setProperty('--t',Math.round(ich.tank*100)+'%'); }
 
@@ -235,7 +251,8 @@ var keys={left:false,right:false,up:false,down:false}, drag={id:null,on:false,st
 function lenkung(){ if(keys.left||keys.right) return (keys.right?1:0)-(keys.left?1:0); if(drag.on&&Math.abs(drag.steer)>.02) return drag.steer; if(tilt.active&&tilt.seen) return tilt.steerX; return 0; }
 function gasBremse(){ if(keys.down||keys.up) return (keys.down?1:0)-(keys.up?1:0); if(Math.abs(drag.fb)>.04) return drag.fb; if(tilt.active&&tilt.seen) return tilt.fb; return 0; } // + bremst (Daumen runter, Handy nach hinten), - gibt Gas
 function spielerEingabe(dt){ if(bot||state.mode==='ziel'){ var g=gegner(ich,dt); return g; } ein.lenk=clamp(lenkung(),-1,1); ein.fb=clamp(gasBremse(),-1,1); ein.boost=Object.keys(boostHeld).length>0; delete ein.quer; ich.zug=ein.lenk; ich.windschatten=0; fahrer.forEach(function(o){ if(o===ich||o.sturz) return; var d=rund(o.s-ich.s); if(d>2&&d<28&&Math.abs(o.w-ich.w)<1.3) ich.windschatten=Math.max(ich.windschatten,1-d/28); });
-  if(diff.br&&!ich.luft&&!ich.sturz){ var so=S.soll(ich.s+ich.v*.12)*diff.br; if(ich.v>so){ ein.fb=Math.max(ein.fb,clamp((ich.v-so)/3.5,0,.85)); if(ein.fb>.2) ein.boost=false; } } return ein; }
+  if(diff.br&&!ich.luft&&!ich.sturz){ var so=S.soll(ich.s+ich.v*.12)*diff.br; if(ich.v>so){ ein.fb=Math.max(ein.fb,clamp((ich.v-so)/3.5,0,.85)); if(ein.fb>.2) ein.boost=false; }
+    var raus=Math.abs(ich.w+ich.v*Math.sin(ich.psi)*.8)-S.halb; if(raus>-.2&&ich.w*ich.psi>0&&ich.v>so*.8) ein.fb=Math.max(ein.fb,clamp(.25+raus*.2,0,.8)); /* wer nach außen getragen wird, bekommt Bremshilfe */ } return ein; }
 function boost(k,an){ if(!an){ delete boostHeld[k]; return; } if(state.mode!=='playing') return; if(!boostHeld[k]&&los&&ich.tank>.05){ schlag(.3,1400,.5); rappeln(18); } boostHeld[k]=1; }
 function zack(r){ if(state.mode!=='playing'||!los||ich.sturz||ich.luft||ich.zack>-.35) return; ich.zack=.36; ich.zackR=r; schlag(.12,1500,.2); }
 var DM=Daumen({shell:shell,playing:function(){ return state.mode==='playing'; },pad:{u:'Gas',d:'Bremse',l:true,r:true},zug:true,
@@ -255,7 +272,7 @@ function drehungRuht(sy,n){ tilt.steerX=tilt.fb=0; if(Math.abs(tilt.roll-rot.rol
 function lage(e){ if(e.gamma===null&&e.beta===null) return; tilt.seen=true; var D=Math.PI/180, b=(e.beta===null?42:e.beta)*D, g=(e.gamma||0)*D, ux=-Math.cos(b)*Math.sin(g), uy=Math.sin(b), uz=Math.cos(b)*Math.cos(g), sa=winkel(), n=performance.now();
   if(rot.angle===null) rot.angle=sa; else if(rot.angle!==sa){ rot.angle=sa; rot.flip=0; rot.since=rot.still=n; } var a=(sa+rot.flip)*D, sx=ux*Math.cos(a)-uy*Math.sin(a), sy=ux*Math.sin(a)+uy*Math.cos(a); tilt.roll=Math.asin(clamp(-sx,-1,1))/D; tilt.pitch=Math.atan2(sy,uz)/D; if(rot.since){ drehungRuht(sy,n); return; } if(!tilt.calibrated) mitteSetzen();
   var dp=tilt.basePitch-tilt.pitch; if(dp>180) dp-=360; if(dp<-180) dp+=360; var l=clamp((tilt.roll-tilt.baseRoll)*sens/16,-1,1), nk=-dp*sens, f=Math.sign(nk)*clamp((Math.abs(nk)-2)/18,0,1); // nach vorn = Gas (-), nach hinten = Bremse (+), voll bei 20 Grad
-  if(Math.abs(tilt.roll-tilt.baseRoll)>50) l=f=0; if(Math.abs(l)<.07) l=0; tilt.steerX+=(l-tilt.steerX)*.45; tilt.fb+=(f-tilt.fb)*.45; }
+  if(Math.abs(tilt.roll-tilt.baseRoll)>50) l=f=0; l=Math.sign(l)*Math.max(0,Math.abs(l)-.07)/.93; tilt.steerX+=(l-tilt.steerX)*.25; tilt.fb+=(f-tilt.fb)*.45; }
 function neigungAn(){ function an(){ window.addEventListener('deviceorientation',lage); tilt.active=true; $('setTilt').textContent='Neigung an ✓'; } if(typeof DeviceOrientationEvent!=='undefined'&&typeof DeviceOrientationEvent.requestPermission==='function') DeviceOrientationEvent.requestPermission().then(function(r){ if(r==='granted') an(); else if(MOBIL) hinweis('Neigung nicht erlaubt. Daumen und Tastatur gehen weiterhin.'); }).catch(function(){ hinweis('Neigung konnte nicht aktiviert werden.'); }); else if('DeviceOrientationEvent' in window) an(); }
 var KM={ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowDown:'down',KeyS:'down',ArrowUp:'up',KeyW:'up'};
 window.addEventListener('keydown',function(e){ var c=e.code; if(e.ctrlKey||e.metaKey||e.altKey) return; if(KM[c]&&state.mode==='playing'){ keys[KM[c]]=true; e.preventDefault(); } if(c==='Space'&&state.mode==='playing'){ blick=true; e.preventDefault(); } if(e.repeat) return; if(c==='ShiftLeft'||c==='ShiftRight'||c==='KeyX') boost(c,true); if(c==='KeyQ') zack(-1); if(c==='KeyE') zack(1); if(c==='KeyC') kameraWechsel(); if(c==='KeyM') tonSchalter(); if(c==='KeyF') vollbild(); if(c==='KeyP'||c==='Escape'){ if(!$('settingsPanel').hidden) einst(false); else pause(); }
@@ -265,7 +282,7 @@ function eingabeLeer(){ boostHeld={}; blick=false; ms=null; drag.on=false; drag.
 
 /* ---- Ablauf ---- */
 function overlays(id){ ['startOverlay','pauseOverlay','overOverlay'].forEach(function(i){ $(i).hidden=i!==id; }); shell.classList.toggle('menu',id==='startOverlay'||id==='overOverlay'); shell.classList.toggle('game-paused',id==='pauseOverlay'); shell.classList.toggle('faehrt',!id); }
-function neu(){ tonAn(); eingabeLeer(); DM.reset(); tilt.calibrated=false; state.mode='playing'; besetzen(); ich.rekord=false; ich.altBest=parseFloat(store('sb3d.moto.best.'+S.id+'.'+ich.m.modell))||0; ich.schub=ich.stuerze=0; zeit=0; los=false; start=3.6; ampel=-1; camInit=true; overlays(null); $('settingsPanel').hidden=true; $('btnPauseGame').hidden=false; hud(); for(var i=0;i<TN;i++) tp[i].t=tp[i].d; if(document.activeElement) document.activeElement.blur();
+function neu(){ tonAn(); eingabeLeer(); DM.reset(); tilt.calibrated=false; state.mode='playing'; besetzen(); ich.rekord=false; ich.altBest=parseFloat(store('sb3d.moto.best2.'+S.id+'.'+ich.m.modell))||0; ich.schub=ich.stuerze=0; zeit=0; los=false; start=3.6; ampel=-1; camInit=true; overlays(null); $('settingsPanel').hidden=true; $('btnPauseGame').hidden=false; hud(); for(var i=0;i<TN;i++) tp[i].t=tp[i].d; if(document.activeElement) document.activeElement.blur();
   if(!store('sb3d.moto.tipp')){ store('sb3d.moto.tipp','1'); hinweis(MOBIL?'Nach vorn neigen oder Daumen hoch: Gas. Nach hinten oder runter: Bremse':'↑ Gas, ↓ Bremse, ← → lenken, Umschalt halten: Boost',5200); } else hinweis(S.K.name+' · '+S.K.runden+' Runden',2600); }
 var ampel=-1; function ampelTick(dt){ var e=$('ampel'); if(los){ if(start>-1.2){ start-=dt; if(start<=-1.2) e.hidden=true; } return; } start-=dt; var n=clamp(Math.floor((3.6-start)/.62),0,5); if(n!==ampel){ ampel=n; e.hidden=false; e.className='ampel'; [].forEach.call(e.children,function(c,i){ c.classList.toggle('an',i<n); }); if(n) piep(440,.14,.045); } if(start<=0){ los=true; e.className='ampel gruen'; piep(880,.5,.06); ruf('LOS!',800); } }
 function imZiel(){ state.mode='ziel'; zielT=uhr; DM.reset(); eingabeLeer(); $('btnPauseGame').hidden=true; var p=rang().indexOf(ich)+1; ruf(p===1?'SIEG!':'ZIEL · PLATZ '+p,2200); [523,659,784,1046].forEach(function(f,i){ setTimeout(function(){ piep(f,.35,.05); },i*130); }); }
@@ -276,7 +293,7 @@ function menue(){ state.mode='idle'; los=false; $('ampel').hidden=true; $('btnPa
 function losgehts(){ try{ if(!DEBUG) vollbild(true); }catch(e){} try{ neigungAn(); }catch(e){} neu(); }
 function radWahl(r){ wahl=(wahl+r+M.ORDNUNG.length)%M.ORDNUNG.length; store('sb3d.moto.rad',M.ORDNUNG[wahl]); weltLaden(); besetzen(); zeigWahl(); }
 function kursWahl(r){ var a=modell().art, n=M.REIHE[a].length; kurs[a]=(kurs[a]+r+n)%n; store('sb3d.moto.kurs.'+a,kursId()); weltLaden(); besetzen(); zeigWahl(); }
-function zeigWahl(){ var D=modell(), K=M.KURSE[kursId()], b=parseFloat(store('sb3d.moto.best.'+kursId()+'.'+M.ORDNUNG[wahl])); $('radName').textContent=D.name; $('radInfo').textContent=D.kurz; $('radWesen').textContent=D.wesen; $('radNr').textContent=(wahl+1)+' von '+M.ORDNUNG.length; ['Leistung','Leichtigkeit','Tempo'].forEach(function(t,i){ var e=$('w'+i); e.querySelector('u b').style.width=Math.round(D.balken[i]*100)+'%'; e.querySelector('span').textContent=[(D.zyl===1?'ca. ':'')+D.ps+' PS',D.kg+' kg',Math.round(D.vmax*3.6/10)*10+' km/h'][i]; });
+function zeigWahl(){ var D=modell(), K=M.KURSE[kursId()], b=parseFloat(store('sb3d.moto.best2.'+kursId()+'.'+M.ORDNUNG[wahl])); $('radName').textContent=D.name; $('radInfo').textContent=D.kurz; $('radWesen').textContent=D.wesen; $('radNr').textContent=(wahl+1)+' von '+M.ORDNUNG.length; ['Leistung','Leichtigkeit','Tempo'].forEach(function(t,i){ var e=$('w'+i); e.querySelector('u b').style.width=Math.round(D.balken[i]*100)+'%'; e.querySelector('span').textContent=[(D.zyl===1?'ca. ':'')+D.ps+' PS',D.kg+' kg',Math.round(D.vmax*3.6/10)*10+' km/h'][i]; });
   $('kursName').textContent=K.name; $('kursInfo').textContent=K.runden+' Runden · '+(b>0?'Beste '+zeitText(b):K.info); document.querySelectorAll('[data-diff]').forEach(function(x){ x.setAttribute('aria-pressed',String(x.getAttribute('data-diff')===diffId)); }); }
 function kameraWechsel(){ kamera=(kamera+1)%KAM.length; store('sb3d.moto.kamera',kamera); ruf(KAM[kamera]); $('btnPauseCam').textContent=$('setCam').textContent=KAM[kamera]; helmSicht(); }
 function helmSicht(){ camInit=true; }

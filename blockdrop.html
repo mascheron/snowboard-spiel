@@ -30,13 +30,18 @@
   .stand,.vor{ position:absolute; z-index:5; color:#fff; pointer-events:none; font-weight:800; line-height:1.15; font-variant-numeric:tabular-nums; }
   .stand>div,.vor{ background:rgba(6,24,42,.58); border-radius:12px; padding:5px 9px 6px; } .stand{ flex-direction:column; gap:5px; align-items:stretch; } .stand small,.vor small{ display:block; font-size:.75rem; font-weight:700; color:#bfdcf2; } .stand b{ font-size:1.02rem; white-space:nowrap; }
   .stand u{ display:block; height:4px; margin-top:4px; border-radius:3px; background:rgba(255,255,255,.22); overflow:hidden; } .stand u i{ display:block; height:100%; width:100%; background:#ffd23f; transform-origin:0 50%; transform:scaleX(0); transition:transform .3s; } .stand .steigt{ background:rgba(168,42,10,.82); }
-  .vor{ text-align:center; } .vor img{ display:block; width:100%; aspect-ratio:4/3; object-fit:contain; } .oben .stand{ flex-direction:row; align-items:flex-start; } .oben .stand>div{ min-width:0; }
+  .vor{ text-align:center; } .vor img{ display:block; width:100%; aspect-ratio:4/3; object-fit:contain; } .oben .stand{ flex-direction:row; align-items:stretch; gap:4px; } .oben .stand>div{ min-width:0; } .oben .stand>div,.oben .vor{ height:44px; padding:4px 8px; } .oben .stand u{ height:3px; margin-top:1px; } .oben .stand b{ display:block; line-height:1.1; }
+  .spielt.oben .vor{ display:flex; align-items:center; justify-content:center; gap:2px; padding:2px 4px 2px 7px; } .oben .vor img{ width:46px; height:38px; aspect-ratio:auto; } .oben .stand .steigt{ position:absolute; top:49px; left:0; white-space:nowrap; display:flex; gap:6px; height:auto; align-items:baseline; }
+  @media (max-width:350px) and (orientation:portrait){ .oben .vor small{ display:none; } .oben .stand>div{ padding:4px 6px; } .oben .stand b{ font-size:.92rem; } }
   .kreuz{ display:none; position:absolute; z-index:6; border-radius:50%; background:rgba(6,24,42,.5); border:2px solid rgba(255,255,255,.5); touch-action:none; color:#fff; } .spielt.daumen .kreuz{ display:block; }
   .kreuz i{ position:absolute; inset:0; border-radius:50%; font-style:normal; } .kreuz i.u{ clip-path:polygon(50% 50%,0 0,100% 0); } .kreuz i.d{ clip-path:polygon(50% 50%,0 100%,100% 100%); } .kreuz i.l{ clip-path:polygon(50% 50%,0 0,0 100%); } .kreuz i.r{ clip-path:polygon(50% 50%,100% 0,100% 100%); }
   .kreuz i.an{ background:rgba(255,210,63,.62); } .kreuz span{ position:absolute; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; width:30%; height:30%; font:800 12px/1 "Nunito Sans",system-ui,sans-serif; text-shadow:0 1px 3px rgba(0,0,0,.95); pointer-events:none; } .kreuz span svg{ width:26px; height:26px; fill:none; stroke:#fff; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 2px rgba(0,0,0,.8)); }
   .kreuz .tu{ left:35%; top:2%; } .kreuz .td{ left:35%; bottom:2%; } .kreuz .tl{ left:2%; top:35%; } .kreuz .tr{ right:2%; top:35%; }
   .kreuz .drop{ position:absolute; left:31%; top:31%; width:38%; height:38%; border-radius:50%; background:#c9400b; border:2.5px solid #fff; display:grid; place-items:center; font:800 16px/1 "Bricolage Grotesque",sans-serif; letter-spacing:.02em; box-shadow:0 3px 12px rgba(0,0,0,.4); pointer-events:none; } .kreuz .drop.an{ background:#ffd23f; color:#10233b; transform:scale(.94); }
-  .merken{ display:none; position:absolute; z-index:6; width:76px; height:76px; padding:4px; border-radius:50%; border:2px solid rgba(255,255,255,.5); background:rgba(6,24,42,.55); color:#fff; font-weight:800; font-size:.78rem; line-height:1; touch-action:none; cursor:pointer; } .spielt .merken{ display:grid; place-content:center; justify-items:center; } .merken img{ display:block; width:52px; height:36px; object-fit:contain; } .merken.aus img{ opacity:.35; } .merken:active{ background:rgba(255,210,63,.6); }
+  .merken{ display:none; position:absolute; z-index:6; width:76px; height:76px; padding:4px; border-radius:50%; border:2px solid rgba(255,255,255,.5); background:rgba(6,24,42,.55); color:#fff; font-weight:800; font-size:.78rem; line-height:1; touch-action:none; cursor:pointer; } .spielt .merken{ display:grid; place-content:center; justify-items:center; } .merken img{ display:block; width:40px; height:26px; object-fit:contain; } .merken.aus img{ opacity:.35; } .merken:active{ background:rgba(255,210,63,.6); }
+  .linksdreh{ display:none; position:absolute; z-index:6; padding:0; border-radius:50%; border:2px solid rgba(255,255,255,.55); background:rgba(6,24,42,.55); color:#fff; font-weight:800; font-size:.78rem; line-height:1; text-shadow:0 1px 3px rgba(0,0,0,.95); touch-action:none; cursor:pointer; } .spielt.daumen .linksdreh{ display:grid; place-content:center; justify-items:center; gap:4px; } .linksdreh svg{ width:36px; height:36px; fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 2px rgba(0,0,0,.8)); } .linksdreh:active{ background:rgba(255,210,63,.6) !important; }
+  /* Feld über den ganzen Schirm: Tasten durchsichtig, damit die Steine darunter sichtbar bleiben */
+  .auf .kreuz,.auf .linksdreh,.auf .merken,.auf .pause-btn{ background:rgba(6,24,42,.2); border-color:rgba(255,255,255,.5); } .auf .kreuz .drop:not(.an){ background:rgba(201,64,11,.6); } .auf .merken span{ text-shadow:0 1px 3px rgba(0,0,0,.95); }
   .pause-btn{ position:absolute; z-index:7; width:48px; height:48px; padding:0; border-radius:50%; border:2px solid rgba(255,255,255,.65); background:var(--glass); color:#fff; display:grid; place-items:center; cursor:pointer; opacity:.9; }
   .toast{ position:absolute; z-index:6; transform:translate(-50%,-50%) scale(.85); color:#fff; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:1.5rem; line-height:1.05; text-align:center; opacity:0; pointer-events:none; transition:opacity .15s,transform .15s; text-shadow:0 2px 4px rgba(0,0,0,.95),0 0 14px rgba(0,0,0,.7); } .toast small{ display:block; font-size:1rem; margin-top:3px; } .toast.show{ opacity:1; transform:translate(-50%,-50%); }
   .hint{ position:absolute; z-index:6; transform:translate(-50%,0); width:max-content; max-width:min(80%,340px); text-align:center; background:var(--glass); color:#fff; font-size:.9rem; font-weight:700; line-height:1.35; padding:8px 13px; border-radius:14px; opacity:0; pointer-events:none; transition:opacity .25s; } .hint.show{ opacity:1; }
@@ -89,6 +94,7 @@
   <div class="toast" id="toast" role="status"></div>
   <div class="hint" id="hint" role="status"></div>
   <button class="merken" id="btnMerken" type="button" aria-label="Teil merken und tauschen (C)"><img id="merkBild" alt="" hidden /><span>Merken</span></button>
+  <button class="linksdreh" id="btnLinks" type="button" aria-label="Nach links drehen (Y)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.500-5.400M7 2v5h5"/></svg><span>Links</span></button>
   <div class="kreuz" id="kreuz" role="group" aria-label="Drehkreuz: links, rechts, drehen, schneller fallen, in der Mitte fallen lassen"><i class="u"></i><i class="d"></i><i class="l"></i><i class="r"></i><span class="tu"><svg viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.500-5.400M17 2v5h-5"/></svg></span><span class="td"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></span><span class="tl"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></span><span class="tr"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span><div class="drop" id="drop">DROP</div></div>
   <button class="pause-btn" id="btnPauseGame" type="button" aria-label="Pause" title="Pause (P)" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.500"/><rect x="14" y="4" width="5" height="16" rx="1.500"/></svg></button>
   <div class="rand" id="rand"></div>
@@ -109,7 +115,8 @@
     <div class="su-bottom" id="suBottom">
       <div class="su-help" id="startHelp" hidden><ul>
         <li><b>Links und rechts:</b> verschieben, gedrückt halten läuft weiter. Tasten ← →</li>
-        <li><b>Oben:</b> drehen. Taste ↑, mit Y in die andere Richtung</li>
+        <li><b>Oben:</b> nach rechts drehen. Taste ↑</li>
+        <li><b>Links (eigene Taste):</b> nach links drehen. Taste Y</li>
         <li><b>Unten:</b> schneller fallen, solange du hältst. Taste ↓</li>
         <li><b>DROP in der Mitte:</b> Teil sofort fallen lassen. Leertaste. Der helle Umriss zeigt, wo es landet</li>
         <li><b>Merken:</b> Teil zur Seite legen und später tauschen, einmal pro Teil. Taste C</li>
@@ -140,6 +147,6 @@
 </main>
 <script src="bildschirm.js?v=1"></script>
 <script src="pwa.js"></script>
-<script src="blockdrop/spiel.js?v=1"></script>
+<script src="blockdrop/spiel.js?v=2"></script>
 </body>
 </html>

@@ -261,11 +261,11 @@
       <div class="su-bottom">
         <div class="su-help" id="startHelp" hidden><ul>
           <li><b>Seitlich neigen</b> oder ← →: Kurve fliegen. Beim <b>Wingsuit</b> reicht das: Die Flughilfe hält die Höhe und zieht dich sanft zum Ring. In den Einstellungen kannst du sie ausschalten</li>
-          <li><b>Nach vorn neigen</b> oder ↓: Sturzflug und mehr Tempo</li>
-          <li><b>Nach hinten neigen</b> oder ↑: steigen und langsamer werden. Zu langsam reißt die Strömung ab. Der Wingsuit stürzt steiler, wird dabei viel schneller und bremst beim Steigen nur leicht</li>
-          <li><b>Rechter Daumen:</b> seitlich ziehen lenkt, die Neigung bestimmt dabei die Höhe. Kurz seitlich wischen: Rolle, hoch: Looping, runter: kurz Gas. Länger hoch oder runter ziehen: steigen und sinken</li>
+          <li><b>Nach vorn neigen</b>, Daumen nach oben oder ↑: Gas, je weiter, desto schneller. Der Hängegleiter sinkt dabei</li>
+          <li><b>Nach hinten neigen</b>, Daumen nach unten oder ↓: bremsen, je weiter, desto stärker. Der Hängegleiter steigt dabei</li>
+          <li><b>Rechter Daumen:</b> seitlich ziehen lenkt, hoch gibt Gas, runter bremst. Kurz seitlich wischen: Rolle</li>
           <li><b>Linker Daumen:</b> tippen oder halten schießt, seitlich wischen: Rolle, hoch: Looping</li>
-          <li><b>Gas:</b> die grüne Taste oder <b>Umschalt</b> gedrückt halten, dann fliegst du schneller. Loslassen: zurück zum normalen Tempo</li>
+          <li><b>Gas:</b> die grüne Taste oder <b>Umschalt</b> gedrückt halten, dann fliegst du mit Vollgas, ohne zu sinken. Loslassen: zurück zum normalen Tempo</li>
           <li><b>Q</b> und <b>E</b> für Rollen, <b>Leertaste</b> für Loopings oder die Tasten am Rand</li>
           <li><b>Energie</b> sinkt langsam und bei jedem Fehler. Ringe, Treffer, Herzen und Tricks laden sie auf. Ist sie leer, kostet das ein Herz. Voll geladen startet der <b>Adrenalin-Rausch</b>: 7 Sekunden unverwundbar und doppelte Punkte</li>
           <li><b>Ringe durchfliegen:</b> höchstens <span data-miss>3</span> in Folge auslassen, jeder verpasste kostet Energie. Goldene, bewegte und rot-gelbe Sturzflugringe geben mehr Punkte</li>
@@ -430,8 +430,8 @@ function currentSteer(){
   if(tilt.active && tilt.seen) return tilt.steerX;
   return pointerSteer!==null&&!pointerMute ? pointerSteer : 0;
 }
-function currentFB(){ // + = nach vorn: Sturzflug
-  if(keys.down||keys.up) return (keys.down?1:0)-(keys.up?1:0);
+function currentFB(){ // + = nach vorn: Gas und sinken, - = nach hinten: bremsen und steigen
+  if(keys.down||keys.up) return (keys.up?1:0)-(keys.down?1:0);
   if(state.trick) return 0;
   if(Math.abs(drag.fb)>.04) return drag.fb; // sonst bestimmt die Neigung das Tempo, auch während der Finger lenkt
   if(tilt.active && tilt.seen) return tilt.fb;
@@ -1019,23 +1019,25 @@ function helpOn(){ return help&&craft.id==='wingsuit'; }
 function syncHelp(){ document.querySelectorAll('[data-help]').forEach(function(b){ b.setAttribute('aria-pressed',(b.getAttribute('data-help')==='1')===help); }); }
 document.querySelectorAll('[data-help]').forEach(function(b){ b.addEventListener('click',function(){ var h=b.getAttribute('data-help')==='1'; if(h===help) return; help=h; store('sb3d.flug.help',h?'1':'0'); syncHelp(); changed(); }); }); syncHelp();
 function fly(dt){
-  var C=craft, sf=state.sf, vT=C.vT*sf, auto=state.mode!=='playing'||bot, a=auto?autopilot():null, steer=auto?a.steer:currentSteer(), fb=auto?a.fb:currentFB(), k; steer=clamp(steer,-1,1); fb=clamp(fb,-1,1);
+  var C=craft, sf=state.sf, vT=C.vT*sf, auto=state.mode!=='playing'||bot, a=auto?autopilot():null, steer=auto?a.steer:currentSteer(), fb=auto?a.fb:currentFB(), k; steer=clamp(steer,-1,1); fb=clamp(fb,-1,1); var g=state.mode==='playing'&&!(auto&&!bot)&&!state.trick?fb:0; // Gas und Bremse stufenlos, unabhängig von der Flughilfe
   // Wingsuit mit Neigung: Bewegung nachziehen lassen, Tasten und Wischen bleiben direkt
   var soft=C.id==='wingsuit'&&!auto&&tilt.active&&tilt.seen&&!drag.on&&!state.trick, bR=soft?3.4:C.bankRate, pR=soft?2.4:C.pr;
   if(soft&&!(keys.left||keys.right)) steer=state.tS+=(steer-state.tS)*(1-Math.exp(-dt*6)); else { state.tS=steer; bR=C.bankRate; }
   if(soft&&!(keys.down||keys.up)) fb=state.tF+=(fb-state.tF)*(1-Math.exp(-dt*6)); else { state.tF=fb; pR=C.pr; }
   state.steer+=(steer-state.steer)*(1-Math.exp(-dt*14)); state.fb+=(fb-state.fb)*(1-Math.exp(-dt*12));
   state.cool=Math.max(0,state.cool-dt); state.invuln=Math.max(0,state.invuln-dt); state.hit=Math.max(0,state.hit-dt);
-  // Flughilfe: Höhe hält der Wingsuit selbst, seitlich zieht er sanft zum nächsten Ring. Volle Neigung hat immer Vorrang
-  if(!auto&&helpOn()&&!state.trick){ var gd=autopilot(), aF=Math.pow(Math.abs(fb),1.5), aS=Math.abs(steer), kS=HELP_SIDE*(1-aS); if(steer*gd.steer<0&&aS>0.15) kS*=0.5; fb=fb*aF+gd.fb*(1-aF); steer=clamp(steer+gd.steer*kS,-1,1); }
+  // Flughilfe: Höhe hält der Wingsuit fast ganz selbst, vor und zurück regelt vor allem das Tempo. Seitlich zieht er sanft zum nächsten Ring
+  if(!auto&&helpOn()&&!state.trick){ var gd=autopilot(), aF=Math.pow(Math.abs(fb),1.5)*.4, aS=Math.abs(steer), kS=HELP_SIDE*(1-aS); if(steer*gd.steer<0&&aS>0.15) kS*=0.5; fb=fb*aF+gd.fb*(1-aF); steer=clamp(steer+gd.steer*kS,-1,1); }
   var bk=steer*C.bank, db=clamp((bk-state.bank)*4.5,-bR,bR); state.bank+=db*dt; state.bank=clamp(state.bank,-C.bank,C.bank);
   var vy0=valleyYaw(state.z-20), tr=C.turn*(state.stall>0?0.4:1)*Math.pow(vT/Math.max(state.v,C.vMin*Math.min(1,state.sf)),0.25); state.yaw+=tr*Math.sin(state.bank)/Math.sin(C.bank)*dt*(state.trick==='loop'?0.4:1);
   if(Math.abs(steer)<0.12) state.yaw+=(vy0-state.yaw)*(1-Math.exp(-dt*0.55)); state.yaw=clamp(state.yaw,vy0-1.05,vy0+1.05);
   var lat=state.x-cx(state.z), lim=BI[biome].lim, out=Math.abs(lat)-lim; if(out>0){ state.x-=Math.sign(lat)*Math.min(12,out*0.8)*dt; state.yaw+=(vy0-Math.sign(lat)*0.35-state.yaw)*(1-Math.exp(-dt*1.4)); }
   // Nickwinkel, Tempo, Strömungsabriss
-  var want=-fb*(fb>0?C.dn:C.up); if(state.stall>0){ state.stall-=dt; want=-0.30; } state.pitch+=clamp((want-state.pitch)*3.2,-pR,pR)*dt;
+  var want=-fb*(fb>0?C.dn:C.up); if(g>0&&want<0&&!auto){ var fr=99; for(k=0;k<3;k++) fr=Math.min(fr,state.y-solid(state.x+Math.sin(state.yaw)*state.v*k*.8,state.z-Math.cos(state.yaw)*state.v*k*.8)); want=mix(.12,want,clamp((fr-11)/16,0,1)); } // Vollgas geht nie in den Boden: tief unten fängt sich das Fluggerät ab
+  if(state.stall>0){ state.stall-=dt; want=-0.30; } state.pitch+=clamp((want-state.pitch)*3.2,-pR,pR)*dt;
   state.v+=(-(state.pitch>0&&C.gUp||C.g)*sf*Math.sin(state.pitch)-(state.v>vT&&C.kFast||C.k)*(state.v-vT))*dt; // Wingsuit: Sturzflug beschleunigt stark, Steigen bremst nur leicht
-  gasKurz=Math.max(0,gasKurz-dt); state.gas=state.mode==='playing'&&gasAn(); if(state.gas&&state.v<vT*GAS) state.v=Math.min(vT*GAS,state.v+vT*0.62*dt); state.v=clamp(state.v,C.vMin*Math.min(1,state.sf)*0.8,C.vMax*Math.max(1,sf)); 
+  gasKurz=Math.max(0,gasKurz-dt); var voll=state.mode==='playing'&&gasAn()&&g>-.1, G=voll?1:Math.max(0,g), vz=vT*(1+(GAS-1)*G), vb=C.vMin*Math.min(1,sf)*1.12; state.gas=voll||g>.85;
+  if(G>0&&state.v<vz) state.v=Math.min(vz,state.v+vT*(.25+.37*G)*dt); else if(g<0){ vb=mix(vT,vb,-g); if(state.v>vb) state.v+=(vb-state.v)*(1-Math.exp(g*(.6+1.8*-g)*dt)); else if(state.v<vb*1.02) state.v=Math.min(vb,state.v+vT*.5*dt); } // Bremse: schwach bis stark, ohne Strömungsabriss state.v=clamp(state.v,C.vMin*Math.min(1,state.sf)*0.8,C.vMax*Math.max(1,sf)); 
   if(state.v<C.vMin*Math.min(1,state.sf)&&state.stall<=0&&!state.trick){ state.stall=1.3; if(state.mode==='playing'){ showTrick('ZU LANGSAM · NASE RUNTER'); beep(190,0.35,'sawtooth',0.035); } }
   // Aufwind, Bodeneffekt, weiche Decke
   var L=0, i, t, inTh=null; for(i=0;i<therm.length;i++){ t=therm[i]; var dx=state.x-t.x, dz=state.z-t.z, q=Math.sqrt(dx*dx+dz*dz)/t.r; if(q<1.15&&state.y<t.y+t.h){ L=Math.max(L,(C.id==='glider'?9:15)*sf*(1-sstep(0.45,1.15,q))); inTh=t; } }
@@ -1135,7 +1137,7 @@ function loadLevel(n,flow){ // flow: im Flug weiter, Lage und Tempo bleiben
 var veil=1;
 function gone(){ ['startOverlay','overOverlay','pauseOverlay'].forEach(function(i){ $(i).hidden=true; }); shell.classList.remove('menu'); }
 function resetInput(){ DM.reset(); gasHeld={}; gasKurz=0; fireHeld=false; keys.left=keys.right=keys.up=keys.down=false; pointerSteer=pointerFB=null; drag.id=null; drag.on=false; drag.steer=drag.fb=0; }
-function startGame(){ ACT.reset(); tilt.calibrated=false; initAudio(); restartIn=0; levelDirty=false; pausedBySettings=false; settingsPanel.hidden=true; resetInput(); state.score=state.dist=state.rings=state.tricks=state.bestCombo=state.therm=0; state.maxLives=state.lives=diff.lives; state.missTotal=0; loadLevel(state.level); state.mode='playing'; gone(); syncMenus(); syncPause(); updateHUD(); showTrick('LEVEL '+state.level+' · '+levelDef(state.level)[0].toUpperCase()); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); pokeUI(); if(state.level===1) hint(helpOn()?'Lenke nur links und rechts, die Höhe hält der Wingsuit selbst. Nach vorn neigen: Sturzflug. Gas halten: schneller.':'Fliege durch die Ringe. '+(MOBILE?'Rechts ziehen oder neigen lenkt, links tippen schießt, Gas halten macht schneller.':'Pfeiltasten lenken, ↓ stürzt, ↑ steigt, Umschalt gibt Gas.'),5200); }
+function startGame(){ ACT.reset(); tilt.calibrated=false; initAudio(); restartIn=0; levelDirty=false; pausedBySettings=false; settingsPanel.hidden=true; resetInput(); state.score=state.dist=state.rings=state.tricks=state.bestCombo=state.therm=0; state.maxLives=state.lives=diff.lives; state.missTotal=0; loadLevel(state.level); state.mode='playing'; gone(); syncMenus(); syncPause(); updateHUD(); showTrick('LEVEL '+state.level+' · '+levelDef(state.level)[0].toUpperCase()); if(document.activeElement&&document.activeElement.blur) document.activeElement.blur(); pokeUI(); if(state.level===1) hint(helpOn()?'Lenke nur links und rechts, die Höhe hält der Wingsuit selbst. Nach vorn neigen gibt Gas, nach hinten bremst.':'Fliege durch die Ringe. '+(MOBILE?'Rechts ziehen oder neigen: seitlich lenken, nach vorn Gas, nach hinten bremsen.':'← → lenkt, ↑ gibt Gas und sinkt, ↓ bremst und steigt.'),5200); }
 function showUi(){ shell.classList.remove('ui-hidden'); clearTimeout(uiTimer); }
 var cloud=null, moodB=null, lvFlash=0; // Levelwechsel: Der Flug führt ohne Pause durch eine Wolkenbank in die nächste Landschaft
 function moodGrab(){ return { c:[U.uHaze.value,U.uMid.value,U.uZen.value,U.uGlow.value,U.uSunC.value,sunL.color,hemi.color,hemi.groundColor].map(function(c){ return c.clone(); }), n:[sunL.intensity,hemi.intensity,renderer.toneMappingExposure], f:U.uFogD.value, r:U.uRidge.value.z }; }
@@ -1194,10 +1196,10 @@ function updateDrag(dt){ if(drag.id!==null&&!drag.menu&&!drag.on&&performance.no
   if(drag.id===null&&drag.on){ var k=Math.max(0,1-dt*6); drag.steer*=k; drag.fb*=k; if(Math.abs(drag.steer)+Math.abs(drag.fb)<0.08){ drag.on=false; drag.steer=drag.fb=0; } } }
 shell.addEventListener('pointerdown',dragStart); shell.addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse') dragMove(e); }); ['pointerup','pointercancel'].forEach(function(v){ window.addEventListener(v,dragEnd); });
 window.addEventListener('keydown',function(e){ if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].indexOf(e.code)<0) pokeUI(); });
-var dmL=null, dmLeise=false, DM=Daumen({shell:shell,playing:function(){ return state.mode==='playing'; },pad:{u:true,d:true,l:true,r:true},
-  onPad:function(x,y,an){ drag.id=an?'d':null; if(an){ drag.steer=x; drag.fb=y; drag.on=Math.abs(x)+Math.abs(y)>.04; } },
+var dmL=null, dmLeise=false, DM=Daumen({shell:shell,zug:true,playing:function(){ return state.mode==='playing'; },pad:{u:'Gas',d:'Bremse',l:true,r:true},
+  onPad:function(x,y,an){ drag.id=an?'d':null; if(an){ drag.steer=x; drag.fb=-y; drag.on=Math.abs(x)+Math.abs(y)>.04; } },
   act:{tap:{ic:'✹',t:'Schuss',on:function(){ fireHeld=true; fire(); },off:function(){ fireHeld=false; }},l:{ic:'⟲',t:'Rolle',on:function(){ startTrick('roll',-1); }},r:{ic:'⟳',t:'Rolle',on:function(){ startTrick('roll',1); }},u:{ic:'⤴',t:'Looping',on:function(){ startTrick('loop',1); }}},
-  flick:function(q){ if(q==='u') startTrick('loop',1); else kurzGas(); }, seit:function(s){ startTrick('roll',s); }, padTap:tapFire});
+  seit:function(s){ startTrick('roll',s); }, padTap:tapFire});
 function dmTick(){ if(state.mode!=='playing') return; gasPlatz(); if(!dmLeise&&DM.used()>14){ dmLeise=true; DM.quiet(true); } }
 var gasT=$('gasTouch'), gasPos='', dmAct=shell.querySelectorAll('.dm')[1];
 function gasPlatz(){ var h=DM.home.a, k=parseFloat(dmAct.style.getPropertyValue('--k'))||1, W=shell.clientWidth, quer=shell.clientHeight<480&&W>shell.clientHeight, /* quer ist oben kein Platz: neben die Aktionen, zur Mitte hin */ gx=quer?h[0]+(h[0]<W/2?139:-139)*k:h[0], gy=quer?h[1]:h[1]-139*k, p='translate('+(gx-39*k).toFixed(1)+'px,'+(gy-39*k).toFixed(1)+'px)'; if(p!==gasPos){ gasPos=p; gasT.style.transform=p; gasT.style.setProperty('--k',k); } gasT.classList.toggle('on',!!state.gas); }
@@ -1233,12 +1235,11 @@ function handleOrientation(e){
   if(rot.since){ settleRotation(sy,now); return; }
   if(!tilt.calibrated) calibrateTilt();
   var dp=tilt.basePitch-tilt.pitch; if(dp>180) dp-=360; if(dp<-180) dp+=360;
-  var ws=craft.id==='wingsuit', rawSteer=clamp((tilt.roll-tilt.baseRoll)*settings.sens/(ws?21:16),-1,1), rawFB=clamp(dp*settings.sens/(ws?23:18),-1,1); // + = Oberkante nach vorn gekippt
-  if(ws){ rawSteer*=0.65+0.35*Math.abs(rawSteer); rawFB*=0.65+0.35*Math.abs(rawFB); } // Wingsuit: kleine Neigungen wirken sanft, volle Neigung bleibt voll
+  var ws=craft.id==='wingsuit', rawSteer=clamp((tilt.roll-tilt.baseRoll)*settings.sens/(ws?21:16),-1,1), nick=dp*settings.sens, rawFB=Math.sign(nick)*clamp((Math.abs(nick)-2)/18,0,1); // Gas und Bremse wie im Tuk-Tuk: 2 Grad Totzone, voll bei 20 Grad. + = Oberkante nach vorn gekippt
+  if(ws){ rawSteer*=0.65+0.35*Math.abs(rawSteer); } // Wingsuit: kleine Neigungen wirken sanft, volle Neigung bleibt voll
   // Totzone gegen Handzittern + Tiefpass-Glättung: ruhige, präzise Steuerung statt Wackeln
   if(Math.abs(tilt.roll-tilt.baseRoll)>50){ rawSteer=0; rawFB=0; } // Handy wird gerade gedreht
   if(Math.abs(rawSteer)<0.07) rawSteer=0;
-  if(Math.abs(rawFB)<0.07) rawFB=0;
   tilt.steerX += (rawSteer - tilt.steerX)*0.45;
   tilt.fb += (rawFB - tilt.fb)*0.45;
 }
@@ -1273,7 +1274,7 @@ window.addEventListener('keydown',function(e){ var t=e.target, ctl=t&&t.closest&
   if(c==='Enter'&&state.mode==='playing') fire(); if(c==='ShiftLeft'||c==='ShiftRight'||c==='KeyX') gas(c,true); if(c==='KeyQ') startTrick('roll',-1); if(c==='KeyE') startTrick('roll',1); if(c==='KeyC') cycleCam(); if(c==='KeyM') toggleSound(); if(c==='KeyF') toggleFullscreen(); if(c==='KeyP'||c==='Escape'){ if(!settingsPanel.hidden) toggleSettings(false); else pauseGame(); }
   if(c==='Enter'&&!ctl&&settingsPanel.hidden){ if(state.mode==='idle') goFly(); else if(state.mode==='over') startGame(); else if(state.mode==='paused') pauseGame(); } });
 window.addEventListener('keyup',function(e){ gas(e.code,false); if(KM[e.code]) keys[KM[e.code]]=false; if(e.code==='Space'&&state.mode==='playing') e.preventDefault(); }); window.addEventListener('blur',function(){ gasHeld={}; keys.left=keys.right=keys.up=keys.down=false; });
-function pointerTo(e){ var r=container.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-0.5, y=(e.clientY-r.top)/r.height-0.5; function dz(v){ return Math.abs(v)<0.07?0:clamp((v-Math.sign(v)*0.07)*2.7,-1,1); } pointerSteer=dz(x); pointerFB=dz(y); }
+function pointerTo(e){ var r=container.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-0.5, y=(e.clientY-r.top)/r.height-0.5; function dz(v){ return Math.abs(v)<0.07?0:clamp((v-Math.sign(v)*0.07)*2.7,-1,1); } pointerSteer=dz(x); pointerFB=-dz(y); }
 container.addEventListener('pointermove',function(e){ if(e.pointerType==='mouse'&&state.mode==='playing') pointerTo(e); }); container.addEventListener('pointerdown',function(e){ if(e.pointerType==='mouse'&&state.mode==='playing') pointerTo(e); }); ['pointerup','pointercancel'].forEach(function(v){ window.addEventListener(v,function(e){ if(e.pointerType!=='mouse') pointerSteer=pointerFB=null; }); }); shell.addEventListener('pointerleave',function(){ pointerSteer=pointerFB=null; });
 
 // ---------- Aufbau und Schleife ----------

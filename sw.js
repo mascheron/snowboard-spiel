@@ -8,7 +8,7 @@ const DATEIEN = [
   'daumen.js?v=2', 'action.js?v=2', 'pwa.js', 'monkey/spiel.js?v=3',
   'monkey/figuren.webp', 'monkey/welt1.webp', 'monkey/welt2.webp', 'monkey/welt3.webp', 'monkey/welt4.webp',
   'lib/three-r128.min.js', 'lib/schriften.css', 'lib/bricolage-grotesque.woff2', 'lib/nunito-sans.woff2',
-  'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'
+  'bildschirm.js?v=1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'
 ];
 const WARTEZEIT = 4000;
 

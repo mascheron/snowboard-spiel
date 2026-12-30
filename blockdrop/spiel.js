@@ -163,21 +163,23 @@ function los(a){ delete halt[a]; }
 function haltTick(dt){ ['l','r'].forEach(function(a){ var h=halt[a]; if(!h) return; h.t-=dt; while(h.t<=0){ h.t+=FOLGE; if(!schieb(a==='l'?-1:1)){ h.t=.02; break; } } }); var h=halt.d; if(h&&P){ h.t-=dt; while(h.t<=0){ h.t+=Math.min(FOLGE,tempo()); if(P&&runter()) punkte(1); else break; } if(h.t<0) h.t=0; } }
 function ort(e){ var r=shell.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top]; }
 shell.addEventListener('pointerdown',function(e){ if(e.pointerType!=='mouse'&&!touch){ touch=true; shell.classList.add('daumen'); layout(); } });
+// Taste sichtbar drücken. Auch ein ganz kurzer Tipp bleibt mindestens 110 ms unten, sonst sähe man die Bewegung nicht
+function taste(el,an){ clearTimeout(el._t); if(an){ el._seit=Date.now(); el.classList.add('an'); return; } var r=110-(Date.now()-(el._seit||0)); if(r<=0) el.classList.remove('an'); else el._t=setTimeout(function(){ el.classList.remove('an'); },r); }
 // Tastenpaare: jede Hälfte ist ganz Taste, ohne Lücke dazwischen. Jeder Finger zählt für sich, auch wenn der vorige noch liegt.
 // Beim Verschieben darf der Daumen auf die andere Seite rutschen, beim Drehen löst nur das Aufsetzen aus
 var paare=[{id:'pDreh',z:['ul','ur']},{id:'pSchieb',z:['l','r'],rutscht:true}].map(function(p){
   var el=$(p.id), hz=el.querySelectorAll('span'), da=[];
   function seite(e,alt){ var m=el.offsetLeft+el.offsetWidth/2, x=ort(e)[0]-m; if(alt!==undefined&&Math.abs(x)<8) return alt; return x<0?0:1; }
-  function zeig(){ [0,1].forEach(function(i){ hz[i].classList.toggle('an',da.some(function(f){ return f.s===i; })); }); }
+  function zeig(neu){ [0,1].forEach(function(i){ var an=da.some(function(f){ return f.s===i; }); if(an?neu===i:hz[i].classList.contains('an')) taste(hz[i],an); }); }
   function weg(f){ da.splice(da.indexOf(f),1); if(p.rutscht&&!da.some(function(q){ return q.s===f.s; })){ los(p.z[f.s]); if(da.length) halt[p.z[da[da.length-1].s]]={t:WDH}; } zeig(); }
   function suche(e){ return da.filter(function(f){ return f.id===e.pointerId; })[0]; }
-  el.addEventListener('pointerdown',function(e){ if(e.cancelable) e.preventDefault(); if(S.mode!=='playing') return; var f={id:e.pointerId,s:seite(e)}; da.push(f); zeig(); buzz(6); druck(p.z[f.s]); });
-  if(p.rutscht) window.addEventListener('pointermove',function(e){ var f=suche(e), s; if(!f) return; s=seite(e,f.s); if(s===f.s) return; los(p.z[f.s]); f.s=s; zeig(); buzz(6); druck(p.z[s]); });
+  el.addEventListener('pointerdown',function(e){ if(e.cancelable) e.preventDefault(); if(S.mode!=='playing') return; var f={id:e.pointerId,s:seite(e)}; da.push(f); zeig(f.s); buzz(6); druck(p.z[f.s]); });
+  if(p.rutscht) window.addEventListener('pointermove',function(e){ var f=suche(e), s; if(!f) return; s=seite(e,f.s); if(s===f.s) return; los(p.z[f.s]); f.s=s; zeig(s); buzz(6); druck(p.z[s]); });
   ['pointerup','pointercancel'].forEach(function(v){ window.addEventListener(v,function(e){ var f=suche(e); if(f) weg(f); }); });
   return function(){ da=[]; zeig(); }; });
 shell.addEventListener('touchmove',function(e){ if(S.mode==='playing'&&e.cancelable) e.preventDefault(); },{passive:false}); shell.addEventListener('contextmenu',function(e){ if(S.mode==='playing') e.preventDefault(); });
-$('btnMerken').addEventListener('pointerdown',function(e){ e.preventDefault(); if(S.mode==='playing'){ buzz(8); merken(); } });
-[['btnDrop','drop'],['btnRunter','d']].forEach(function(q){ var b=$(q[0]); b.addEventListener('pointerdown',function(e){ e.preventDefault(); if(S.mode!=='playing') return; b.classList.add('an'); buzz(6); druck(q[1]); }); ['pointerup','pointercancel','lostpointercapture'].forEach(function(v){ b.addEventListener(v,function(){ b.classList.remove('an'); if(q[1]==='d') los('d'); }); }); });
+$('btnMerken').addEventListener('pointerdown',function(e){ e.preventDefault(); if(S.mode==='playing'){ buzz(8); taste(this,true); taste(this,false); merken(); } });
+[['btnDrop','drop'],['btnRunter','d']].forEach(function(q){ var b=$(q[0]); b.addEventListener('pointerdown',function(e){ e.preventDefault(); if(S.mode!=='playing') return; taste(b,true); buzz(6); druck(q[1]); }); ['pointerup','pointercancel','lostpointercapture'].forEach(function(v){ b.addEventListener(v,function(){ if(b.classList.contains('an')) taste(b,false); if(q[1]==='d') los('d'); }); }); });
 function eingabeLeer(){ halt={}; warte=[]; paare.forEach(function(f){ f(); }); ['btnDrop','btnRunter'].forEach(function(i){ $(i).classList.remove('an'); }); }
 var KT={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowDown:'d',KeyS:'d',ArrowUp:'u',KeyW:'u',Space:'drop'};
 window.addEventListener('keydown',function(e){ var c=e.code; if(e.ctrlKey||e.metaKey||e.altKey) return; if(S.mode==='playing'){ if(KT[c]){ e.preventDefault(); if(!e.repeat) druck(KT[c]); return; } if(e.repeat) return; if(e.key==='y'||e.key==='z'||e.key==='Y'||e.key==='Z') druck('ul'); if(c==='KeyC'||c==='ShiftLeft'||c==='ShiftRight') merken(); } if(e.repeat) return; if(c==='KeyM') tonSchalter(); if(c==='KeyF') vollbild(); if(c==='KeyP'||c==='Escape'){ if(!$('settingsPanel').hidden) einst(false); else pause(); }

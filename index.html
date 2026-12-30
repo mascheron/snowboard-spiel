@@ -332,7 +332,7 @@
             </nav>
           </div>
           <div class="su-bottom">
-            <div class="su-help" id="startHelp" hidden><ul><li><b>Rechter Daumen:</b> seitlich ziehen lenkt, hochwischen springt. In der Luft: hoch Frontflip, runter Backflip, seitlich Spin, Finger halten Grab</li><li><b>Linker Daumen am Boden:</b> tippen Check, seitlich wischen Rempeln, hoch Sprung, runter Schub (kostet etwas Energie). In der Luft: halten Grab, wischen Flips und Spins</li><li><b>Gegner</b> drängeln und rempeln. Schubs sie mit Check (<b>X</b> oder <b>Umschalt</b>) oder Rempeln weg, am besten in einen Baum. Checkst du sie genau dann, wenn das Ausrufezeichen erscheint, gibt es Extrapunkte. Fliegende Gegner reißen andere mit um</li><li><b>Energie</b> sinkt langsam und bei jedem Fehler. Tricks, Tore, Sterne, Flocken, Herzen und Checks laden sie auf. Ist sie leer, kostet das ein Herz. Voll geladen startet der <b>Adrenalin-Rausch</b>: 7 Sekunden unverwundbar, doppelte Punkte, Gegner fliegen bei Berührung weg</li><li><b>Seitlich neigen</b> oder ← →: lenken, im Sprung drehen</li><li><b>Nach vorn neigen</b> oder ↓: sanft bremsen, im Sprung Frontflip</li><li><b>Nach hinten neigen</b> oder ↑: schneller, im Sprung Backflip</li><li><b>Tore durchfahren:</b> höchstens <span data-miss>3</span> in Folge auslassen, jedes ausgelassene kostet Energie. Im Sprung zählen sie nicht</li><li><b>Einsammeln:</b> ♥ Herz 250 und viel Energie, ❄ bunte Flocke 40 bis 100 (nur im Sprung), ⛄ Schneemann wegkicken 75, ★ Stern 25, 🍀 Glücksklee +1 Herz</li><li><b>Level schaffen:</b> eines der drei Ziele genügt</li></ul><p class="ios-hint" id="iosHintStart" hidden>Echtes Vollbild auf dem iPhone: Teilen → „Zum Home-Bildschirm“ und von dort starten.</p></div>
+            <div class="su-help" id="startHelp" hidden><ul><li><b>Rechter Daumen:</b> seitlich ziehen lenkt, nach oben schieben gibt Gas, nach unten ziehen bremst, je weiter, desto stärker. Schnell hochwischen springt. In der Luft: hoch Frontflip, runter Backflip, seitlich Spin, Finger halten Grab</li><li><b>Linker Daumen am Boden:</b> tippen Sprung, seitlich oder hoch wischen Sprung mit Spin oder Frontflip, runter Schub (kostet etwas Energie). In der Luft: halten Grab, wischen Flips und Spins</li><li><b>Gegner</b> drängeln neben dir. Lenk gegen sie und schieb sie bis über den Pistenrand oder in einen Baum, dann stürzen sie. Erscheint das Ausrufezeichen, drücken sie dich zum Rand: gegenlenken oder wegspringen</li><li><b>Energie</b> sinkt langsam und bei jedem Fehler. Tricks, Tore, Sterne, Flocken, Herzen und abgedrängte Gegner laden sie auf. Ist sie leer, kostet das ein Herz. Voll geladen startet der <b>Adrenalin-Rausch</b>: 7 Sekunden unverwundbar, doppelte Punkte, Gegner fliegen bei Berührung weg</li><li><b>Seitlich neigen</b> oder ← →: lenken, im Sprung drehen</li><li><b>Nach vorn neigen</b> oder ↓: sanft bremsen, im Sprung Frontflip</li><li><b>Nach hinten neigen</b> oder ↑: schneller, im Sprung Backflip</li><li><b>Tore durchfahren:</b> höchstens <span data-miss>3</span> in Folge auslassen, jedes ausgelassene kostet Energie. Im Sprung zählen sie nicht</li><li><b>Einsammeln:</b> ♥ Herz 250 und viel Energie, ❄ bunte Flocke 40 bis 100 (nur im Sprung), ⛄ Schneemann wegkicken 75, ★ Stern 25, 🍀 Glücksklee +1 Herz</li><li><b>Level schaffen:</b> eines der drei Ziele genügt</li></ul><p class="ios-hint" id="iosHintStart" hidden>Echtes Vollbild auf dem iPhone: Teilen → „Zum Home-Bildschirm“ und von dort starten.</p></div>
             <div class="stepper" data-stepper role="group" aria-label="Level wählen"><button type="button" data-lv="-1" aria-label="Voriges Level">‹</button><div aria-live="polite"><b data-lvname>Level 1</b><small data-lvgoal></small></div><button type="button" data-lv="1" aria-label="Nächstes Level">›</button></div>
             <div class="seg" role="group" aria-label="Schwierigkeit"><button type="button" data-diff="leicht">Gemütlich</button><button type="button" data-diff="normal">Normal</button><button type="button" data-diff="schwer">Sportlich</button><button type="button" data-diff="extrem">Extrem</button></div>
             <button class="su-go" id="btnStart" type="button">Losfahren</button>
@@ -369,7 +369,7 @@
       <button class="btn" id="btnCalibrate" type="button">◎ Kalibrieren</button>
       <button class="btn navy" id="btnFullscreen" type="button">⛶ Fullscreen</button>
       <span class="spacer"></span>
-      <button class="btn primary" id="btnJump" type="button">Sprung / Bump-Boost ⤒</button>
+      <button class="btn primary" id="btnJump" type="button">Sprung ⤒</button>
     </div>
 
     <div class="touch-row">
@@ -386,12 +386,12 @@
       <div>
         <label><span>Vor / Zurück – Tricks</span><span id="betaVal">Kippwinkel: –</span></label>
         <div class="track"><div class="fill orange" id="fillFB"></div></div>
-        <p style="margin:8px 0 0; font-size:.86rem; color:var(--muted);">Auf dem Boden: nach vorn kippen = sanft bremsen, nach hinten kippen = beschleunigen. In der Luft: vorn = Frontflip, hinten = Backflip. Je stärker die Neigung, desto schneller die Drehung.</p>
+        <p style="margin:8px 0 0; font-size:.86rem; color:var(--muted);">Auf dem Boden: nach vorn kippen = Gas, nach hinten kippen = Bremse, je weiter, desto stärker. Starke Kurven bremsen auch. In der Luft: vorn = Frontflip, hinten = Backflip. Je stärker die Neigung, desto schneller die Drehung.</p>
       </div>
     </div>
   <section id="infos">
     <h2>Über das Spiel</h2>
-    <p class="lede">Jetzt mit <strong>echter Bergwelt</strong> – Felsgrate, verschneite Tannen und gewalzte Piste –, dazu <strong>Schneefall</strong>, <strong>Windgeräuschen</strong>, einem <strong>realistischeren Fahrer</strong> und <strong>5 Kamera-Perspektiven</strong> per 👁-Button (Verfolger, Nah, Helm-Kamera, Seite, Front). Der <strong>rechte Daumen</strong> lenkt und springt, der <strong>linke Daumen</strong> macht Flips, Spins und Grabs. Steuerung weiter per <strong>Handy-Neigung</strong>: links/rechts carven, <strong>nach vorn neigen = sanft bremsen</strong>, <strong>nach hinten neigen = beschleunigen</strong>, in der Luft neigen für Tricks. Über die <strong>Bumps</strong> springst du hoch hinaus. Beim Fahren siehst du <strong>nur die Pausetaste</strong>, und gespielt wird im <strong>Hoch- oder Querformat</strong> – wie du willst. Neu: <strong>grüne Heilpunkte</strong> – jeden Baum oder Eisklotz, den du überfährst, gibt <strong>+1 Heilpunkt</strong> zurück (Start &amp; Maximum: 5), und jeder sauber gelandete Trick wirft einen <strong>goldenen Extra-Bonus</strong> als schwebenden Punkte-Text ab.</p>
+    <p class="lede">Jetzt mit <strong>echter Bergwelt</strong> – Felsgrate, verschneite Tannen und gewalzte Piste –, dazu <strong>Schneefall</strong>, <strong>Windgeräuschen</strong>, einem <strong>realistischeren Fahrer</strong> und <strong>5 Kamera-Perspektiven</strong> per 👁-Button (Verfolger, Nah, Helm-Kamera, Seite, Front). Der <strong>rechte Daumen</strong> lenkt und springt, der <strong>linke Daumen</strong> macht Flips, Spins und Grabs. Steuerung weiter per <strong>Handy-Neigung</strong>: links/rechts carven, <strong>nach vorn neigen = beschleunigen</strong>, <strong>nach hinten neigen = sanft bremsen</strong>, in der Luft neigen für Tricks. Über die <strong>Schneeschanzen</strong> springst du hoch hinaus. Beim Fahren siehst du <strong>nur die Pausetaste</strong>, und gespielt wird im <strong>Hoch- oder Querformat</strong> – wie du willst. Neu: <strong>grüne Heilpunkte</strong> – jeden Baum oder Eisklotz, den du überfährst, gibt <strong>+1 Heilpunkt</strong> zurück (Start &amp; Maximum: 5), und jeder sauber gelandete Trick wirft einen <strong>goldenen Extra-Bonus</strong> als schwebenden Punkte-Text ab.</p>
     <div class="chips">
       <span class="chip hot">🏔️ Echte Bergwelt</span>
       <span class="chip orange">❄️ Schneefall &amp; Wind</span>
@@ -400,7 +400,7 @@
       <span class="chip teal">🏁 Levels &amp; 4 Schwierigkeiten</span>
       <span class="chip orange">⭐ Trick-Bonus +50 %</span>
       <span class="chip">📱 Neigung steuert</span>
-      <span class="chip">⛰️ Bumps zum Springen</span>
+      <span class="chip">⛰️ 7 Arten Schneeschanzen</span>
       <span class="chip">↕ Hoch- & Querformat</span>
       <span class="chip hot">⛶ Auto-Fullscreen + Neigung</span>
       <span class="chip teal">⚙️ Einstellungen-Button</span>
@@ -412,8 +412,8 @@
       <h2>So spielst du – Neigen, zwei Daumen & Perspektiven</h2>
       <ol class="steps">
         <li><span class="num">1</span><div><b>Links / Rechts neigen = Carven</b><span>Gamma-Winkel deines Handys. Leicht neigen für sanfte Kurven, stark neigen für enge Carves. Der Fahrer lehnt sich sichtbar in die Kurve, Schnee spritzt auf.</span></div></li>
-        <li><span class="num">2</span><div><b>Bumps = Deine Sprungschanzen</b><span>Überall auf der Piste stehen jetzt Schneehügel (Bumps) mit zwei orangefarbenen Fahnen. Triffst du einen mit Tempo, wirst du in die Luft katapultiert – je schneller, desto höher. Ohne Bump geht Springen auch mit Button / Leertaste, aber Bumps geben Extra-Höhe und +10 Punkte.</span></div></li>
-        <li><span class="num">3</span><div><b>Vor / Zurück neigen = Tempo, Bremsen & Tricks</b><span>Auf dem Boden bremst du sanft, wenn du nach vorn neigst. Nach hinten neigen macht schneller. Sobald du fliegst, bestimmt der Neigungswinkel das Dreh-Tempo: leicht neigen dreht langsam, stark neigen schnell. Hältst du das Handy gerade, stoppt die Drehung und der Fahrer richtet sich zur Landung aus. Seitliches Neigen lenkt zugleich die Flugrichtung. Alternativ nimmst du den <strong>linken Daumen</strong>: seitlich wischen für Spins, hoch für Frontflip, runter für Backflip und halten für den Grab. Eine Landehilfe zieht die Drehung kurz vor dem Aufsetzen auf die volle Umdrehung, und das Flug-Badge zeigt dir den Fortschritt in Prozent.</span></div></li>
+        <li><span class="num">2</span><div><b>Sprungschanzen aus Schnee</b><span>Kicker, Table, Big Air, Hip, Schneewechte, Felsdrop und Geländewelle: Gebaute Schanzen erkennst du an der blauen Linie und den Fahnen, natürliche an den orangen Stangen. Drückst du genau an der Kante ab (Sprung oder kurzer Ruck am Handy), fliegst du höher und bekommst Extrapunkte.</span></div></li>
+        <li><span class="num">3</span><div><b>Vor / Zurück neigen = Tempo, Bremsen & Tricks</b><span>Auf dem Boden gibt nach vorn neigen Gas, nach hinten neigen bremst: leicht geneigt sanft, weit geneigt stark. Mit dem Daumen geht es genauso, nach oben schieben oder nach unten ziehen. Auch starke Kurven bremsen. Ein kurzer Ruck, bei dem du die Oberkante des Handys zu dir ziehst, lässt dich abspringen. Sobald du fliegst, bestimmt der Neigungswinkel das Dreh-Tempo: leicht neigen dreht langsam, stark neigen schnell. Hältst du das Handy gerade, stoppt die Drehung und der Fahrer richtet sich zur Landung aus. Seitliches Neigen lenkt zugleich die Flugrichtung. Alternativ nimmst du den <strong>linken Daumen</strong>: seitlich wischen für Spins, hoch für Frontflip, runter für Backflip und halten für den Grab. Eine Landehilfe zieht die Drehung kurz vor dem Aufsetzen auf die volle Umdrehung, und das Flug-Badge zeigt dir den Fortschritt in Prozent.</span></div></li>
         <li><span class="num">4</span><div><b>Fullscreen spielen – hoch oder quer</b><span>Mit dem Fullscreen-Button (oder „Losfahren“) füllt das Spiel den ganzen Bildschirm – ohne Browserleiste, wie eine echte App. Neu: Du kannst im <strong>Hoch- oder Querformat</strong> spielen und das Handy sogar während der Fahrt drehen – Spielfeld, Kamera und Neigungssteuerung passen sich automatisch an. Beim Drehen fährt der Fahrer kurz geradeaus, danach gilt deine neue Haltung als Mitte.</span></div></li>
         <li><span class="num">5</span><div><b>Perspektiven per Augen-Button 👁</b><span>Den Augen-Button findest du in der Pause. Jeder Tipp wechselt die Kamera wie in SSX oder Steep: <strong>Verfolger</strong> (klassisch von hinten), <strong>Nah dran</strong> (tief und dicht am Fahrer), <strong>Helm-Kamera</strong> (Ich-Perspektive – du siehst Board und Piste wie der Fahrer), <strong>Seite</strong> (fährt neben dir her, perfekt für Trick-Videos) und <strong>Front</strong> (Kamera fährt vor dir und filmt dich an). Am Desktop geht das auch mit <kbd>C</kbd>.</span></div></li>
         <li><span class="num">6</span><div><b>Pause und Einstellungen</b><span>Beim Fahren siehst du nur die Pausetaste unten in der Mitte. In der Pause findest du Einstellungen, Ton, Perspektive und Vollbild. Die Einstellungen schließen sich nach 3 Sekunden, außer du stellst gerade etwas ein. Die Trick-Hinweise links leuchten hell auf, sobald du in der Luft bist.</span></div></li>
@@ -426,8 +426,11 @@
         <div class="trick-card"><b>Spins: 180° bis 720°</b><span>In der Luft seitlich neigen oder die Tasten „Spin L / Spin R“ halten. Je mehr Umdrehungen, desto mehr Punkte – 540° und 720° sind die Königsdisziplin. Desktop: <kbd>Q</kbd> / <kbd>E</kbd>.</span><em>+50 bis +250 Punkte</em></div>
         <div class="trick-card"><b>Indy Grab</b><span>Taste „Grab“ in der Luft halten: Die hintere Hand greift an die Zehenkante des Boards. Auch als Bonus oben auf einen Spin oder Flip. Desktop: <kbd>G</kbd> halten.</span><em>+70 Punkte</em></div>
         <div class="trick-card"><b>Method Grab</b><span>Taste „Method“ halten (oder Grab + seitlich neigen): Vorderhand an die Fersenkante, Board wird hochgezogen, Rücken durchgebogen – der Style-Klassiker aus dem Snowboarden. Desktop: <kbd>G</kbd> + <kbd>←</kbd>/<kbd>→</kbd>.</span><em>+80 Punkte</em></div>
-        <div class="trick-card"><b>⚡ Energie und Herzen</b><span>Die Energie sinkt langsam. Bäume, Eisklötze, Rempler, verpasste Tore und unsaubere Landungen kosten extra. Tricks, Tore, Checks und alles Eingesammelte laden sie auf. Ist sie leer, verlierst du ein Herz, ist sie voll, startet der Adrenalin-Rausch.</span><em>Punkte ×2 im Rausch</em></div>
-        <div class="trick-card"><b>💥 Gegner wegchecken</b><span>Drängler fahren dir nach und rempeln dich an. Links tippen checkt sie weg, genau beim Ausrufezeichen gibt es Extrapunkte. Weggeschubste Fahrer reißen andere mit um. Desktop: <kbd>X</kbd>.</span><em>Konter +200 Punkte</em></div>
+        <div class="trick-card"><b>⚡ Energie und Herzen</b><span>Die Energie sinkt langsam. Stürze, Rempler, verpasste Tore und unsaubere Landungen kosten extra. Tricks, Tore, abgedrängte Gegner und alles Eingesammelte laden sie auf. Ist sie leer, verlierst du ein Herz, ist sie voll, startet der Adrenalin-Rausch.</span><em>Punkte ×2 im Rausch</em></div>
+        <div class="trick-card"><b>💥 Gegner abdrängen</b><span>Drängler fahren neben dich und drücken dich zur Seite. Lenk dagegen und schieb sie über den Pistenrand oder in einen Baum. Dann rutschen, drehen oder überschlagen sie sich oder fliegen ab. Drücken sie dich bis zum Rand, stürzt du selbst.</span><em>+100 Punkte, in Serie bis ×5</em></div>
+        <div class="trick-card"><b>⛷ Strecken wie in den Alpen</b><span>Carvingpiste, Waldabfahrt, Buckelpiste, Downhill, Panoramagrat, Snowpark, Schneerinne und Gletscher wechseln sich ab, mit Blick auf die Gipfel um Saas-Fee und am Mont Blanc. Je weiter du kommst, desto steiler, schneller und anspruchsvoller wird es.</span><em>Jedes Level: neues Outfit und Board</em></div>
+        <div class="trick-card"><b>💥 Überschlag</b><span>Unfertige Drehungen, mehrfaches hektisches Umkanten oder zu viel Vor- und Rücklage in den Buckeln werfen dich nach vorn oder hinten um. Baum und Fels ebenso, wenn du am Boden dagegen fährst.</span><em>Kostet Energie und Tempo</em></div>
+        <div class="trick-card"><b>🌲 Über Hindernisse</b><span>Spring über Bäume, Felsen und Eisklötze oder lande darauf. Das tut nicht weh und federt dich wieder hoch.</span><em>+20 bis +40 Punkte</em></div>
         <div class="trick-card"><b>♥ Rote Herzen</b><span>Sie schlagen sichtbar und sind selten. Kein anderes Item bringt so viele Punkte.</span><em>+250 Punkte</em></div>
         <div class="trick-card"><b>❄ Bunte Schneeflocken</b><span>Sie schweben über der Piste, oft im Bogen hinter einer Schanze. Du erwischst sie nur im Sprung. Blau 40, Grün 60, Violett 80, Pink 100.</span><em>+40 bis +100 Punkte</em></div>
         <div class="trick-card"><b>⛄ Schneemänner</b><span>Fahr sie um: Kugeln, Hut und Nase fliegen davon. Das kostet nichts und lädt Energie.</span><em>+75 Punkte</em></div>
@@ -445,7 +448,7 @@
           <p>Das Spiel liest <strong>gamma</strong> (links/rechts) und <strong>beta</strong> (vor/zurück) direkt aus dem Handy-Sensor – ganz ohne Kamera und ohne dass ein Bild das Gerät verlässt. Auf iOS fragt Safari einmal um Erlaubnis, auf Android läuft es meist direkt.</p>
           <ul>
             <li><strong>Kalibrieren:</strong> Handy so halten, wie du spielen willst, dann „Kalibrieren“ tippen – diese Haltung wird zur Mitte.</li>
-            <li><strong>Auf dem Boden:</strong> Nach vorn neigen bremst sanft, nach hinten neigen beschleunigt. Bei hohem Tempo weitet sich das Blickfeld.</li>
+            <li><strong>Auf dem Boden:</strong> Nach vorn neigen oder Daumen nach oben gibt Gas, nach hinten neigen oder Daumen nach unten bremst, je weiter, desto stärker. Starke Kurven bremsen auch. Ein kurzer Ruck nach hinten springt ab, auf der Schanze gibt er Extrahöhe. Bei hohem Tempo weitet sich das Blickfeld.</li>
             <li><strong>In der Luft:</strong> Der Neigungswinkel bestimmt das Dreh-Tempo, gerade halten stoppt die Drehung. Eine Landehilfe richtet den Fahrer vor dem Aufsetzen aus. Die Sensorwerte werden geglättet (Totzone + Filter), damit nichts zittert.</li>
           </ul>
         </div>
@@ -459,7 +462,7 @@
             <li><kbd>C</kbd> – Kamera-Perspektive wechseln (wie der 👁-Button)</li>
             <li><kbd>M</kbd> – Ton an/aus (wie der 🔊-Button)</li>
             <li><kbd>Leertaste</kbd> – springen, <kbd>P</kbd> oder <kbd>Esc</kbd> – Pause, <kbd>F</kbd> – Fullscreen</li>
-            <li><strong>Wischen auf dem Handy:</strong> seitlich lenkt, hoch springt ab. In der Luft macht hoch einen Frontflip, runter einen Backflip und seitlich einen Spin. Finger ruhig halten: links Indy Grab, rechts Method Grab</li>
+            <li><strong>Wischen auf dem Handy:</strong> seitlich lenkt, langsam nach oben schieben gibt Gas, nach unten ziehen bremst, schnell hochwischen springt ab. In der Luft macht hoch einen Frontflip, runter einen Backflip und seitlich einen Spin. Finger ruhig halten: links Indy Grab, rechts Method Grab</li>
             <li>Maus über der Piste bewegen geht ebenfalls</li>
           </ul>
         </div>
@@ -504,7 +507,8 @@ window.addEventListener('deviceorientation', e =&gt; {
 
 <script src="pwa.js"></script>
 <script src="daumen.js?v=2"></script>
-<script src="action.js?v=2"></script>
+<script src="action.js?v=3"></script>
+<script src="piste.js?v=1"></script>
 <script>
 (function(){
 "use strict";
@@ -607,7 +611,7 @@ updateFsStatus();
 
 // State
 var TRACK=11;
-var state={ mode:'idle', level:1, lvScore:0, lvGates:0, lvTricks:0, bumpJump:false, missed:0, landT:0, gateX:0, gateT:0, score:0, dist:0, lives:5, maxLives:5, bonusPts:0, tricks:0, speed:0, baseSpeed:14, time:0, playerX:0, velX:0, playerY:0, velY:0, airborne:false, invuln:0, spawnT:0.5, rotX:0, rotY:0, trickRotX:0, trickRotY:0, trickVelX:0, trickVelY:0, grabTime:0, grabKind:'', camMode:0, baseFov:62, carve:0, airT:0, grabHold:'' };
+var state={ mode:'idle', level:1, lvScore:0, lvGates:0, lvTricks:0, bumpJump:false, missed:0, landT:0, gateX:0, gateT:0, score:0, dist:0, lives:5, maxLives:5, bonusPts:0, tricks:0, speed:0, baseSpeed:14, time:0, playerX:0, velX:0, playerY:0, velY:0, airborne:false, invuln:0, spawnT:0.5, rotX:0, rotY:0, trickRotX:0, trickRotY:0, trickVelX:0, trickVelY:0, grabTime:0, grabKind:'', camMode:0, baseFov:62, carve:0, airT:0, grabHold:'', gy:0, gw:0, hoch:0, fall:null, wack:0, kipp:0, pop:0 };
 var keys={left:false,right:false,up:false,down:false,grab:false};
 // Eigene Trick-Tasten (Touch-Pad & Tastatur Q/E): wirken nur in der Luft
 var padInput={ spin:0, flip:0, grab:'' };
@@ -625,22 +629,39 @@ function currentSteer(){
   if(tilt.active && tilt.seen) return tilt.steerX;
   return pointerSteer!==null ? pointerSteer : 0;
 }
-function currentFB(){
-  if(keys.down||keys.up) return (keys.down?1:0)-(keys.up?1:0); // + = nach vorn: am Boden sanft bremsen, in der Luft Frontflip
+// Gas und Bremse stufenlos: +1 = Vollgas (Daumen ganz oben, Handy weit nach vorn), -1 = Vollbremsung
+var GAS={ winkel:20, tot:.1, totDaumen:.125 }; // gleiche Werte wie Tuk-Tuk: Neigung 2 bis 20 Grad, Daumen 9 bis 72 px
+function totzone(v,z){ var a=Math.abs(v); return a<z?0:Math.min(1,(a-z)/(1-z))*(v<0?-1:1); }
+function daumenWeg(){ return clamp(shell.clientWidth*0.16,50,110); }
+function gasWeg(){ return 72*clamp(Math.min(shell.clientWidth,shell.clientHeight)/390,.82,1.25); }
+function currentTempo(){ // Tastatur: ↑ Gas, ↓ Bremse. Daumen vor Neigung
+  if(keys.down||keys.up) return (keys.up?1:0)-(keys.down?1:0);
+  if(drag.gas) return drag.gas;
+  if(tilt.sperre&&performance.now()<tilt.sperre) return 0;
+  return tilt.active && tilt.seen ? totzone(tilt.fb,GAS.tot) : 0;
+}
+function tastenFB(){ return keys.halt?0:(keys.down?1:0)-(keys.up?1:0); }
+function currentFB(){ // nur in der Luft: + = nach vorn, Frontflip
+  if(keys.down||keys.up) return tastenFB();
+  if(tilt.sperre&&performance.now()<tilt.sperre) return 0;
+  if(tilt.halt){ if(Math.abs(tilt.fb-tilt.halt)<.35) return 0; tilt.halt=0; }
   return tilt.active && tilt.seen ? tilt.fb : 0;
 }
+// Wer mit Gas oder Bremse abhebt, löst damit noch keinen Flip aus: erst eine neue Bewegung in der Luft zählt
+function gasHalt(){ keys.halt=keys.up||keys.down; tilt.halt=!tilt.sperre&&Math.abs(tilt.fb)>GAS.tot?tilt.fb:0; }
 // Luft-Eingaben: Neigung/Tastatur + eigene Trick-Tasten zusammenführen
 // Eine gedrückte Trick-Taste oder ein gewischter Trick gilt allein, Neigung und Fingerposition mischen sich nicht ein
 function trickHeld(){ return !!(padInput.spin||padInput.flip||padInput.grab||swTrick.axis); }
 function currentAirSteer(){ if(swTrick.axis) return swTrick.axis==='spin'?swTrick.dir:0; if(trickHeld()) return padInput.spin; if(airManual) return (keys.right?1:0)-(keys.left?1:0); return Math.abs(drag.steer)>0.04?0:clamp(currentSteer(),-1,1); }
-function currentAirFB(){ if(swTrick.axis) return swTrick.axis==='flip'?swTrick.dir:0; return trickHeld()?padInput.flip:airManual?(keys.down?1:0)-(keys.up?1:0):clamp(currentFB(),-1,1); }
+function currentAirFB(){ if(swTrick.axis) return swTrick.axis==='flip'?swTrick.dir:0; return trickHeld()?padInput.flip:airManual?tastenFB():clamp(currentFB(),-1,1); }
 
 // Wischsteuerung: am Boden lenkt der Finger, hoch = Absprung, in der Luft wählt die Wischrichtung den Trick
-var drag={ id:null, x:0, y:0, t:0, still:0, steer:0, used:false, menu:false, grab:false }, swTrick={ axis:'', dir:0, goal:0, btn:null }, swQueue={ k:'', t:0 }, airManual=false; // airManual: In diesem Sprung zählen Tasten und Wischen, Neigung lenkt nur noch die Flugrichtung
+var drag={ id:null, x:0, y:0, t:0, still:0, steer:0, gas:0, gy:0, merk:0, alt:false, used:false, menu:false, grab:false }, swTrick={ axis:'', dir:0, goal:0, btn:null }, swQueue={ k:'', t:0 }, airManual=false; // airManual: In diesem Sprung zählen Tasten und Wischen, Neigung lenkt nur noch die Flugrichtung
 var SW={ up:['flip',1,'tpFront'], down:['flip',-1,'tpBack'], left:['spin',-1,'tpSpinL'], right:['spin',1,'tpSpinR'] };
 function endSwipeTrick(){ if(swTrick.btn) swTrick.btn.classList.remove('on'); swTrick.axis=''; swTrick.btn=null; }
 function dragGrab(on){ if(drag.grab===on) return; drag.grab=on; if(!on){ padInput.grab=''; ['tpGrab','tpGrab2'].forEach(function(i){ document.getElementById(i).classList.remove('on'); }); } }
-function airLeft(){ return (state.velY+Math.sqrt(Math.max(0,state.velY*state.velY+42*state.playerY)))/21; }
+function airLeft(){ // Zeit bis zur Landung
+  return (state.velY+Math.sqrt(Math.max(0,state.velY*state.velY+42*state.playerY)))/21; }
 function swipeTrick(k){
   var d=SW[k], full=Math.PI*2, rot=d[0]==='flip'?state.trickRotX:-state.trickRotY, base=Math.round(rot/full)*full, goal, left=airLeft();
   if(swTrick.axis===d[0]&&swTrick.dir===d[1]) base=swTrick.goal; // gleiche Richtung noch einmal = eine Drehung mehr
@@ -654,47 +675,55 @@ function swipeTrick(k){
 function updateSwipe(dt){ dmTick();
   var now=performance.now();
   if(drag.id===null&&drag.steer){ drag.steer*=Math.max(0,1-dt*5); if(Math.abs(drag.steer)<0.05) drag.steer=0; } // kurzer Wisch klingt weich aus
+  dragGas(now);
   airManual=state.airborne&&(airManual||trickHeld());
   if(!state.airborne){ endSwipeTrick(); dragGrab(false); return; }
   if(swQueue.k){ if(state.time<swQueue.t) swipeTrick(swQueue.k); swQueue.k=''; }
   if(swTrick.axis){ var rot=swTrick.axis==='flip'?state.trickRotX:-state.trickRotY; if((swTrick.goal-rot)*swTrick.dir<0.85) endSwipeTrick(); }
-  if(drag.id!==null&&drag.air&&!drag.grab&&now-drag.still>220){ var m=drag.x>shell.clientWidth/2; dragGrab(true); padInput.grab=m?'METHOD':'INDY'; document.getElementById(m?'tpGrab2':'tpGrab').classList.add('on'); }
+  if(drag.id!==null&&drag.air&&!drag.grab&&now-drag.still>220&&!(drag.alt&&tilt.active&&tilt.seen)){ var m=drag.x>shell.clientWidth/2; dragGrab(true); padInput.grab=m?'METHOD':'INDY'; document.getElementById(m?'tpGrab2':'tpGrab').classList.add('on'); }
 }
-function rampNear(sec){ return obstacles.some(function(o){ var d=6-o.mesh.position.z; return o.type==='bump'&&d>-1&&d<state.speed*sec&&Math.abs(o.x-state.playerX)<2.8; }); }
+function dragGas(now){ // je weiter der Daumen oben, desto mehr Gas, je weiter unten, desto stärker die Bremse
+  if(drag.id===null){ drag.gas=0; return; }
+  var g=gasWeg();
+  if(state.airborne){ if(!drag.air){ drag.air=drag.alt=true; drag.merk=clamp(drag.y-drag.gy,-g,g); drag.sx=drag.x; drag.sy=drag.y; drag.still=now; if(now-drag.t>450) drag.used=false; drag.t=now; drag.steer=0; } drag.gas=0; return; } // Absprung: ab hier zählt der Finger für Tricks
+  if(drag.air){ drag.air=drag.alt=false; drag.used=true; drag.sx=drag.x; drag.gy=drag.y-drag.merk; drag.merk=0; } // nach der Landung geht es mit demselben Gas weiter
+  var dy=drag.y-drag.gy; if(dy>g) drag.gy=drag.y-g; else if(dy<-g) drag.gy=drag.y+g;
+  drag.gas=drag.menu?0:-totzone(clamp(dy/g,-1,1),GAS.totDaumen);
+}
+function rampNear(sec){ return !!(KUR&&KUR.rampe(state.playerX,state.speed*sec)); }
 function dragStart(e){
   if(e.pointerType==='mouse'||state.mode!=='playing'||drag.id!==null||!DM.rechts(e)||e.target.closest('button,a,input,.overlay,.settings-panel')) return; // linker Daumen: siehe daumen.js
   var r=shell.getBoundingClientRect(), now=performance.now();
-  drag.id=e.pointerId; drag.x=drag.sx=e.clientX-r.left; drag.y=drag.sy=e.clientY-r.top; drag.t=drag.still=now; drag.used=false; drag.steer=0; drag.air=state.airborne; drag.menu=inMenuZone(e.clientY);
+  drag.id=e.pointerId; drag.x=drag.sx=e.clientX-r.left; drag.y=drag.sy=e.clientY-r.top; drag.gy=drag.y; drag.t=drag.still=now; drag.used=drag.alt=false; drag.steer=drag.gas=drag.merk=0; drag.air=state.airborne; drag.menu=inMenuZone(e.clientY);
 }
 function dragMove(e){
   if(e.pointerId!==drag.id) return;
-  var r=shell.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top, now=performance.now(), range=clamp(r.width*0.16,50,110);
+  var r=shell.getBoundingClientRect(), x=e.clientX-r.left, y=e.clientY-r.top, now=performance.now(), range=daumenWeg();
   if(Math.abs(x-drag.x)+Math.abs(y-drag.y)>5) drag.still=now; drag.x=x; drag.y=y;
-  if(state.airborne&&!drag.air){ drag.air=true; drag.sx=x; drag.sy=y; drag.t=now; drag.steer=0; } // Absprung: ab hier zählt der Finger für Tricks
+  if(state.airborne!==drag.air) dragGas(now);
   var dx=x-drag.sx, dy=y-drag.sy, vert=Math.abs(dy)>Math.abs(dx), dir=vert?(dy<0?'up':'down'):(dx<0?'left':'right');
   if(drag.air){ if(state.airborne&&!drag.used&&Math.max(Math.abs(dx),Math.abs(dy))>32){ drag.used=true; swipeTrick(dir); } return; }
-  if(!drag.used&&!drag.menu&&vert&&Math.abs(dy)>42&&now-drag.t<450){
+  if(!drag.used&&!drag.menu&&vert&&Math.abs(dy)>42&&now-drag.t<260){ // nur ein schneller Wisch springt, langsames Schieben gibt Gas
     drag.used=true; drag.steer=0;
     if(rampNear(0.6)){ swQueue.k=dir; swQueue.t=state.time+0.9; } else if(dir==='up') doJump(false);
     return;
   }
   if(!vert&&Math.abs(dx)>60&&now-drag.t<200&&rampNear(0.3)){ swQueue.k=dir; swQueue.t=state.time+0.6; }
-  if(drag.used||(vert&&Math.abs(dy)>14)) return;
   if(dx>range) drag.sx=x-range; else if(dx<-range) drag.sx=x+range; // Anker wandert mit, Gegenlenken wirkt sofort
-  drag.steer=Math.abs(dx)<8?0:clamp(dx/range,-1,1);
+  var rand=5+Math.min(range,Math.abs(y-drag.gy))*.2; drag.steer=totzone(clamp(dx/range,-1,1),rand/range); // beim Gasgeben verrutscht der Daumen leicht zur Seite
 }
-function dragEnd(e){ if(e.pointerId!==drag.id) return; drag.id=null; dragGrab(false); }
-function resetSwipe(){ DM.reset(); drag.id=null; drag.steer=0; swQueue.k=''; endSwipeTrick(); dragGrab(false); }
+function dragEnd(e){ if(e.pointerId!==drag.id) return; drag.id=null; drag.gas=0; dragGrab(false); }
+function resetSwipe(){ DM.reset(); drag.id=null; drag.steer=drag.gas=0; keys.halt=false; tilt.halt=0; swQueue.k=''; endSwipeTrick(); dragGrab(false); }
 
 // Linker Daumen nur für Tricks: halten = Grab, wischen = Drehung, kurz vor der Rampe vorgewählt. Rechter Daumen und Neigung bleiben wie oben.
 var dmL=null, dmLeise=false, dmGrab=false;
-// Am Boden gehört er dem Checken, dem Sprung und dem Schub.
-function dmTrick(k){ if(state.airborne){ swipeTrick(k); return; } var s=k==='left'?-1:1, nah=ACT.gang&&ACT.gang.nah();
-  if(rampNear(0.6)&&!nah){ swQueue.k=k; swQueue.t=state.time+0.9; } else if(k==='up') doJump(false); else if(k==='down') schub(); else if(ACT.gang) ACT.gang.check(s); }
+// Am Boden gehört er dem Sprung, dem Trick aus dem Stand und dem Schub.
+function dmTrick(k){ if(state.airborne){ swipeTrick(k); return; } if(k==='down'&&!rampNear(0.6)){ schub(); return; }
+  swQueue.k=k; swQueue.t=state.time+0.9; if(!rampNear(0.6)) doJump(false); } // vor der Schanze vorgewählt, sonst springt er gleich mit dem Trick ab
 function schub(){ if(state.mode!=='playing'||state.airborne||state.boost>0) return; if(ACT.e<14&&!(ACT.rausch>0)){ showTrick('ZU WENIG ENERGIE'); beep(200,.08,'square',.03); return; } if(!(ACT.rausch>0)) ACT.e-=8; state.boost=1.5; ACT.stoss(.8); emitSpray(state.playerX,.1,7,50,1.6,3,0,1.5); whump(.7,1800,.5); beep(240,.3,'sawtooth',.03); }
-var DM=Daumen({shell:shell,eigen:true,playing:function(){ return state.mode==='playing'; },pad:{u:true,d:true,l:true,r:true},onPad:function(){},
-  act:{tap:{ic:'✊',t:'Check',on:function(){ if(state.airborne){ dmGrab=true; padInput.grab='INDY'; } else if(ACT.gang) ACT.gang.check(0); },off:function(){ if(dmGrab){ dmGrab=false; padInput.grab=''; } }},l:{ic:'⟲',t:'Spin',on:function(){ dmTrick('left'); }},r:{ic:'⟳',t:'Spin',on:function(){ dmTrick('right'); }},u:{ic:'↪',t:'Frontflip',on:function(){ dmTrick('up'); }},d:{ic:'↩',t:'Backflip',on:function(){ dmTrick('down'); }}}});
-function dmTick(){ if(state.mode!=='playing') return; var L=!!state.airborne; if(L!==dmL){ dmL=L; if(!L&&dmGrab){ dmGrab=false; padInput.grab=''; } var B=L?[['tap','✊','Grab'],['l','⟲','Spin'],['r','⟳','Spin'],['u','↪','Frontflip'],['d','↩','Backflip']]:[['tap','💥','Check'],['l','«','Rempeln'],['r','»','Rempeln'],['u','⤒','Sprung'],['d','⇓','Schub']]; B.forEach(function(q){ DM.set(q[0],q[1],q[2]); }); } if(!dmLeise&&DM.used()>14){ dmLeise=true; DM.quiet(true); } }
+var DM=Daumen({shell:shell,eigen:true,playing:function(){ return state.mode==='playing'; },pad:{u:'Gas',d:'Bremse',l:true,r:true},onPad:function(){},
+  act:{tap:{ic:'⤒',t:'Sprung',on:function(){ if(state.airborne){ dmGrab=true; padInput.grab='INDY'; } else doJump(false); },off:function(){ if(dmGrab){ dmGrab=false; padInput.grab=''; } }},l:{ic:'⟲',t:'Spin',on:function(){ dmTrick('left'); }},r:{ic:'⟳',t:'Spin',on:function(){ dmTrick('right'); }},u:{ic:'↪',t:'Frontflip',on:function(){ dmTrick('up'); }},d:{ic:'↩',t:'Backflip',on:function(){ dmTrick('down'); }}}});
+function dmTick(){ if(state.mode!=='playing') return; var L=!!state.airborne; if(L!==dmL){ dmL=L; if(!L&&dmGrab){ dmGrab=false; padInput.grab=''; } var B=L?[['tap','✊','Grab'],['l','⟲','Spin'],['r','⟳','Spin'],['u','↪','Frontflip'],['d','↩','Backflip']]:[['tap','⤒','Sprung'],['l','⟲','Spin'],['r','⟳','Spin'],['u','↪','Frontflip'],['d','⇓','Schub']]; B.forEach(function(q){ DM.set(q[0],q[1],q[2]); }); } if(!dmLeise&&DM.used()>14){ dmLeise=true; DM.quiet(true); } }
 function zeigHand(){ document.getElementById('setHand').textContent='Lenken: '+(DM.swap()?'linker':'rechter')+' Daumen'; }
 document.getElementById('setHand').addEventListener('click',function(e){ e.stopPropagation(); DM.swap(!DM.swap()); zeigHand(); }); zeigHand();
 
@@ -705,16 +734,15 @@ function currentGrab(){
 }
 
 // THREE setup
-var scene, camera, renderer, player, riderGroup, groundSegs=[], obstacles=[];
+var scene, camera, renderer, player, riderGroup, KUR=null, himmel=null, obstacles=[];
 var riderParts={ headG:null };
 var camPos=null, camLook=null, shake=0;
 var clockLast=performance.now();
 var REDUCED=!!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 var MOBILE=!!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
-var SEG_LEN=30, SEG_N=9, LOOP=SEG_LEN*SEG_N;
 var SUN_DIR=null, HAZE=0xcfe0ee, envTex=null;
 // Gemeinsame Werte: Zeit und Wind steuern Flocken, Bäume, Schneefahnen und Ton zugleich
-var U={ time:{value:0}, wind:{value:0.4}, sway:{value:0}, cloud:{value:0}, night:{value:0}, snow:{value:1} }; if(typeof THREE!=='undefined') ['haze','mid','top','glow','amb','sunC','tint'].forEach(function(k){ U[k]={value:new THREE.Color(1,1,1)}; });
+var U={ time:{value:0}, wind:{value:0.4}, sway:{value:0}, cloud:{value:0}, night:{value:0}, snow:{value:1}, berg:{value:0} }; if(typeof THREE!=='undefined') ['haze','mid','top','glow','amb','sunC','tint'].forEach(function(k){ U[k]={value:new THREE.Color(1,1,1)}; });
 var wind={ t:Math.random()*60, g:0.4 };
 function updateWind(dt){
   wind.t+=dt; var t=wind.t;
@@ -755,7 +783,7 @@ function snowMaterial(groomed){
   bump.wrapS=bump.wrapT=THREE.RepeatWrapping; bump.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
   var tint=new THREE.CanvasTexture(tileCanvas(256,function(u,v){ return 0.93+0.07*(tnoise(u,v,4)*0.6+tnoise(u,v,31)*0.4); }));
   tint.wrapS=tint.wrapT=THREE.RepeatWrapping; tint.encoding=THREE.sRGBEncoding;
-  var m=new THREE.MeshStandardMaterial({color:lin(0xf3f7fc), map:tint, bumpMap:bump, bumpScale:groomed?0.045:0.10, roughness:0.82, metalness:0});
+  var m=new THREE.MeshStandardMaterial({color:lin(0xf3f7fc), map:tint, bumpMap:bump, bumpScale:groomed?0.045:0.10, roughness:0.82, metalness:0, vertexColors:true});
   m.onBeforeCompile=function(s){ // glitzernde Eiskristalle in der Sonne
     s.fragmentShader=s.fragmentShader.replace('void main() {', GLSL_NOISE+'\nvoid main() {').replace('#include <tonemapping_fragment>',
       '{ float dS=length(vViewPosition); vec2 cS=floor(vUv*260.0); float hS=hash(cS+0.5); vec3 vS=normalize(vViewPosition);'+
@@ -764,26 +792,9 @@ function snowMaterial(groomed){
   };
   return m;
 }
-// Hangprofil neben der Piste, periodisch über alle Segmente
-function bankH(x,z){
-  var a=Math.abs(x)-(TRACK+1.0); if(a<=0) return -0.02;
-  var P=Math.PI*2/LOOP, s=x>0?0:2.4;
-  var n=Math.sin(z*P*7+x*0.16+s)*0.5+Math.sin(z*P*13-x*0.27+s*2)*0.3+Math.sin(z*P*29+x*0.55)*0.12;
-  return -0.02+0.45*sstep(0,1.6,a)+a*0.13*sstep(1,14,a)+(n+0.25)*1.5*sstep(1.5,12,a);
-}
-function bankGeo(side, zBase){
-  var cols=[0,0.6,1.2,1.9,2.8,4,5.5,7.5,10,13,17,22,28,36,46,58,72,90], rows=18, pos=[],nor=[],uv=[],idx=[];
-  for(var j=0;j<=rows;j++){ var z=-SEG_LEN/2+j*SEG_LEN/rows;
-    for(var i=0;i<cols.length;i++){ var x=side*(TRACK+0.9+cols[i]), e=0.3, zw=z+zBase;
-      pos.push(x,bankH(x,zw),z); uv.push(x/6,z/6);
-      var nx=bankH(x-e,zw)-bankH(x+e,zw), nz=bankH(x,zw-e)-bankH(x,zw+e), l=Math.sqrt(nx*nx+nz*nz+4*e*e); nor.push(nx/l,2*e/l,nz/l);
-      if(i&&j){ var a=(j-1)*cols.length+i-1,b=a+1,c=a+cols.length,d=c+1; if(side>0) idx.push(a,c,b,b,c,d); else idx.push(a,b,c,b,d,c); } } }
-  var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2)); g.setIndex(idx); return g;
-}
-
 // ---------- Himmel ----------
 function makeSky(){
-  return new THREE.Mesh(new THREE.SphereGeometry(520,32,20), new THREE.ShaderMaterial({ side:THREE.BackSide, depthWrite:false, fog:false,
+  return new THREE.Mesh(new THREE.SphereGeometry(900,32,20), new THREE.ShaderMaterial({ side:THREE.BackSide, depthWrite:false, fog:false,
     uniforms:{ sun:{value:SUN_DIR}, haze:U.haze, mid:U.mid, top:U.top, glow:U.glow, cloud:U.cloud, night:U.night, time:U.time },
     vertexShader:'varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
     fragmentShader:'uniform vec3 sun; uniform vec3 haze; uniform vec3 mid; uniform vec3 top; uniform vec3 glow; uniform float cloud; uniform float night; uniform float time; varying vec3 vP;'+GLSL_NOISE+
@@ -800,28 +811,41 @@ function makeSky(){
 
 // ---------- Berge: zusammenhängendes Hochgebirge aus Grat-Rauschen ----------
 function ridged(x,z){ var a=1,f=0.0125,s=0,w=1; for(var i=0;i<5;i++){ var n=1-Math.abs(2*vnoise(x*f+i*17.3,z*f+i*9.1)-1); n*=n; s+=n*a*w; w=clamp(n*1.6,0,1); a*=0.5; f*=2.1; } return s/1.6; }
-function mountainH(x,z){
-  var r=Math.sqrt(x*x+z*z), side=sstep(44,135,Math.abs(x)), end=sstep(225,330,r), env=Math.max(side*0.62,end);
-  return -9+env*(12+ridged(x,z)*(105+30*sstep(200,400,r)));
+// Zwei echte Vorbilder. az: Grad neben der Fahrtrichtung, dahinter Entfernung, Höhe, Breite und Form (d = Firndom, s = Felsspitze, n = Granitnadel)
+var MASSIV=[
+  [[-52,430,112,125,'d'],[-29,455,128,140,'d'],[-9,440,158,104,'s'],[8,445,176,112,'s'],[25,425,140,82,'s'],[38,440,146,86,'s'],[62,430,100,120,'d'],[-84,430,108,100,'s'],[100,430,120,110,'s'],[145,440,110,120,'d'],[-135,440,120,110,'s']],   // Saas-Fee: Allalinhorn, Alphubel, Täschhorn, Dom, Lenzspitze, Nadelhorn
+  [[33,440,120,100,'s'],[19,455,138,120,'d'],[2,455,182,150,'d'],[-14,440,150,92,'s'],[-27,430,128,88,'d'],[-41,390,112,34,'n'],[-47,385,92,24,'n'],[-53,385,99,26,'n'],[-59,385,86,22,'n'],[-66,390,95,28,'n'],[-92,420,138,70,'s'],[-101,410,120,30,'n'],[60,430,100,110,'s'],[110,440,120,120,'s'],[165,440,110,130,'d']] // Mont Blanc: Bionnassay, Dôme du Goûter, Mont Blanc, Maudit, Tacul, Aiguille du Midi, Nadeln von Chamonix, Verte, Drus
+];
+function mountainH(k,x,z){
+  var r=Math.sqrt(x*x+z*z), env=sstep(150,390,r)*(1-0.35*sstep(500,640,r)), vx=(vnoise(x*.016+30,z*.016+30)-.5)*70+(vnoise(x*.05+9,z*.05+70)-.5)*20, vz=(vnoise(x*.016+80,z*.016+10)-.5)*70+(vnoise(x*.05+50,z*.05+20)-.5)*20; // verzerrt die Grate, damit nichts wie ein Kegel aussieht
+  var n=ridged(x*.55+vx*.3+200,z*.55+vz*.3+200), n2=ridged(x*1.5+vx*.5+500,z*1.5+vz*.5+300), top=0, sum=0;
+  MASSIV[k].forEach(function(m,i){ var a=m[0]*Math.PI/180, dx=(x+vx*.55)*Math.cos(a)+(z+vz*.55)*Math.sin(a), dy=((x+vx*.55)*Math.sin(a)-(z+vz*.55)*Math.cos(a)-m[1])*.75, w=m[3]*(m[4]==='n'?1.95:1.55), d=Math.sqrt(dx*dx+dy*dy)/w, f; if(d>3||(x*Math.sin(a)-z*Math.cos(a))<0) return;
+    var ph=Math.atan2(dy,dx), q=d*(1+.26*Math.cos(ph*3+i*1.9)+.12*Math.cos(ph*5+i)); // drei bis vier Grate laufen zum Gipfel
+    if(m[4]==='d') f=Math.exp(-q*q*.95); else if(m[4]==='s') f=Math.exp(-1.25*(Math.sqrt(q*q+.004)-.063)); else f=Math.exp(-2.1*Math.pow(q,1.25));
+    f*=(m[2]*.60+125); top=Math.max(top,f); sum+=f; });
+  var mas=top+.10*(sum-top), grund=env*(66+n*72);
+  return -125+Math.max(grund,mas*(.86+.14*sstep(170,330,r))*sstep(150,300,r))+env*(n2-.42)*(46-16*sstep(170,300,mas))+env*(n-.4)*26*(1-sstep(200,300,mas));
 }
 function makeMountains(){
-  var A=MOBILE?300:420, R=46, pos=[], idx=[];
-  for(var j=0;j<=R;j++){ var r=58+Math.pow(j/R,1.15)*385; for(var i=0;i<A;i++){ var a=i/A*Math.PI*2, x=Math.cos(a)*r, z=Math.sin(a)*r; pos.push(x,mountainH(x,z),z);
-    if(j){ var i2=(i+1)%A, p=(j-1)*A+i,q=(j-1)*A+i2,s=j*A+i,t=j*A+i2; idx.push(p,q,s,q,t,s); } } }
-  var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals();
+  var A=MOBILE?420:640, R=MOBILE?52:64, geo=[0,1].map(function(k){ var pos=[], idx=[];
+    for(var j=0;j<=R;j++){ var r=150+Math.pow(j/R,1.0)*440; for(var i=0;i<A;i++){ var a=i/A*Math.PI*2, x=Math.cos(a)*r, z=Math.sin(a)*r; pos.push(x,mountainH(k,x,z),z);
+      if(j){ var i2=(i+1)%A, p=(j-1)*A+i,q=(j-1)*A+i2,s=j*A+i,t=j*A+i2; idx.push(p,q,s,q,t,s); } } }
+    var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); g.setIndex(idx); g.computeVertexNormals(); return g; }), g=geo[0];
+  g.setAttribute('position2',geo[1].attributes.position); g.setAttribute('normal2',geo[1].attributes.normal); g.boundingSphere=new THREE.Sphere(new THREE.Vector3(),800);
   return new THREE.Mesh(g,new THREE.ShaderMaterial({ side:THREE.DoubleSide,
-    uniforms:{ sun:{value:SUN_DIR}, haze:U.haze, amb:U.amb, sunC:U.sunC, night:U.night },
-    vertexShader:'varying vec3 vP; varying vec3 vN; varying float vD; void main(){ vP=position; vN=normal; vec4 m=modelViewMatrix*vec4(position,1.0); vD=length(m.xyz); gl_Position=projectionMatrix*m; }',
+    uniforms:{ sun:{value:SUN_DIR}, haze:U.haze, amb:U.amb, sunC:U.sunC, night:U.night, berg:U.berg },
+    vertexShader:'attribute vec3 position2; attribute vec3 normal2; uniform float berg; varying vec3 vP; varying vec3 vN; varying float vD; void main(){ vP=mix(position,position2,berg); vN=mix(normal,normal2,berg); vec4 m=modelViewMatrix*vec4(vP,1.0); vD=length(m.xyz); gl_Position=projectionMatrix*m; }',
     fragmentShader:'uniform vec3 sun; uniform vec3 haze; uniform vec3 amb; uniform vec3 sunC; varying vec3 vP; varying vec3 vN; varying float vD;'+GLSL_NOISE+
-      'float bh(vec2 p){ return vn(p*0.16)*0.6+vn(p*0.41+5.0)*0.28+vn(p*0.95+2.0)*0.12; }'+
-      'void main(){ vec3 N=normalize(vN); if(N.y<0.0) N=-N; vec2 p=vP.xz+vP.y*vec2(0.35,0.21); float e=0.7, b=bh(p);'+
-      'vec3 n=normalize(N+vec3(b-bh(p+vec2(e,0.0)),0.0,b-bh(p+vec2(0.0,e)))*2.6);'+
-      'float strata=vn(vec2(p.x*0.12,vP.y*0.55+b*3.0));'+
-      'float snow=smoothstep(0.50,0.66,n.y+(b-0.5)*0.42+vP.y*0.0011);'+
-      'vec3 rock=mix(vec3(0.075,0.085,0.105),vec3(0.23,0.225,0.23),strata*0.7+b*0.3); vec3 alb=mix(rock,vec3(0.86,0.90,0.96),snow);'+
-      'float l=max(dot(n,sun),0.0); vec3 c=alb*(amb*(0.65+0.35*n.y)+sunC*l);'+
-      'c=pow(c/(c*0.22+0.86),vec3(0.4545)); float f=1.0-exp(-max(vD-45.0,0.0)*0.0025); f=max(f,(1.0-smoothstep(-6.0,26.0,vP.y))*0.75);'+
-      'gl_FragColor=vec4(mix(c,haze,clamp(f,0.0,0.94)),1.0); }' }));
+      'float bh(vec2 p){ return vn(p*0.10)*0.55+vn(p*0.27+5.0)*0.28+vn(p*0.70+2.0)*0.17; }'+
+      'void main(){ vec3 N=normalize(vN); if(N.y<0.0) N=-N; float az=atan(vP.x,-vP.z), ra=length(vP.xz); vec2 p=vec2(az*430.0,vP.y*1.05+ra*0.55); float e=0.9, b=bh(p); vec3 tq=vec3(cos(az),0.0,sin(az)), th=normalize(vec3(sin(az)*0.6,1.0,-cos(az)*0.6));'+
+      'vec3 n=normalize(N+(tq*(b-bh(p+vec2(e,0.0)))+th*(b-bh(p+vec2(0.0,e))))*2.3);'+
+      'float strata=vn(vec2(p.x*0.10,vP.y*0.42+b*3.0));'+
+      'float snow=smoothstep(0.27,0.50,n.y+(vn(p*0.045+11.0)-0.5)*0.42+(b-0.5)*0.30+(vP.y-20.0)*0.0011);'+
+      'vec3 rock=mix(vec3(0.080,0.085,0.10),vec3(0.27,0.24,0.225),strata*0.7+b*0.3); vec3 alb=mix(rock,vec3(0.88,0.92,0.97),snow);'+
+      'float bruch=smoothstep(0.55,0.72,vn(vec2(p.x*0.035,vP.y*0.05)))*snow*smoothstep(0.93,0.75,n.y); alb=mix(alb,vec3(0.45,0.66,0.80),bruch*0.55*smoothstep(0.35,0.65,vn(vec2(p.x*0.18,vP.y*0.8))));'+ // Gletscherbrüche mit blauem Eis
+      'float l=max(dot(n,sun),0.0); vec3 c=alb*(amb*(0.60+0.35*n.y)+sunC*l*1.12);'+
+      'c=pow(c/(c*0.22+0.86),vec3(0.4545)); float f=(1.0-exp(-max(vD-120.0,0.0)*0.00062)); f=max(f,(1.0-smoothstep(-70.0,-8.0,vP.y+(vn(vP.xz*0.012)-0.5)*42.0))*0.96);'+ // Nebelmeer im Tal
+      'gl_FragColor=vec4(mix(c,haze,clamp(f,0.0,0.97)),1.0); }' }));
 }
 
 // ---------- Tannen: Zweige als Karten mit Nadel- und Schneetextur ----------
@@ -887,14 +911,9 @@ function initProps(){
     g.computeVertexNormals(); var n=g.attributes.normal;
     for(i=0;i<p.count;i+=3){ var up=(n.getY(i)+n.getY(i+1)+n.getY(i+2))/3, c=up>0.6&&p.getY(i)>0.1?lin(0xf6fafe):lin(0x6fb4dc).lerp(lin(0xbfe4f5),seededRand(i+s*7)); for(q=0;q<3;q++) col.push(c.r,c.g,c.b); }
     g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); return g; });
-  // Kicker: weiche Anfahrt, klare Absprungkante, blaue Markierung wie im Snowpark
-  var K=[],I=[],nx=40,nz=40,KC=[],cw=lin(0xf4f8fd),cb=lin(0x2f8fd0),i,j;
-  for(j=0;j<=nz;j++) for(i=0;i<=nx;i++){ var u=i/nx*2-1, t=j/nz, z=3.0-t*4.6, h=t<0.8?1.12*Math.pow(t/0.8,1.7):1.12*(1-sstep(0.8,1,t)); h*=1-sstep(0.72,1,Math.abs(u)); K.push(u*3.0,h-0.03,z);
-    var blue=(t>0.74&&t<0.81&&Math.abs(u)<0.72)||(Math.abs(Math.abs(u)-0.68)<0.03&&t>0.12&&t<0.81), c=blue?cb:cw; KC.push(c.r,c.g,c.b);
-    if(i&&j){ var a=(j-1)*(nx+1)+i-1,b=a+1,d=a+nx+1,e=d+1; I.push(a,b,d,b,e,d); } }
-  var kg=new THREE.BufferGeometry(); kg.setAttribute('position',new THREE.Float32BufferAttribute(K,3)); kg.setAttribute('color',new THREE.Float32BufferAttribute(KC,3)); kg.setIndex(I); kg.computeVertexNormals(); shared.kicker=kg;
-  shared.kickerMat=new THREE.MeshStandardMaterial({vertexColors:true, roughness:0.85, side:THREE.DoubleSide});
-  shared.pole=new THREE.CylinderGeometry(0.045,0.045,1,8); shared.dark=std(0x23272d,0.6); shared.orange=std(0xff5a1f,0.7); shared.red=std(0xd92d20,0.5); shared.blue=std(0x175cd3,0.5);
+  shared.felsMat=new THREE.MeshStandardMaterial({vertexColors:true, roughness:0.95, flatShading:true});
+  shared.fels=shared.rocks.map(function(q,s){ var g=q.clone(), n=g.attributes.normal, p=g.attributes.position, col=[], i, k; for(i=0;i<p.count;i+=3){ var up=(n.getY(i)+n.getY(i+1)+n.getY(i+2))/3, c=up>0.62&&p.getY(i)>0?lin(0xf6fafe):lin(0x4a4b50).lerp(lin(0x86817c),seededRand(i+s*11)); for(k=0;k<3;k++) col.push(c.r,c.g,c.b); } g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); return g; });
+  var i; shared.pole=new THREE.CylinderGeometry(0.045,0.045,1,8); shared.dark=std(0x23272d,0.6); shared.orange=std(0xff5a1f,0.7); shared.red=std(0xd92d20,0.5); shared.blue=std(0x175cd3,0.5);
   shared.clothO=flutter(0xff5a1f); shared.clothR=flutter(0xd92d20); shared.clothB=flutter(0x175cd3);
   shared.flag=new THREE.PlaneGeometry(0.85,0.5,8,1); shared.panel=new THREE.PlaneGeometry(1.1,0.9,8,1);
   var st=new THREE.Shape(); for(i=0;i<10;i++){ var ra=i%2?0.36:0.8, an=i/10*6.2832+Math.PI/2; if(i) st.lineTo(Math.cos(an)*ra,Math.sin(an)*ra); else st.moveTo(Math.cos(an)*ra,Math.sin(an)*ra); }
@@ -903,9 +922,9 @@ function initProps(){
 }
 function mesh(g,m,x,y,z){ var o=new THREE.Mesh(g,m); o.position.set(x||0,y||0,z||0); o.castShadow=true; return o; }
 function pole(x,h,m){ var p=mesh(shared.pole,m||shared.dark,x,h/2,0); p.scale.y=h; return p; }
-function makeRock(){ var g=new THREE.Group(), m=mesh(shared.rocks[Math.floor(Math.random()*4)],shared.iceMat,0,0.5,0), s=rand(1.05,1.3); m.receiveShadow=true; m.rotation.y=rand(0,6.28); m.scale.set(s,s,s); g.add(m); g.add(snowSkirt(1.75)); return g; }
-function makeGate(){
-  var g=new THREE.Group(), half=3.4;
+function makeRock(fels){ var g=new THREE.Group(), m=mesh((fels?shared.fels:shared.rocks)[Math.floor(Math.random()*4)],fels?shared.felsMat:shared.iceMat,0,0.5,0), s=rand(1.05,1.3); m.receiveShadow=true; m.rotation.y=rand(0,6.28); m.scale.set(s,s,s); g.add(m); g.add(snowSkirt(1.75)); return g; }
+function makeGate(half){
+  var g=new THREE.Group(); half=half||3.4;
   [-1,1].forEach(function(s){ var m=s<0?shared.red:shared.blue, p=pole(s*half,2.9,m), q=pole(s*(half+1.1),2.9,m); p.scale.x=p.scale.z=q.scale.x=q.scale.z=1.5; g.add(p); g.add(q); g.add(mesh(shared.panel,s<0?shared.clothR:shared.clothB,s*(half+0.55),2.1,0)); });
   g.userData.half=half; return g;
 }
@@ -972,16 +991,17 @@ function makeItem(kind,ci){
   else m=mesh(shared.flake,FLAKES[ci].m,0,0,0);
   g.add(m); g.userData.item=m; g.userData.ph=rand(0,6.28); return g;
 }
+function hin(o,h){ o.s=KUR.s+6-o.z; KUR.setze(o.mesh,o.x,o.s,h===undefined?KUR.boden(o.x,o.s):h); obstacles.push(o); return o; } // Ding fest ins Gelände stellen
 function addItem(kind,x,z,y){
-  var ci=Math.min(3,Math.floor(Math.pow(Math.random(),1.5)*4)), o={type:kind,x:x,z:z,y:y||0,ci:ci,mesh:makeItem(kind,ci)}; o.mesh.position.set(x,kind==='flake'?o.y+1.2:0,z); scene.add(o.mesh); obstacles.push(o); return o;
+  var ci=Math.min(3,Math.floor(Math.pow(Math.random(),1.5)*4)), o={type:kind,x:x,z:z,y:y||0,ci:ci,mesh:makeItem(kind,ci)}; return hin(o,kind==='flake'?o.y+1.2:undefined);
 }
 function spawnItem(x,z){
   var q=Math.random(), low=state.lives<state.maxLives?.16:.06; // Klee kommt öfter, wenn Leben fehlen
   if(q<low) addItem('klee',x,z); else if(q<low+.12) addItem('heart',x,z); else if(q<low+.38) addItem('snowman',x,z); else if(q<low+.52) addItem('flake',x,z,1.5);
-  else { var o4={type:'star', mesh:makeStar(), x:x, z:z, taken:false}; o4.mesh.position.set(x,0,z); scene.add(o4.mesh); obstacles.push(o4); }
+  else { var o4={type:'star', mesh:makeStar(), x:x, z:z, taken:false}; hin(o4); }
 }
-function spawnFlakeArc(x,z){ // Flockenbogen auf der Flugbahn hinter einer Schanze
-  var v=Math.max(14,state.speed); [.38,.64,.9].forEach(function(t){ addItem('flake',x,z-v*t,13.5*t-10.5*t*t); });
+function spawnFlakeArc(k){ // Flockenbogen auf der Flugbahn hinter einer Schanze
+  var v=Math.max(14,state.speed), T=k.vy*2/21; [.3,.52,.74].forEach(function(f){ var t=T*f; addItem('flake',k.x,6-(k.lip+v*t-KUR.s),k.H+k.vy*t-10.5*t*t); });
 }
 function kickSnowman(o){ // Kugeln, Hut und Nase fliegen einzeln davon
   starBurst(o.x,1.1,o.z,{c1:0xbfd9f2,c2:0xffffff,geo:shared.ball,gs:.28}); var b=bursts[bursts.length-1]; b.dur=1.5; b.ring.visible=false; b.flash.visible=false; b.noRing=true;
@@ -1000,17 +1020,35 @@ function chime(L){ L.forEach(function(f,k){ setTimeout(function(){ beep(f,0.1,'t
 function takeItem(o,dz){ // true = eingesammelt
   var dx=Math.abs(state.playerX-o.x), pts=0; dz=Math.abs(dz);
   if(o.type==='flake'){ if(!state.airborne||dz>1.6||dx>1.8||Math.abs(state.playerY-o.y)>1.7) return false; var f=FLAKES[o.ci]; pts=f.p; starBurst(o.x,o.y+1.2,o.z,{c1:f.c,c2:f.l,geo:shared.flake,gs:1.1}); chime([1320,1760]); spawnFloat('❄ '+f.n+' +'+pts,'bonus'); ACT.plus(6); }
-  else if(dz>1.4||dx>1.5||state.playerY>2.4) return false;
+  else if(dz>1.4||dx>1.5||state.hoch>2.4) return false;
   else if(o.type==='heart'){ pts=HEART_PTS; starBurst(o.x,1.35,o.z,{c1:0xf0102e,c2:0xff6b81,geo:shared.heart,gs:.9}); chime([880,1175,1568,2093]); spawnFloat('♥ ENERGIE +35','heal'); ACT.plus(35); }
   else if(o.type==='klee'){ starBurst(o.x,1.5,o.z,{c1:0x0c8a42,c2:0x4ade80,geo:shared.klee,gs:.8}); chime([660,880,1320]); if(state.lives<state.maxLives){ state.lives++; spawnFloat('🍀 +1 LEBEN','heal'); } else { pts=KLEE_PTS; spawnFloat('🍀 LEBEN VOLL +'+pts,'heal'); } }
   else { pts=SNOWMAN_PTS; kickSnowman(o); emitSpray(o.x,.8,5.6,50,3,5,0,1.5); whump(.8,1500,.35); shake=Math.max(shake,.4); spawnFloat('⛄ KICK +'+pts,'bonus'); ACT.plus(9); }
   state.score+=pts*ACT.mal(); return true;
 }
 function makeStar(){ var g=new THREE.Group(), s=mesh(shared.star,shared.gold,0,1.25,0); g.add(s); g.userData.spin=s; return g; }
-function makeBump(){
-  var g=new THREE.Group(), k=mesh(shared.kicker,shared.kickerMat); k.receiveShadow=true; g.add(k);
-  [-1,1].forEach(function(s){ var p=pole(s*3.15,2.2); p.position.z=-0.7; g.add(p); g.add(mesh(shared.flag,shared.clothO,s*3.15+0.44,1.92,-0.7)); });
-  return g;
+// Schmuck an den Schanzen: Fähnchen an der Absprungkante, Felsen unter dem Drop, Beachflags am Big Air
+function schmuck(k,gr,hin){
+  [-1,1].forEach(function(sd){ var h=k.a.bau?2.2:1.25, p=pole(0,h,k.a.bau?shared.dark:shared.orange), g=new THREE.Group(), w=k.a.w+(k.a.weich||1.15)*.75; g.userData.fahne=1; g.add(p); if(k.a.bau) g.add(mesh(shared.flag,sd<0?shared.clothO:shared.clothB,.44,h-.28,0)); hin(sd*w,k.a.lip-.2,-.15,g);
+    if(k.id==='bigair'||k.id==='tisch') [2,k.a.lip*.55].forEach(function(u,i){ var b=new THREE.Group(); b.userData.fahne=1; var f=mesh(shared.flag,i?shared.clothR:shared.clothB,.42,2.2,0); f.scale.set(1,4.4,1); b.add(pole(0,3.5)); b.add(f); hin(sd*(k.a.w+1.7),u,-.1,b); }); });
+  if(k.id==='felsdrop') for(var i=0;i<6;i++){ var m=mesh(shared.fels[i%4],shared.felsMat), s=rand(.95,1.35); m.scale.set(s*1.1,s*1.25,s*.8); m.rotation.y=rand(0,6.28); m.receiveShadow=true; hin((i-2.5)*1.35,k.a.lip+.75+rand(-.1,.25),rand(.5,.8),m); }
+}
+// Einzelstücke am Rand: Berghütte, Gipfelkreuz, Eingangsbogen zum Snowpark
+function deko(id){
+  var g=new THREE.Group(), box=new THREE.BoxGeometry(1,1,1), zy=new THREE.CylinderGeometry(1,1,1,8), L=[], i;
+  if(id==='piste'||id==='wald'){
+    L.push([box,mat4(0,.9,0,0,0,0,6.4,2.6,5.2),0x8b867f],[box,mat4(0,3.2,0,0,0,0,6.7,2.2,5.5),0x5b3820]);
+    [-1,1].forEach(function(s){ L.push([box,mat4(s*2.05,5.05,0,0,0,-s*.48,4.9,.22,7.2),0x3d2718],[box,mat4(s*2.08,5.32,0,0,0,-s*.48,5.0,.36,7.4),0xf4f8fd]); });
+    L.push([box,mat4(0,4.6,0,0,0,Math.PI/4,3.2,3.2,5.3),0x6b442a],[box,mat4(1.6,6.4,-1.4,0,0,0,.7,1.5,.7),0x77736c],[box,mat4(1.6,7.25,-1.4,0,0,0,.9,.25,.9),0xf4f8fd]);
+    for(i=0;i<3;i++) L.push([box,mat4(-1.9+i*1.9,3.2,2.78,0,0,0,.9,1.1,.08),0xffd58a],[box,mat4(-2.5+i*1.9,3.2,2.8,0,0,0,.26,1.2,.1),0xa3241c],[box,mat4(-1.3+i*1.9,3.2,2.8,0,0,0,.26,1.2,.1),0xa3241c]);
+    L.push([box,mat4(0,1.95,3.4,0,0,0,6.9,.16,1.5),0x4a2e1c]); g.userData.x=id==='wald'?20:23;
+  } else if(id==='grat'){
+    L.push([zy,mat4(0,2.6,0,0,0,0,.13,5.6,.13),0x4a3323],[box,mat4(0,4.2,0,0,0,0,2.6,.24,.24),0x4a3323]); for(i=0;i<9;i++) L.push([new THREE.IcosahedronGeometry(1,0),mat4(rand(-.9,.9),.1,rand(-.7,.7),rand(0,3),0,0,rand(.35,.6)),i%2?0x77736c:0x5a5b60]); g.userData.x=14.2;
+  } else if(id==='park'){
+    var to=mesh(new THREE.TorusGeometry(12.2,.62,10,36,Math.PI),new THREE.MeshStandardMaterial({color:lin(0xd8380f),roughness:.5}),0,0,0); to.scale.y=.58; g.add(to);
+    var c=document.createElement('canvas'), x=c.getContext('2d'); c.width=512; c.height=96; x.fillStyle='#0b2a4a'; x.fillRect(0,0,512,96); x.fillStyle='#fff'; x.font='800 66px "Bricolage Grotesque",sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText('SNOWPARK',256,52); var tx=new THREE.CanvasTexture(c); tx.encoding=THREE.sRGBEncoding; g.add(mesh(new THREE.PlaneGeometry(8.4,1.6),new THREE.MeshStandardMaterial({map:tx,side:THREE.DoubleSide,roughness:.7}),0,8.2,.1)); g.userData.x=0; return g;
+  } else return null;
+  var m=mesh(mergeGeo(L),shared.dekoM||(shared.dekoM=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.85})),0,0,0); m.receiveShadow=true; if(g.userData.x>18) m.rotation.y=.5; g.add(m); return g;
 }
 
 // ---------- Schneefall ----------
@@ -1035,7 +1073,7 @@ function makeSnowfall(){
       'q.x+=sin(time*(0.6+rnd.y)+rnd.z*6.283)*0.7; q.z+=cos(time*(0.5+rnd.z)+rnd.y*6.283)*0.5;'+
       'vec3 c=cameraPosition+vec3(0.0,3.0,0.0); q=mod(q-c+B*0.5,B)-B*0.5+c; vec4 mv=viewMatrix*vec4(q,1.0); float d=-mv.z; gl_Position=projectionMatrix*mv;'+
       'float px=(0.06+0.10*rnd.w*rnd.w)*scale/max(d,0.1); gl_PointSize=clamp(px,1.5,64.0);'+
-      'vA=smoothstep(0.7,2.4,d)*(1.0-smoothstep(15.0,23.0,d))*min(1.0,px/2.2)*step(0.02,q.y); float a=rnd.z*6.283+time*(rnd.x-0.5)*2.6; vR=vec2(cos(a),sin(a)); vK=px<7.0?3.0:floor(rnd.y*3.0); }',
+      'vA=smoothstep(0.7,2.4,d)*(1.0-smoothstep(15.0,23.0,d))*min(1.0,px/2.2); float a=rnd.z*6.283+time*(rnd.x-0.5)*2.6; vR=vec2(cos(a),sin(a)); vK=px<7.0?3.0:floor(rnd.y*3.0); }',
     fragmentShader:'uniform vec3 tint; uniform float snow; uniform sampler2D map; varying float vA; varying vec2 vR; varying float vK;'+
       'void main(){ vec2 p=gl_PointCoord-0.5; p=vec2(p.x*vR.x-p.y*vR.y,p.x*vR.y+p.y*vR.x); if(max(abs(p.x),abs(p.y))>0.49) discard;'+
       'float k=floor(vK+0.5); vec2 o=vec2(mod(k,2.0),floor(k/2.0)); float a=texture2D(map,vec2((p.x+0.5+o.x)*0.5,1.0-(p.y+0.5+o.y)*0.5)).a*vA; if(a<0.02) discard; gl_FragColor=vec4(tint,min(1.0,a*0.95*snow)); }' });
@@ -1046,95 +1084,97 @@ function updateSnowfall(dt,speed){ if(!flakes) return; var o=flakes.material.uni
 // Vom Wind getriebene Schneefahnen dicht über der Piste
 var drift=null;
 function makeDrift(){
-  drift=new THREE.Mesh(new THREE.PlaneGeometry(TRACK*2+2,110), new THREE.ShaderMaterial({ transparent:true, depthWrite:false, uniforms:{ time:U.time, wind:U.wind, sc:{value:0}, wx:{value:0}, tint:U.tint },
+  drift=new THREE.Mesh(new THREE.PlaneGeometry(TRACK*2+2,110,1,14), new THREE.ShaderMaterial({ transparent:true, depthWrite:false, uniforms:{ time:U.time, wind:U.wind, sc:{value:0}, wx:{value:0}, tint:U.tint },
     vertexShader:'varying vec3 vW; varying float vX; void main(){ vX=uv.x; vec4 w=modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position=projectionMatrix*viewMatrix*w; }',
     fragmentShader:'uniform vec3 tint; uniform float time; uniform float wind; uniform float sc; uniform float wx; varying vec3 vW; varying float vX;'+GLSL_NOISE+
       'void main(){ vec2 p=vec2(vW.x-wx,vW.z-sc); float n=fbm(vec2(p.x*0.16+p.y*0.05,p.y*0.75-p.x*0.10)+vec2(0.0,time*0.12)); float a=smoothstep(0.50,0.80,n)*(0.10+0.62*wind);'+
       'a*=smoothstep(0.0,0.12,vX)*(1.0-smoothstep(0.88,1.0,vX))*smoothstep(-90.0,-40.0,vW.z)*(1.0-smoothstep(11.0,19.0,vW.z)); gl_FragColor=vec4(vec3(0.97,0.985,1.0)*tint,a); }' }));
-  drift.rotation.x=-Math.PI/2; drift.position.set(0,0.16,-36); drift.renderOrder=2; scene.add(drift);
+  drift.frustumCulled=false; drift.renderOrder=2; scene.add(drift);
 }
 
 // ---------- Pulverschnee und Fahrspur ----------
-var SP_N=420, sp=null, spD=[], spI=0;
+// Zwei Sorten Teilchen: feiner Staub, der als Wolke stehen bleibt, und harte Schneebrocken, die im Bogen fliegen. Höhen zählen ab der Falllinie.
+var SP_N=REDUCED?420:(MOBILE?900:1500), sp=null, spD=[], spI=0;
 function makeSpray(){
-  var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(SP_N*3),3)); g.setAttribute('look',new THREE.BufferAttribute(new Float32Array(SP_N*2),2));
-  for(var i=0;i<SP_N;i++) spD.push({life:0,max:1,vx:0,vy:0,vz:0,s:1});
+  var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(SP_N*3),3)); g.setAttribute('look',new THREE.BufferAttribute(new Float32Array(SP_N*3),3));
+  for(var i=0;i<SP_N;i++) spD.push({life:0,max:1,x:0,h:0,z:0,vx:0,vy:0,vz:0,s:1,b:0,f:0,tot:true});
   sp=new THREE.Points(g,new THREE.ShaderMaterial({ transparent:true, depthWrite:false, uniforms:{scale:{value:500},tint:U.tint},
-    vertexShader:'attribute vec2 look; uniform float scale; varying float vA; void main(){ vec4 m=modelViewMatrix*vec4(position,1.0); vA=look.y*smoothstep(0.6,2.0,-m.z); gl_Position=projectionMatrix*m; gl_PointSize=min(look.x*scale/max(-m.z,0.1),180.0); }',
-    fragmentShader:'uniform vec3 tint; varying float vA; void main(){ vec2 p=gl_PointCoord-0.5; float d=length(p)*2.0; float a=(1.0-smoothstep(0.1,1.0,d))*vA; if(a<0.01) discard; gl_FragColor=vec4(mix(vec3(0.99,0.995,1.0),vec3(0.70,0.80,0.92),smoothstep(-0.25,0.45,p.y))*tint,a); }' }));
+    vertexShader:'attribute vec3 look; uniform float scale; varying float vA; varying float vB; void main(){ vec4 m=modelViewMatrix*vec4(position,1.0); vA=look.y*smoothstep(0.6,2.0,-m.z); vB=look.z; gl_Position=projectionMatrix*m; gl_PointSize=min(look.x*scale/max(-m.z,0.1),180.0); }',
+    fragmentShader:'uniform vec3 tint; varying float vA; varying float vB; void main(){ vec2 p=gl_PointCoord-0.5; float d=length(p)*2.0; float a=(1.0-smoothstep(mix(0.1,0.65,vB),1.0,d))*vA; if(a<0.01) discard; gl_FragColor=vec4(mix(vec3(0.99,0.995,1.0),mix(vec3(0.70,0.80,0.92),vec3(0.55,0.67,0.83),vB),smoothstep(-0.25,0.45,p.y))*tint,a); }' }));
   sp.frustumCulled=false; sp.renderOrder=4; scene.add(sp);
 }
-function emitSpray(x,y,z,n,spread,up,dir,size){
-  if(!sp) return; var pos=sp.geometry.attributes.position;
-  while(n-->0){ var p=spD[spI]; p.max=p.life=rand(0.35,0.95); p.vx=(dir||0)*rand(0.3,1)+rand(-spread,spread); p.vy=rand(up*0.25,up); p.vz=state.speed*rand(0.45,0.85)+rand(-spread,spread)*0.6; p.s=(size||1)*rand(0.16,0.46);
-    pos.setXYZ(spI,x+rand(-0.15,0.15),y+0.08,z+rand(-0.9,0.9)); spI=(spI+1)%SP_N; }
+function emitSpray(x,y,z,n,spread,up,dir,size,brocken){ // y = Höhe über dem Schnee, brocken = Anteil harter Schneeklumpen
+  if(!sp) return; var f=KUR?KUR.boden(clamp(x,-TRACK,TRACK),KUR.s+6-z):0; if(brocken===undefined) brocken=.3;
+  while(n-->0){ var p=spD[spI], b=Math.random()<brocken?1:0; p.b=b; p.tot=false; p.max=p.life=rand(0.4,1.0)*(b?1.1:1); p.vx=(dir||0)*rand(0.3,1)+rand(-spread,spread); p.vy=rand(up*0.25,up)*(b?1.25:1); p.vz=state.speed*rand(0.45,0.85)+rand(-spread,spread)*0.6; p.s=b?rand(.035,.085)*(size||1):(size||1)*rand(0.16,0.46);
+    p.x=x+rand(-0.15,0.15); p.f=f; p.h=f+y+0.08; p.z=z+rand(-0.9,0.9); spI=(spI+1)%SP_N; }
 }
 function updateSpray(dt){
   if(!sp) return; var pos=sp.geometry.attributes.position, l=sp.geometry.attributes.look;
-  for(var i=0;i<SP_N;i++){ var p=spD[i]; if(p.life<=0){ l.setXY(i,0,0); continue; } p.life-=dt; p.vy-=5.5*dt; p.vx+=(wind.g*2.4-p.vx)*dt*1.1; var f=clamp(p.life/p.max,0,1);
-    pos.setXYZ(i,pos.getX(i)+p.vx*dt,Math.max(0.05,pos.getY(i)+p.vy*dt),pos.getZ(i)+p.vz*dt); l.setXY(i,p.s*(1+(1-f)*2.6),f*0.85*sstep(0,0.12,1-f)); }
+  for(var i=0;i<SP_N;i++){ var p=spD[i]; if(p.life<=0){ if(!p.tot){ p.tot=true; l.setXYZ(i,0,0,0); } continue; } p.life-=dt; p.vy-=(p.b?13:5.5)*dt; if(!p.b) p.vx+=(wind.g*2.4-p.vx)*dt*1.1; var f=clamp(p.life/p.max,0,1);
+    p.x+=p.vx*dt; p.h=Math.max(p.f+.05,p.h+p.vy*dt); p.z+=p.vz*dt; pos.setXYZ(i,p.x,p.h+KUR.tief(6-p.z),p.z); if(p.b) l.setXYZ(i,p.s,Math.min(1,f*3),1); else l.setXYZ(i,p.s*(1+(1-f)*2.6),f*0.85*sstep(0,0.12,1-f),0); }
   pos.needsUpdate=true; l.needsUpdate=true;
 }
 var TR_N=150, trail=null, trD=[];
 function makeTrail(){
   var g=new THREE.BufferGeometry(), idx=[], u=new Float32Array(TR_N*4); for(var i=0;i<TR_N;i++){ u[i*4]=-1; u[i*4+2]=1; if(i) idx.push(i*2-2,i*2-1,i*2,i*2-1,i*2+1,i*2); }
   g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(TR_N*6),3)); g.setAttribute('look',new THREE.BufferAttribute(u,2)); g.setIndex(idx);
-  trail=new THREE.Mesh(g,new THREE.ShaderMaterial({ transparent:true, depthWrite:false, side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2, uniforms:{tint:U.tint},
+  trail=new THREE.Mesh(g,new THREE.ShaderMaterial({ transparent:true, depthWrite:false, side:THREE.DoubleSide, polygonOffset:true, polygonOffsetFactor:-4, polygonOffsetUnits:-8, uniforms:{tint:U.tint},
     vertexShader:'attribute vec2 look; varying vec2 vL; void main(){ vL=look; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
     fragmentShader:'uniform vec3 tint; varying vec2 vL; void main(){ float e=abs(vL.x); float lip=smoothstep(0.45,0.85,e); vec3 c=mix(vec3(0.66,0.76,0.88),vec3(0.98,0.99,1.0),lip); gl_FragColor=vec4(c*tint,(1.0-smoothstep(0.55,1.0,e))*vL.y); }' }));
   trail.frustumCulled=false; trail.renderOrder=1; scene.add(trail);
 }
-function updateTrail(dt){
-  if(!trail) return; var i, v=state.speed*dt; for(i=0;i<trD.length;i++) trD[i].z+=v;
-  if(state.mode==='playing'&&v>0&&(!trD.length||trD[0].z>6.3)){ trD.unshift({x:state.playerX,z:6,w:0.30+Math.min(0.45,Math.abs(state.velX)*0.04),a:state.airborne?0:0.62}); if(trD.length>TR_N) trD.pop(); }
+function updateTrail(dt){ // Die Spur wird in der Kurve breiter und tiefer, weil das Board auf der Kante steht
+  if(!trail) return; var i, S=KUR.s, tief=Math.abs(state.carve||0);
+  if(state.mode==='playing'&&(!trD.length||S-trD[0].s>.3)){ trD.unshift({x:state.playerX,s:S,h:state.gy,w:state.fall?.75:0.30+0.30*tief+.5*(rig?Math.abs(rig.c.brk||0):0),a:state.airborne?0:0.55+.3*tief}); if(trD.length>TR_N) trD.pop(); }
   var p=trail.geometry.attributes.position, l=trail.geometry.attributes.look, last=trD[trD.length-1];
-  for(i=0;i<TR_N;i++){ var t=trD[i]||last||{x:0,z:6,w:0,a:0}, x=i===0&&trD.length?state.playerX:t.x, z=i===0?Math.min(t.z,6):t.z; p.setXYZ(i*2,x-t.w,0.022,z); p.setXYZ(i*2+1,x+t.w,0.022,z); var a=t.a*(1-sstep(26,46,t.z)); l.setY(i*2,a); l.setY(i*2+1,a); }
+  for(i=0;i<TR_N;i++){ var t=trD[i]||last, a=0; if(!t){ p.setXYZ(i*2,0,0,6); p.setXYZ(i*2+1,0,0,6); } else { var x=i?t.x:state.playerX, d=i?t.s-S:0, h=(i?t.h:state.gy)+.05; KUR.ort(x-t.w,d,h,ORT); p.setXYZ(i*2,ORT.x,ORT.y,ORT.z); KUR.ort(x+t.w,d,h,ORT); p.setXYZ(i*2+1,ORT.x,ORT.y,ORT.z); a=t.a*(1-sstep(20,40,-d)); } l.setY(i*2,a); l.setY(i*2+1,a); }
   p.needsUpdate=true; l.needsUpdate=true;
 }
 
 // ---------- Level: jedes hat eigene Stimmung, eigene Hindernis-Mischung und Ziele ----------
 // sun: Richtung, haze/mid/top: Himmel, mix: Anteile Schanze, Tanne, Eis (Rest = Items). Tore kommen nach Zeit, siehe tor in DIFFS (Sekunden)
 var MOODS=[
-  { name:'Sonnenhang', sun:[-0.56,0.46,-0.62], haze:0xcfe0ee, mid:0x80b3e6, top:0x2b61ad, glow:0xffe6b3, sunC:0xffe9c9, sunI:2.15, sky:0x9cc4f2, gnd:0xd5e2f0, hemi:0.82, exp:0.95, near:42, far:185, wind:0.36, snow:0.8, cloud:0, night:0, tint:0xffffff, mix:[.33,.28,.14] },
-  { name:'Tannenwald', sun:[0.50,0.62,-0.60], haze:0xc4dbe2, mid:0x7fb6cf, top:0x28698f, glow:0xfff0cf, sunC:0xfff0d6, sunI:1.8, sky:0xa6cfe2, gnd:0xd0dfe4, hemi:0.95, exp:0.93, near:34, far:150, wind:0.40, snow:1.1, cloud:0.05, night:0, tint:0xffffff, mix:[.26,.47,.08] },
-  { name:'Abendrot', sun:[-0.46,0.20,-0.86], haze:0xf2b99a, mid:0xc98aa6, top:0x43508f, glow:0xffb066, sunC:0xffa865, sunI:2.0, sky:0xb09bd6, gnd:0xe0b7b0, hemi:0.72, exp:0.98, near:40, far:180, wind:0.42, snow:0.8, cloud:0.04, night:0, tint:0xffe9dc, mix:[.38,.24,.16] },
-  { name:'Schneesturm', sun:[-0.40,0.60,-0.60], haze:0xb9c6d1, mid:0xa3b3c1, top:0x74879a, glow:0xdfe6ec, sunC:0xe6eef5, sunI:0.75, sky:0xb7c7d6, gnd:0xcdd8e2, hemi:1.25, exp:0.90, near:16, far:92, wind:0.72, snow:1.8, cloud:0.36, night:0, tint:0xffffff, mix:[.30,.32,.22] },
-  { name:'Gletscher', sun:[0.60,0.36,-0.70], haze:0xbfe9ee, mid:0x5cc4dc, top:0x0f4f8c, glow:0xe8fbff, sunC:0xf2fbff, sunI:2.1, sky:0x86d6ea, gnd:0xc2e8ee, hemi:0.85, exp:0.92, near:44, far:190, wind:0.55, snow:0.9, cloud:0, night:0, tint:0xf4feff, mix:[.35,.08,.41] },
-  { name:'Polarnacht', sun:[-0.42,0.42,-0.80], haze:0x223a5c, mid:0x142a4d, top:0x060f26, glow:0xaec8ff, sunC:0x9dbcff, sunI:1.15, sky:0x3f62a6, gnd:0x4a659a, hemi:0.62, exp:1.05, near:30, far:150, wind:0.45, snow:1.0, cloud:0, night:1, tint:0xb4c8ec, mix:[.35,.27,.22] }
+  { name:'Saas-Fee', berg:0, kurs:['park','grat','buckel','rinne','downhill','piste','gletscher'], sun:[-0.56,0.46,-0.62], haze:0xcfe0ee, mid:0x80b3e6, top:0x2b61ad, glow:0xffe6b3, sunC:0xffe9c9, sunI:2.15, sky:0x9cc4f2, gnd:0xd5e2f0, hemi:0.82, exp:0.95, near:42, far:185, wind:0.36, snow:0.8, cloud:0, night:0, tint:0xffffff, mix:[.33,.28,.14] },
+  { name:'Bergwald Chamonix', berg:1, kurs:['wald','buckel','grat','park','wald','downhill'], sun:[0.50,0.62,-0.60], haze:0xc4dbe2, mid:0x7fb6cf, top:0x28698f, glow:0xfff0cf, sunC:0xfff0d6, sunI:1.8, sky:0xa6cfe2, gnd:0xd0dfe4, hemi:0.95, exp:0.93, near:34, far:150, wind:0.40, snow:1.1, cloud:0.05, night:0, tint:0xffffff, mix:[.26,.47,.08] },
+  { name:'Mont Blanc im Abendrot', berg:1, kurs:['grat','park','downhill','rinne','buckel','gletscher'], sun:[-0.46,0.20,-0.86], haze:0xf2b99a, mid:0xc98aa6, top:0x43508f, glow:0xffb066, sunC:0xffa865, sunI:2.0, sky:0xb09bd6, gnd:0xe0b7b0, hemi:0.72, exp:0.98, near:40, far:180, wind:0.42, snow:0.8, cloud:0.04, night:0, tint:0xffe9dc, mix:[.38,.24,.16] },
+  { name:'Schneesturm am Allalin', berg:0, kurs:['buckel','wald','rinne','downhill','park','piste'], sun:[-0.40,0.60,-0.60], haze:0xb9c6d1, mid:0xa3b3c1, top:0x74879a, glow:0xdfe6ec, sunC:0xe6eef5, sunI:0.75, sky:0xb7c7d6, gnd:0xcdd8e2, hemi:1.25, exp:0.90, near:16, far:92, wind:0.72, snow:1.8, cloud:0.36, night:0, tint:0xffffff, mix:[.30,.32,.22] },
+  { name:'Feegletscher', berg:0, kurs:['gletscher','rinne','park','grat','buckel','gletscher','downhill'], sun:[0.60,0.36,-0.70], haze:0xbfe9ee, mid:0x5cc4dc, top:0x0f4f8c, glow:0xe8fbff, sunC:0xf2fbff, sunI:2.1, sky:0x86d6ea, gnd:0xc2e8ee, hemi:0.85, exp:0.92, near:44, far:190, wind:0.55, snow:0.9, cloud:0, night:0, tint:0xf4feff, mix:[.35,.08,.41] },
+  { name:'Nacht am Mont Blanc', berg:1, kurs:['park','downhill','grat','rinne','park','buckel'], sun:[-0.42,0.42,-0.80], haze:0x223a5c, mid:0x142a4d, top:0x060f26, glow:0xaec8ff, sunC:0x9dbcff, sunI:1.15, sky:0x3f62a6, gnd:0x4a659a, hemi:0.62, exp:1.05, near:30, far:150, wind:0.45, snow:1.0, cloud:0, night:1, tint:0xb4c8ec, mix:[.35,.27,.22] }
 ];
 var DIFFS={
-  leicht:{ name:'Gemütlich', speed:0.82, miss:4, lives:5, goal:0.75, dens:0.88, tor:5.6, assist:1.8 },
-  normal:{ name:'Normal', speed:1, miss:3, lives:5, goal:1, dens:1, tor:4.9, assist:1.1 },
-  schwer:{ name:'Sportlich', speed:1.18, miss:2, lives:4, goal:1.25, dens:1.15, tor:4.3, assist:0.5 },
-  extrem:{ name:'Extrem', speed:1.38, miss:1, lives:3, goal:1.5, dens:1.35, tor:3.7, assist:0 }
+  leicht:{ name:'Gemütlich', speed:0.82, miss:4, lives:5, goal:0.75, dens:0.88, tor:5.6, assist:1.8, sturz:.5 },
+  normal:{ name:'Normal', speed:1, miss:3, lives:5, goal:1, dens:1, tor:4.9, assist:1.1, sturz:1 },
+  schwer:{ name:'Sportlich', speed:1.18, miss:2, lives:4, goal:1.25, dens:1.15, tor:4.3, assist:0.5, sturz:1.2 },
+  extrem:{ name:'Extrem', speed:1.38, miss:1, lives:3, goal:1.5, dens:1.35, tor:3.7, assist:0, sturz:1.45 }
 };
 var mood=null, hemi=null, sunL=null, diffId='normal', unlocked=1;
 function load(k,d){ try{ var v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } }
 function save(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 (function(){ var d=load('sb3d.diff','normal'); diffId=DIFFS[d]?d:'normal'; unlocked=clamp(parseInt(load('sb3d.snow.level','1'),10)||1,1,999); state.level=unlocked; })();
+// Steigerung: ruhiger Einstieg, dann mit jedem Meter steiler, schneller und mehr Hindernisse. 0 = Start, 1 = volle Härte nach rund 4 km. Höhere Level beginnen weiter oben.
+function haerte(s){ return clamp(Math.max(0,s-150)/4000+(state.level-1)*.06,0,1); }
 function diff(){ return DIFFS[diffId]; }
 function levelName(n){ var m=MOODS[(n-1)%MOODS.length].name, k=Math.floor((n-1)/MOODS.length); return m+(k?' '+(k+1):''); }
 function goals(n){ var g=diff().goal; return { pts:Math.round((3200+800*(n-1))*g/100)*100, gates:Math.round((15+3*(n-1))*g), tricks:Math.round((9+1.5*(n-1))*g) }; }
 function goalText(n){ var g=goals(n); return g.pts+' Punkte, '+g.gates+' Tore oder '+g.tricks+' Tricks'; }
 var ACT=Action({shell:shell,ruhig:true,hell:.93,glanz:.55,playing:function(){ return state.mode==='playing'; },diff:function(){ return diffId; },level:function(){ return state.level; },beep:beep,whump:whump,toast:showTrick,ort:function(){ return [state.playerX,state.playerY+.6,6,0,0,0]; },
-  onLeer:function(why){ if(state.mode!=='playing') return; state.lives--; state.invuln=1.6; shake=Math.max(shake,.8); beep(130,.3,'sawtooth',.06); if(state.lives<=0) gameOver(why+'. Sammle Items, lande Tricks und checke Gegner, das lädt Energie auf.'); else { showTrick('💔 '+why.toUpperCase()+' · −1 HERZ'); updateHUD(); } }});
+  onLeer:function(why){ if(state.mode!=='playing') return; state.lives--; state.invuln=1.6; shake=Math.max(shake,.8); beep(130,.3,'sawtooth',.06); if(state.lives<=0) gameOver(why+'. Sammle Items, lande Tricks und dräng Gegner ab, das lädt Energie auf.'); else { showTrick('💔 '+why.toUpperCase()+' · −1 HERZ'); updateHUD(); } }});
 // Gegner: drei Fahrer-Typen, je zu einem Netz gebacken
 function makeGang(){
   var arten=[], old=state.mode, mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.5,envMap:envTex,envMapIntensity:.35}); state.mode='playing'; state.speed=20;
-  var g=makeRider();
-  [[.79,0x7a28d8,'Rempler',1],[.30,0x4fae10,'Frechdachs',1],[.985,0xd0103a,'Blocker',2]].forEach(function(a,i){ var q=[0,-1,1].map(function(c){ state.carve=c; for(var k=0;k<30;k++) poseRider(.1); return ACT.backen(g,ACT.farbton(a[0]),a[1]); }); arten.push({geos:q,mat:mat,hp:a[3],blockt:i===2,name:a[2]}); });
-  state.carve=0; state.speed=0; state.mode=old; rig=null; riderParts={}; g.traverse(function(m){ if(m.isMesh){ m.geometry.dispose(); } });
-  ACT.bande({scene:scene,arten:arten,hoehe:3.05,marke:.75,abstand:1.55,wucht:8.5,weit:70,
-    ich:function(){ return {x:state.playerX,vx:state.velX,hoch:state.playerY,steer:state.steer||0}; }, rand:function(){ return [-TRACK+.8,TRACK-.8]; }, frei:function(){ return !state.airborne; },
-    stell:function(f,dt){ var z=6-f.d, st=f.st; if(st==='an'||st==='bei'||st==='fort') obstacles.forEach(function(o){ var q=z-o.z, dx=f.x-o.x; if((o.type==='tree'||o.type==='rock')&&q>-1&&q<15&&Math.abs(dx)<2.3) f.x+=(dx>=0?1:-1)*7*dt; });
-      f.m.position.set(f.x,f.h,z); f.k.rotation.set(st==='flug'?f.dreh*.7:0,st==='flug'?f.dreh:0,st==='taumel'?f.lean*.25:0); if(st==='flug'){ f.k.position.y=1.1-1.1*Math.cos(f.dreh*.7); } if(st!=='flug'&&f.d>-6&&f.d<40&&Math.random()<dt*(st==='ramm'?90:16)) emitSpray(f.x,0,z+.7,st==='ramm'?3:1,.5,st==='ramm'?3:1,-f.lean*3,.9); },
-    schub:function(dir,k){ state.velX=dir*17*k; state.carve=dir*1.15; emitSpray(state.playerX-dir*.4,0,6.6,30,1,3,-dir*4,1.2); },
-    hindernis:function(f){ if(f.h>.5) return false; for(var i=obstacles.length-1;i>=0;i--){ var o=obstacles[i]; if((o.type==='tree'||o.type==='rock')&&Math.abs(o.z-6+f.d)<1.1&&Math.abs(o.x-f.x)<1.5){ emitSpray(o.x,.9,o.z,60,2.4,5,0,1.6); scene.remove(o.mesh); obstacles.splice(i,1); return true; } } return false; },
+  var g=makeRider(), hatte=AN;
+  [[.79,0x7a28d8,'Rempler',1],[.30,0x4fae10,'Frechdachs',1],[.985,0xd0103a,'Blocker',2]].forEach(function(a,i){ AN=Object.assign({},OUTFIT[0],{frau:i===1,haar:0x7a4a22}); rig.zopf[0].visible=AN.frau; var q=[0,-1,1].map(function(c){ state.carve=c; for(var k=0;k<30;k++) poseRider(.1); return ACT.backen(g,ACT.farbton(a[0]),a[1]); }); arten.push({geos:q,mat:mat,hp:a[3],blockt:i===2,name:a[2]}); });
+  AN=hatte; state.carve=0; state.speed=0; state.mode=old; rig=null; riderParts={}; g.traverse(function(m){ if(m.isMesh){ m.geometry.dispose(); } });
+  ACT.bande({scene:scene,arten:arten,hoehe:3.05,marke:.75,abstand:1.6,drang:true,weit:70,
+    ich:function(){ return {x:state.playerX,vx:state.velX,hoch:state.fall?9:state.hoch,steer:state.steer||0}; }, rand:function(){ return [-TRACK+.8,TRACK-.8]; }, frei:function(){ return !state.airborne&&!state.fall; },
+    stell:function(f,dt){ var z=6-f.d, st=f.st; if((st==='an'||st==='bei'||st==='fort')&&!f.kon) obstacles.forEach(function(o){ var q=z-o.z, dx=f.x-o.x; if((o.type==='tree'||o.type==='rock')&&q>-1&&q<15&&Math.abs(dx)<2.3) f.x+=(dx>=0?1:-1)*7*dt; });
+      KUR.ort(f.x,f.d,KUR.boden(f.x,KUR.s+f.d)+f.h,ORT); f.m.position.copy(ORT); f.m.rotation.set(-Math.atan(KUR.neigung())*.8,ORT.dreh,0); f.k.rotation.set(0,0,st==='taumel'||f.kon?f.lean*-.35:0); ACT.gang.pose(f,f.k,1.05); if(st==='flug'&&f.h<=0&&Math.random()<dt*70) emitSpray(f.x,.1,z,5,1.1,2.6,f.dir*3,1.2); if(st!=='flug'&&f.d>-6&&f.d<40&&Math.random()<dt*(st==='ramm'?90:16)) emitSpray(f.x,0,z+.7,st==='ramm'?3:1,.5,st==='ramm'?3:1,-f.lean*3,.9); },
+    druck:function(v,dt){ state.velX+=(v-state.velX)*Math.min(1,dt*(v*state.steer>0?55:25)); state.carve=clamp(state.carve,-.38,.38); }, // Schulter an Schulter: kein tiefes Einlehnen
+    reib:function(f,sd,netto){ if(Math.random()<.5) emitSpray(state.playerX+sd*.75,.15,6.4,3,.8,2.4,sd*(netto>0?2:-2),1); if(netto<0&&f.press>.1&&state.time>(state.drT||0)){ state.drT=state.time+2.5; showTrick('⚠ GEGENLENKEN!'); } },
+    raus:function(f,dir){ if(state.invuln>0) return; state.velX=dir*4; sturz(1,'💥 VON DER PISTE GEDRÄNGT',15,'Gegner haben dich abgedrängt'); },
+    hindernis:function(f){ if(f.h>.5) return false; for(var i=obstacles.length-1;i>=0;i--){ var o=obstacles[i]; if((o.type==='tree'||o.type==='rock')&&Math.abs(o.z-6+f.d)<1.1&&Math.abs(o.x-f.x)<1.5){ emitSpray(o.x,.9,o.z,60,2.4,5,0,1.6); KUR.welt.remove(o.mesh); obstacles.splice(i,1); return true; } } return false; },
     auf:function(f){ emitSpray(f.x,.1,6-f.d,40,1.6,4,0,1.5); },
-    ko:function(f,q){ var p=q.punkte*ACT.mal(); state.score+=p; state.bonusPts+=p; ACT.knall(f.x,1.4,6-f.d,q.konter?0xffd23f:0x8fd4ff,q.konter?1.3:1); emitSpray(f.x,.8,6-f.d,45,2.4,4,f.dir*4,1.4); shake=Math.max(shake,.55); spawnFloat((q.falle?'🌲 REINGELOCKT':q.konter?'⚡ KONTER':q.domino?'💥 DOPPELCHECK':'💥 CHECK')+' +'+p+(q.kombo>1?'  ×'+q.kombo:''),'bonus'); if(q.kombo===3||q.kombo===5) showTrick(q.kombo+'ER-CHECK-SERIE'); },
-    wank:function(f){ spawnFloat('NOCH EINMAL!','bonus'); ACT.knall(f.x,1.4,6-f.d,0xff8a5a,.6); },
-    treffer:function(f,dir){ if(state.invuln>0) return; state.velX=dir?dir*13:state.velX; state.speed*=dir?.86:.7; state.invuln=.7; shake=Math.max(shake,.7); ACT.knall((f.x+state.playerX)/2,1.2,6,0xff5a3a,.8); emitSpray(state.playerX,.5,6,40,2,3,dir*3,1.3); whump(.9,900,.3); spawnFloat(dir?'GERAMMT!':'AUFGEFAHREN!','bad'); ACT.weh(dir?17:12,'Gegner haben dich zermürbt'); },
-    daneben:function(){ var p=40*ACT.mal(); state.score+=p; ACT.plus(4); spawnFloat('AUSGEWICHEN +'+p,'bonus'); } });
+    ko:function(f,q){ var p=q.punkte*ACT.mal(); state.score+=p; state.bonusPts+=p; ACT.knall(f.x,1.4,6-f.d,q.konter?0xffd23f:0x8fd4ff,q.konter?1.3:1); emitSpray(f.x,.8,6-f.d,45,2.4,4,f.dir*4,1.4); shake=Math.max(shake,.55); spawnFloat((q.falle?'🌲 REINGELOCKT':q.konter?'⚡ KONTER':q.domino?'💥 DOPPELSTURZ':'💥 ABGEDRÄNGT')+' +'+p+(q.kombo>1?'  ×'+q.kombo:''),'bonus'); if(q.kombo===3||q.kombo===5) showTrick(q.kombo+'ER-SERIE'); } });
 }
 function applyMood(){
   fade=null;
@@ -1143,7 +1183,7 @@ function applyMood(){
   hemi.color.copy(lin(m.sky)); hemi.groundColor.copy(lin(m.gnd)); hemi.intensity=m.hemi; renderer.toneMappingExposure=m.exp;
   scene.fog.color.setHex(m.haze); scene.fog.near=m.near; scene.fog.far=m.far;
   U.haze.value.setHex(m.haze); U.mid.value.setHex(m.mid); U.top.value.setHex(m.top); U.glow.value.setHex(m.glow); U.tint.value.setHex(m.tint);
-  U.amb.value.copy(lin(m.sky)).multiplyScalar(m.hemi*0.72); U.sunC.value.copy(lin(m.sunC)).multiplyScalar(m.sunI*0.47); U.cloud.value=m.cloud; U.night.value=m.night; U.snow.value=m.snow;
+  U.amb.value.copy(lin(m.sky)).multiplyScalar(m.hemi*0.72); U.sunC.value.copy(lin(m.sunC)).multiplyScalar(m.sunI*0.47); U.cloud.value=m.cloud; U.night.value=m.night; U.snow.value=m.snow; U.berg.value=m.berg; if(rig&&AN!==outfit()){ kleide(outfit()); if(state.mode==='playing') emitSpray(state.playerX,1.2,6,50,1.6,2.5,0,1.2); }
   ['red','blue','clothR','clothB','clothO','orange','gold'].forEach(function(k){ var q=shared[k]; if(q&&q.emissive){ q.emissive.copy(q.color); q.emissiveIntensity=m.night*0.55; } }); // Tore leuchten nachts
 }
 var settingsPanel=document.getElementById('settingsPanel');
@@ -1197,14 +1237,14 @@ function initThree(){
   scene=new THREE.Scene();
   scene.fog=new THREE.Fog(HAZE, 42, 185);
   SUN_DIR=new THREE.Vector3(-0.56,0.46,-0.62).normalize();
-  camera=new THREE.PerspectiveCamera(62, 16/10, 0.1, 800);
+  camera=new THREE.PerspectiveCamera(62, 16/10, 0.15, 1500);
   camPos=new THREE.Vector3(0,4.0,13.2); camLook=new THREE.Vector3(0,1.2,-12); camera.position.copy(camPos); camera.lookAt(camLook);
   renderer=new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
   renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   renderer.outputEncoding=THREE.sRGBEncoding; renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=0.95;
   container.appendChild(renderer.domElement);
-  var sky=makeSky(), mountains=makeMountains(); scene.add(sky); scene.add(mountains);
+  himmel=new THREE.Group(); himmel.add(makeSky()); himmel.add(makeMountains()); scene.add(himmel); // dreht sich mit den Kurven der Strecke
   // Spiegelung für Skibrille, Helm, Eis und Board aus der echten Umgebung
   try{
     var pm=new THREE.PMREMGenerator(renderer), es=new THREE.Scene(), eg=new THREE.SphereGeometry(100,48,32), ep=eg.attributes.position, ec=[], ev=new THREE.Vector3();
@@ -1214,29 +1254,24 @@ function initThree(){
   hemi=new THREE.HemisphereLight(lin(0x9cc4f2), lin(0xd5e2f0), 0.82); scene.add(hemi);
   var sun=new THREE.DirectionalLight(lin(0xffe9c9), 2.15); sun.position.copy(SUN_DIR).multiplyScalar(60); sun.position.z-=4; sun.target.position.set(0,0,-4); sun.castShadow=true;
   var ms=MOBILE?1024:2048, sc=sun.shadow.camera; sun.shadow.mapSize.set(ms,ms); sc.left=-26; sc.right=26; sc.top=26; sc.bottom=-26; sc.near=5; sc.far=130; sun.shadow.bias=-0.0006; sun.shadow.normalBias=0.03;
-  scene.add(sun); scene.add(sun.target); sunL=sun;
+  himmel.add(sun); himmel.add(sun.target); sunL=sun;
   initProps(); initTrees();
 
-  var pisteMat=snowMaterial(true), sideMat=snowMaterial(false), pg=new THREE.PlaneGeometry(TRACK*2+2.2,SEG_LEN), i; pg.rotateX(-Math.PI/2);
-  var pp=pg.attributes.position, pu=pg.attributes.uv; for(i=0;i<pp.count;i++) pu.setXY(i,pp.getX(i)/6,pp.getZ(i)/6);
-  var markGeo=new THREE.CylinderGeometry(0.05,0.05,1.7,8), ropeGeo=new THREE.CylinderGeometry(0.018,0.018,SEG_LEN,5); ropeGeo.rotateX(Math.PI/2);
-  var M=new THREE.Matrix4(), Q=new THREE.Quaternion(), UP=new THREE.Vector3(0,1,0), nT=MOBILE?15:22;
-  for(var s=0;s<SEG_N;s++){
-    var g=new THREE.Group(), zb=s*SEG_LEN; // zb hält das Hangprofil über Segmentgrenzen hinweg stetig
-    var piste=new THREE.Mesh(pg,pisteMat); piste.receiveShadow=true; g.add(piste);
-    [-1,1].forEach(function(sd){ var b=new THREE.Mesh(bankGeo(sd,-zb),sideMat); b.receiveShadow=true; g.add(b); var r=new THREE.Mesh(ropeGeo,shared.orange); r.position.set(sd*(TRACK+0.55),1.05,0); g.add(r); });
-    var marks=new THREE.InstancedMesh(markGeo,shared.orange,8); for(i=0;i<8;i++){ M.makeTranslation((i%2?1:-1)*(TRACK+0.55),0.75,-11.25+Math.floor(i/2)*7.5); marks.setMatrixAt(i,M); } marks.castShadow=true; marks.frustumCulled=false; g.add(marks);
-    var tr=new THREE.InstancedMesh(treeGeos[s%4],treeMatInst,nT); tr.customDepthMaterial=treeDepthInst; tr.castShadow=true; tr.frustumCulled=false;
-    for(i=0;i<nT;i++){ var sd=i%2?1:-1, x=sd*(TRACK+6.2+Math.pow(Math.random(),1.5)*40), z=rand(-15,15), k=rand(0.75,1.5); Q.setFromAxisAngle(UP,rand(0,6.28)); M.compose(new THREE.Vector3(x,bankH(x,z-zb)-0.1,z),Q,new THREE.Vector3(k,k*rand(0.95,1.2),k)); tr.setMatrixAt(i,M); }
-    g.add(tr); g.position.z=60-zb; scene.add(g); groundSegs.push(g);
-  }
+  ORT=new THREE.Vector3(); mood=MOODS[(state.level-1)%MOODS.length];
+  KUR=Piste({ breite:TRACK, mobil:MOBILE, werkzeug:{lin:lin,sstep:sstep,clamp:clamp,vnoise:vnoise,mergeGeo:mergeGeo,mat4:mat4}, pisteM:snowMaterial(true), hangM:snowMaterial(false),
+    baumG:treeGeos, baumM:treeMatInst, baumT:treeDepthInst, felsG:shared.fels, felsM:shared.felsMat, eisG:shared.rocks, eisM:shared.iceMat, deko:deko, schmuck:schmuck,
+    folge:function(){ return mood.kurs; }, haerte:haerte, neueSchanze:function(k){ if(state.mode==='playing'&&Math.random()<.4) spawnFlakeArc(k); }, neuerAbschnitt:function(a){ if(state.mode==='playing') showTrick('⛷ '+a.art.name+(a.h>.75?' EXTREM':a.h>.4?' SCHWER':'')); } });
+  scene.add(KUR.welt); KUR.reset();
   makeTrail(); makeDrift(); makeSpray(); makeSnowfall(); applyMood();
-  makeGang(); player=makeRider(); scene.add(player);
+  makeGang(); player=makeRider(); scene.add(player); scrollGround(0);
   ACT.init3d({renderer:renderer,scene:scene,camera:camera,container:container,resize:resizeRenderer,schatten:function(b){ sunL.castShadow=b; }});
   resizeRenderer();
   return true;
 }
-function scrollGround(d){ groundSegs.forEach(function(g){ g.position.z+=d; if(g.position.z>75) g.position.z-=LOOP; }); if(drift) drift.material.uniforms.sc.value+=d; }
+function scrollGround(d){
+  KUR.fahre(d); himmel.rotation.y=KUR.himmel;
+  if(drift){ drift.material.uniforms.sc.value+=d; var p=drift.geometry.attributes.position; for(var j=0;j<15;j++) for(var i=0;i<2;i++){ KUR.ort((i?1:-1)*(TRACK+1),97-j*110/14,.34,ORT); p.setXYZ(j*2+i,ORT.x,ORT.y,ORT.z); } p.needsUpdate=true; }
+}
 function resizeRenderer(){ if(!renderer||!camera) return; var w=container.clientWidth||960; var h=container.clientHeight|| (w*0.625); if(document.fullscreenElement===shell || fakeFull){ h=window.innerHeight; w=window.innerWidth; } if(ACT.ratio) ACT.ratio(); renderer.setSize(w,h,false); camera.aspect=w/h; state.baseFov = camera.aspect<0.75 ? 74 : (camera.aspect<1.15 ? 68 : 62); camera.fov=state.baseFov; camera.updateProjectionMatrix();
   var px=renderer.domElement.height/(2*Math.tan(state.baseFov*Math.PI/360)); if(flakes) flakes.material.uniforms.scale.value=px; if(sp) sp.material.uniforms.scale.value=px; }
 window.addEventListener('resize', resizeRenderer);
@@ -1247,7 +1282,7 @@ function rbox(w,h,d,r){ // abgerundeter Quader
   return g;
 }
 function Tube(nr,ns,mat,colorAt){
-  var g=new THREE.BufferGeometry(), idx=[], col=[]; this.nr=nr; this.ns=ns; this.p=new Float32Array(nr*ns*3);
+  var g=new THREE.BufferGeometry(), idx=[], col=[]; this.faerbe=function(){ var a=g.attributes.color, q=0; for(var i=0;i<nr;i++) for(var j=0;j<ns;j++,q++){ var c=lin(colorAt(i/(nr-1),j/ns)); a.setXYZ(q,c.r,c.g,c.b); } a.needsUpdate=true; }; this.nr=nr; this.ns=ns; this.p=new Float32Array(nr*ns*3);
   for(var i=0;i<nr;i++) for(var j=0;j<ns;j++){ var c=lin(colorAt(i/(nr-1),j/ns)); col.push(c.r,c.g,c.b); if(i){ var k=(j+1)%ns,a=(i-1)*ns+j,b=(i-1)*ns+k,d=i*ns+j,e=i*ns+k; idx.push(a,b,d,b,e,d); } }
   g.setAttribute('position',new THREE.BufferAttribute(this.p,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(col,3)); g.setIndex(idx);
   this.mesh=new THREE.Mesh(g,mat); this.mesh.castShadow=true; this.mesh.receiveShadow=true; this.mesh.frustumCulled=false;
@@ -1268,7 +1303,9 @@ function solveIK(a,b,l1,l2,poleDir,out){
   var al=clamp((l1*l1-l2*l2+d*d)/(2*d),-l1,l1), h=Math.sqrt(Math.max(0,l1*l1-al*al)); tB.copy(poleDir).addScaledVector(tA,-poleDir.dot(tA)).normalize();
   return out.copy(a).addScaledVector(tA,al).addScaledVector(tB,h);
 }
-var rig=null;
+var rig=null, ORT=null, SCHNEE={value:0}; // SCHNEE: wie viel Schnee nach einem Sturz am Fahrer klebt
+function verschneit(m){ m.onBeforeCompile=function(s){ s.uniforms.uSn=SCHNEE; s.vertexShader='varying vec3 vSn;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vSn=position;');
+  s.fragmentShader='uniform float uSn; varying vec3 vSn;\n'+GLSL_NOISE+'\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n if(uSn>0.01){ float q=vn(vSn.xy*7.0+vSn.z*5.0)*0.6+vn(vSn.zy*19.0+vSn.x*13.0)*0.4; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(0.90,0.94,0.98),smoothstep(0.98-uSn*0.50,1.06-uSn*0.50,q)); }'); }; return m; }
 function boardGeometry(){
   var L=1.52, nz=48, nx=8, top=[],bot=[],uv=[],iT=[],iB=[],side=[],iS=[];
   function prof(z){ var a=Math.abs(z)/L, w=0.265+0.05*Math.pow(clamp(a/0.78,0,1),2); if(a>0.78){ var q=(a-0.78)/0.22; w*=Math.sqrt(Math.max(0,1-q*q)); } return Math.max(w,0.004); }
@@ -1280,25 +1317,48 @@ function boardGeometry(){
   function G(p,t,ix){ var g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(p,3)); if(t) g.setAttribute('uv',new THREE.Float32BufferAttribute(t,2)); g.setIndex(ix); g.computeVertexNormals(); return g; }
   return [G(top,uv,iT),G(bot,uv,iB),G(side,null,iS)];
 }
-function boardTex(base){
+// Ein Outfit je Level. j/jd: Jacke, hose, ak: Akzente, helm, ruck: Rucksack, b: Boardfarben (hell, mittel, dunkel, Unterseite 1, Unterseite 2), motiv: Boardmuster
+var OUTFIT=[
+  { frau:false, j:0x0f7f8a, jd:0x0b3a4c, hose:0x232d3b, knie:0x33435a, ak:0xffb020, helm:0xc3210f, ruck:0xb8330f, haut:0xd9a07c, haar:0x3a2415, glas:0xff9a3c, b:['#ff7a2a','#d8380f','#7c1a0b','#ffb020','#d8380f'], motiv:0 },
+  { frau:true,  j:0xc8245f, jd:0x5a1238, hose:0x9c8a70, knie:0x7d6d56, ak:0xffd166, helm:0xf2f0ec, ruck:0x3f7d5a, haut:0xe2ad8a, haar:0x5a3218, glas:0x8fd14a, b:['#ff9ec4','#e0407f','#6b1746','#2f9e6e','#ffe08a'], motiv:1 },
+  { frau:false, j:0xf0641a, jd:0x1c2850, hose:0x27304f, knie:0x3a4670, ak:0xffd94a, helm:0x1c2850, ruck:0x8c2f6b, haut:0x8d5a3a, haar:0x17100c, glas:0xff5a4a, b:['#4a63d8','#26357f','#121a45','#ff8a3a','#7a2a86'], motiv:2 },
+  { frau:true,  j:0xf2bf10, jd:0x2b3038, hose:0x2b3038, knie:0x444b56, ak:0xff5a1f, helm:0xf2bf10, ruck:0x2f6f8f, haut:0xe9b999, haar:0xd9a441, glas:0x57c7ff, b:['#ffe14a','#f2a900','#3a2d05','#20262e','#ffd21f'], motiv:3 },
+  { frau:false, j:0x2582d8, jd:0xe6edf4, hose:0x5c6f86, knie:0x73879e, ak:0x0b2a4a, helm:0xe9eef3, ruck:0x12407a, haut:0xcf9470, haar:0x6a4a2c, glas:0x4ad9e8, b:['#dff6ff','#58bfe8','#0f4f8c','#0f4f8c','#bfeeff'], motiv:4 },
+  { frau:true,  j:0x6a38cf, jd:0x1b1538, hose:0x1a1d2b, knie:0x343a55, ak:0xff4fa3, helm:0x20183f, ruck:0xff4fa3, haut:0xa9714c, haar:0xa8321a, glas:0xff6ad5, b:['#8a5cff','#3a1f8c','#100a2a','#ff4fa3','#33e0c8'], motiv:5 }
+], AN=OUTFIT[0], brettC={};
+function kleide(o){ // Farben, Board, Figur und Haare tauschen, ohne den Fahrer neu zu bauen
+  AN=o; if(!rig) return; var R=rig, f=R.farben;
+  [R.torso,R.legs[0],R.legs[1],R.arms[0],R.arms[1]].forEach(function(T){ T.faerbe(); });
+  f.ak.forEach(function(m){ m.color.copy(lin(o.ak)); }); f.helm.color.copy(lin(o.helm)); f.ruck[0].color.copy(lin(o.ruck)); f.ruck[1].color.copy(lin(o.ruck).multiplyScalar(.6)); f.haut.color.copy(lin(o.haut)); f.haar.color.copy(lin(o.haar)); f.glas.color.copy(lin(o.glas));
+  var i=OUTFIT.indexOf(o); if(!brettC[i]) brettC[i]=[boardTex(false,o),boardTex(true,o)]; f.brett[0].map=brettC[i][0]; f.brett[1].map=brettC[i][1]; R.zopf[0].visible=o.frau;
+}
+function outfit(){ return OUTFIT[(state.level-1)%OUTFIT.length]; }
+function boardTex(base,o){
   var c=document.createElement('canvas'), i; c.width=256; c.height=1024; var x=c.getContext('2d');
   function poly(col,p){ x.fillStyle=col; x.beginPath(); p.forEach(function(q,k){ if(k) x.lineTo(q[0],q[1]); else x.moveTo(q[0],q[1]); }); x.fill(); }
-  if(base){ x.fillStyle='#ffb020'; x.fillRect(0,0,256,1024); for(i=0;i<7;i++) poly('#d8380f',[[0,i*170-60],[256,i*170-190],[256,i*170-120],[0,i*170+10]]); }
-  else{ var g=x.createLinearGradient(0,0,0,1024); g.addColorStop(0,'#ff7a2a'); g.addColorStop(0.45,'#d8380f'); g.addColorStop(1,'#7c1a0b'); x.fillStyle=g; x.fillRect(0,0,256,1024);
-    poly('rgba(12,30,52,.92)',[[0,300],[70,210],[112,262],[168,150],[256,290],[256,700],[0,820]]); poly('#f4f8fc',[[168,150],[212,220],[184,208],[166,232],[142,202]]); poly('#f4f8fc',[[70,210],[96,242],[72,238],[46,241]]);
-    x.strokeStyle='rgba(255,176,32,.95)'; x.lineWidth=7; for(i=0;i<3;i++){ x.beginPath(); x.moveTo(0,846+i*22); x.lineTo(256,726+i*22); x.stroke(); } }
+  var F=o.b, m=o.motiv, k; function kreis(col,X,Y,r){ x.fillStyle=col; x.beginPath(); x.arc(X,Y,r,0,7); x.fill(); }
+  if(base){ x.fillStyle=F[3]; x.fillRect(0,0,256,1024);
+    if(m%2===0) for(i=0;i<7;i++) poly(F[4],[[0,i*170-60],[256,i*170-190],[256,i*170-120],[0,i*170+10]]); else for(i=0;i<8;i++) poly(F[4],[[128,i*140-40],[230,i*140+30],[128,i*140+100],[26,i*140+30]]); }
+  else{ var g=x.createLinearGradient(0,0,0,1024); g.addColorStop(0,F[0]); g.addColorStop(0.45,F[1]); g.addColorStop(1,F[2]); x.fillStyle=g; x.fillRect(0,0,256,1024);
+    if(m===0){ poly('rgba(12,30,52,.92)',[[0,300],[70,210],[112,262],[168,150],[256,290],[256,700],[0,820]]); poly('#f4f8fc',[[168,150],[212,220],[184,208],[166,232],[142,202]]); poly('#f4f8fc',[[70,210],[96,242],[72,238],[46,241]]); x.strokeStyle='rgba(255,176,32,.95)'; x.lineWidth=7; for(i=0;i<3;i++){ x.beginPath(); x.moveTo(0,846+i*22); x.lineTo(256,726+i*22); x.stroke(); } }
+    else if(m===1) [[70,190,1.2],[190,330,.9],[80,520,1.1],[185,690,1.3],[80,850,1]].forEach(function(q){ for(k=0;k<6;k++) kreis('#fff4f8',q[0]+Math.cos(k*1.047)*30*q[2],q[1]+Math.sin(k*1.047)*30*q[2],22*q[2]); kreis('#ffd166',q[0],q[1],17*q[2]); }); // Blüten
+    else if(m===2){ kreis('#ff8a3a',128,330,86); kreis('#ffd94a',128,330,58); for(i=0;i<6;i++) poly(i%2?'rgba(18,26,69,.95)':'rgba(122,42,134,.9)',[[0,400+i*80],[70,360+i*80],[150,410+i*80],[256,350+i*80],[256,1024],[0,1024]]); } // Sonnenuntergang
+    else if(m===3){ poly('#20262e',[[170,90],[60,520],[130,500],[80,930],[215,430],[140,450],[230,90]]); } // Blitz
+    else if(m===4) for(i=0;i<16;i++) poly(i%3?'rgba(255,255,255,.55)':'rgba(11,42,74,.65)',[[(i*97)%256,60+i*58],[(i*97)%256+80,100+i*58],[(i*97)%256+18,170+i*58]]); // Eissplitter
+    else { kreis('#fff3d0',150,260,72); kreis(F[1],182,240,64); for(i=0;i<46;i++) kreis(i%5?'#ffffff':'#ff8fd0',(i*83)%256,(i*211)%1024,2+(i*7)%5); poly('#0a0720',[[0,760],[60,650],[110,720],[170,590],[256,740],[256,1024],[0,1024]]); } } // Mondnacht
   var t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding; t.anisotropy=8; return t;
 }
 function makeRider(){
   tA=new THREE.Vector3(); tB=new THREE.Vector3(); tC=new THREE.Vector3(); tS=new THREE.Vector3(); tN=new THREE.Vector3(); tT=new THREE.Vector3(); handM=new THREE.Matrix4();
   function V(x,y,z){ return new THREE.Vector3(x||0,y||0,z||0); }
-  function mat(c,r,m,env){ return new THREE.MeshStandardMaterial({color:lin(c), roughness:r, metalness:m||0, envMap:env?envTex:null, envMapIntensity:env||1}); }
+  function mat(c,r,m,env){ return verschneit(new THREE.MeshStandardMaterial({color:lin(c), roughness:r, metalness:m||0, envMap:env?envTex:null, envMapIntensity:env||1})); }
   // g: Position · carve: Kurvenlage am Boden · pivot: Tricks um den Körperschwerpunkt
   var g=new THREE.Group(), carve=new THREE.Group(), pivot=new THREE.Group(), body=new THREE.Group(); carve.rotation.order='YZX'; pivot.rotation.order='YXZ'; g.add(carve); carve.add(pivot); pivot.position.y=1.15; pivot.add(body); body.position.y=-1.15; riderGroup=pivot;
-  var black=mat(0x15181d,0.65), grey=mat(0x3a414b,0.55), amber=mat(0xffb020,0.6), bootM=mat(0x20252c,0.75), soleM=mat(0xd9dee5,0.8), cloth=new THREE.MeshStandardMaterial({vertexColors:true, roughness:0.88});
+  var black=mat(0x15181d,0.65), grey=mat(0x3a414b,0.55), amber=mat(0xffb020,0.6), bootM=mat(0x20252c,0.75), soleM=mat(0xd9dee5,0.8), cloth=verschneit(new THREE.MeshStandardMaterial({vertexColors:true, roughness:0.88}));
   // Board mit Taillierung, hochgezogener Nose und Tail, Stahlkante, Bindungen und Stiefeln
   var boardG=new THREE.Group(); body.add(boardG); var bg=boardGeometry();
-  [[bg[0],new THREE.MeshStandardMaterial({map:boardTex(false),roughness:0.28,envMap:envTex,envMapIntensity:0.55})],[bg[1],new THREE.MeshStandardMaterial({map:boardTex(true),roughness:0.35,envMap:envTex,envMapIntensity:0.4})],[bg[2],mat(0x9aa4b0,0.35,0.8,1)]].forEach(function(b){ var m=mesh(b[0],b[1]); m.receiveShadow=true; boardG.add(m); });
+  var brett=[new THREE.MeshStandardMaterial({roughness:0.28,envMap:envTex,envMapIntensity:0.55}),new THREE.MeshStandardMaterial({roughness:0.35,envMap:envTex,envMapIntensity:0.4})]; if(!brettC[0]) brettC[0]=[boardTex(false,OUTFIT[0]),boardTex(true,OUTFIT[0])]; brett[0].map=brettC[0][0]; brett[1].map=brettC[0][1];
+  [[bg[0],brett[0]],[bg[1],brett[1]],[bg[2],mat(0x9aa4b0,0.35,0.8,1)]].forEach(function(b){ var m=mesh(b[0],b[1]); m.receiveShadow=true; boardG.add(m); });
   [-1,1].forEach(function(s){
     var f=new THREE.Group(); f.position.set(0,0.03,s*0.5); f.rotation.y=s<0?0.30:-0.12; boardG.add(f); // Bindungswinkel vorne +17°, hinten -7°
     f.add(mesh(new THREE.CylinderGeometry(0.17,0.18,0.035,20),grey,0,0.02,0)); f.add(mesh(rbox(0.52,0.06,0.25,0.028),black,0,0.05,0));
@@ -1308,56 +1368,69 @@ function makeRider(){
     var s1=mesh(new THREE.TorusGeometry(0.125,0.026,8,20,Math.PI),amber,0.17,0.125,0); s1.rotation.y=Math.PI/2; s1.scale.set(1,0.95,1.6); f.add(s1);
     var s2=mesh(new THREE.TorusGeometry(0.15,0.03,8,20,Math.PI),amber,0.02,0.20,0); s2.rotation.order='ZYX'; s2.rotation.set(0,Math.PI/2,-0.55); s2.scale.set(0.95,0.8,1.6); f.add(s2);
   });
-  var J=0x0f7f8a, JD=0x0b3a4c, P0=0x232d3b, AM=0xffb020;
-  var torso=new Tube(40,28,cloth,function(t,a){ if(t>0.655&&t<0.69) return AM; if(t>0.68) return JD; if(t<0.1) return 0x0b2c39; return Math.abs(a-0.75)<0.022?0x0a2430:J; });
-  var legs=[0,1].map(function(){ return new Tube(34,16,cloth,function(t,a){ return a>0.42&&a<0.52?0x33435a:P0; }); });
-  var arms=[0,1].map(function(){ return new Tube(32,16,cloth,function(t){ return t<0.2?JD:(t<0.235?AM:(t>0.93?JD:J)); }); });
+  var ruckM=[mat(0xb8330f,0.8),mat(0x8d2409,0.8)], halsM=mat(0xffb020,0.9), haarM=mat(0x3a2415,0.62), glasM;
+  var torso=new Tube(40,28,cloth,function(t,a){ if(t>0.655&&t<0.69) return AN.ak; if(t>0.68||t<0.1) return AN.jd; return Math.abs(a-0.75)<0.022?0x0a2430:AN.j; });
+  var legs=[0,1].map(function(){ return new Tube(34,16,cloth,function(t,a){ return a>0.42&&a<0.52?AN.knie:AN.hose; }); });
+  var arms=[0,1].map(function(){ return new Tube(32,16,cloth,function(t){ return t<0.2?AN.jd:(t<0.235?AN.ak:(t>0.93?AN.jd:AN.j)); }); });
   [torso,legs[0],legs[1],arms[0],arms[1]].forEach(function(t){ body.add(t.mesh); });
   // Rucksack und Gurte folgen dem Brustkorb
   var chest=new THREE.Group(); body.add(chest); chest.matrixAutoUpdate=false;
-  chest.add(mesh(rbox(0.25,0.62,0.42,0.10),mat(0xb8330f,0.8),-0.31,-0.02,0)); chest.add(mesh(rbox(0.12,0.3,0.32,0.05),mat(0x8d2409,0.8),-0.42,-0.10,0));
+  chest.add(mesh(rbox(0.25,0.62,0.42,0.10),ruckM[0],-0.31,-0.02,0)); chest.add(mesh(rbox(0.12,0.3,0.32,0.05),ruckM[1],-0.42,-0.10,0));
   [-1,1].forEach(function(s){ var st=mesh(new THREE.TorusGeometry(0.255,0.024,6,24,Math.PI*1.15),black,-0.03,0.08,s*0.17); st.rotation.z=-0.35; st.scale.set(1,1.1,1.5); chest.add(st); });
   chest.add(mesh(rbox(0.035,0.035,0.30,0.015),black,0.235,0.06,0));
   // Kopf (Blick lokal nach +x): Helm, Kugelbrille, Halstuch
   var headG=new THREE.Group(); body.add(headG); riderParts.headG=headG; headG.rotation.order='YZX';
   var skin=mat(0xd9a07c,0.6), face=mesh(new THREE.SphereGeometry(0.225,24,18),skin); face.scale.set(0.98,1.12,0.86); headG.add(face);
   var nose=mesh(new THREE.SphereGeometry(0.042,12,10),skin,0.225,-0.045,0); nose.scale.set(1,1.2,0.8); headG.add(nose);
-  var gaiter=mesh(new THREE.SphereGeometry(0.236,24,14,0,Math.PI*2,Math.PI*0.60,Math.PI*0.4),mat(AM,0.9),0.004,-0.01,0); gaiter.scale.set(1,1.15,0.9); headG.add(gaiter);
-  headG.add(mesh(new THREE.CylinderGeometry(0.15,0.185,0.24,20),mat(AM,0.9),-0.03,-0.27,0));
+  var gaiter=mesh(new THREE.SphereGeometry(0.236,24,14,0,Math.PI*2,Math.PI*0.60,Math.PI*0.4),halsM,0.004,-0.01,0); gaiter.scale.set(1,1.15,0.9); headG.add(gaiter);
+  headG.add(mesh(new THREE.CylinderGeometry(0.15,0.185,0.24,20),halsM,-0.03,-0.27,0));
   var hm=mat(0xc3210f,0.24,0.05,0.8); hm.side=THREE.DoubleSide; var hel=mesh(new THREE.SphereGeometry(0.285,32,20,0,Math.PI*2,0,Math.PI*0.53),hm,-0.012,0.045,0); hel.scale.set(1.07,1,0.94); hel.rotation.z=0.16; headG.add(hel);
   var rim=mesh(new THREE.TorusGeometry(0.284,0.018,8,40),black,-0.012,0.03,0), rw=new THREE.Group(); rim.rotation.x=Math.PI/2; rim.scale.set(1.07,0.94,1); rw.add(rim); rw.rotation.z=0.16; headG.add(rw);
   [-1,1].forEach(function(s){ headG.add(mesh(rbox(0.19,0.24,0.07,0.034),black,-0.04,-0.09,s*0.225)); for(var i=0;i<3;i++){ var v=mesh(rbox(0.13,0.02,0.03,0.009),black,-0.12+i*0.115,0.314-Math.abs(i-1)*0.022,s*0.085); v.rotation.z=(1-i)*0.42; headG.add(v); } });
   // Brille: gewölbtes, verspiegeltes Glas mit Rahmen und Band
   function visor(r,h0,h1,ph,m){ var o=mesh(new THREE.SphereGeometry(r,32,12,Math.PI-ph,ph*2,h0,h1-h0),m); o.scale.z=0.92; return o; }
-  headG.add(visor(0.262,Math.PI*0.385,Math.PI*0.60,1.12,black)); headG.add(visor(0.272,Math.PI*0.408,Math.PI*0.578,1.02,new THREE.MeshStandardMaterial({color:lin(0xff9a3c),metalness:1,roughness:0.06,envMap:envTex,envMapIntensity:1.5,emissive:lin(0x35105c),emissiveIntensity:0.35})));
+  headG.add(visor(0.262,Math.PI*0.385,Math.PI*0.60,1.12,black)); headG.add(visor(0.272,Math.PI*0.408,Math.PI*0.578,1.02,glasM=new THREE.MeshStandardMaterial({color:lin(0xff9a3c),metalness:1,roughness:0.06,envMap:envTex,envMapIntensity:1.5,emissive:lin(0x35105c),emissiveIntensity:0.35})));
   var str=mesh(new THREE.CylinderGeometry(0.306,0.306,0.065,36,1,true,Math.PI/2+1.0,Math.PI*2-2.0),new THREE.MeshStandardMaterial({color:lin(0xf2f5f8),roughness:0.8,side:THREE.DoubleSide}),-0.012,0.028,0); str.scale.set(1.03,1,0.93); headG.add(str);
+  // Pferdeschwanz: Kette aus Strähnen, die im Fahrtwind weht und bei Tricks mitschwingt
+  var zopf=[], vor=headG; for(var zi=0;zi<6;zi++){ var zg=new THREE.Group(); zg.position.set(zi?0:-.285,zi?-.125:-.07,0); vor.add(zg); var zr=[.085,.098,.092,.078,.058,.034][zi], zm=mesh(new THREE.SphereGeometry(1,12,9),haarM,0,-.06,0); zm.scale.set(zr,.105,zr*.92); zg.add(zm); if(!zi){ var zb=mesh(new THREE.TorusGeometry(.062,.024,8,16),halsM,0,0,0); zb.rotation.x=Math.PI/2; zg.add(zb); } zopf.push(zg); vor=zg; }
+  [-1,1].forEach(function(s){ var st=mesh(new THREE.SphereGeometry(1,10,8),haarM,-.16,-.10,s*.13); st.scale.set(.10,.14,.07); zopf[0].add(st); st.position.set(.10,.02,s*.10); }); zopf[0].visible=false;
+  // Schneeklumpen im Gesicht, auf Helm, Brust und Rucksack: nur nach einem Sturz sichtbar
+  var batzen=[]; [[.235,.03,.09,.10],[.25,-.05,-.07,.105],[.215,.14,-.01,.095],[.20,-.17,.04,.10],[.12,.29,.06,.11],[-.06,.31,-.09,.12],[.05,.08,.255,.09],[-.03,.04,-.26,.10],[.16,.02,-.18,.085]].forEach(function(b){ batzen.push([headG,b]); }); [[.23,.14,.08,.12],[.21,-.08,-.10,.13],[.24,.02,-.02,.09],[-.40,.18,.08,.15],[-.05,.30,.20,.12],[-.05,.30,-.22,.11]].forEach(function(b){ batzen.push([chest,b]); });
+  batzen=batzen.map(function(b){ var m=mesh(new THREE.IcosahedronGeometry(1,1),shared.powder,b[1][0],b[1][1],b[1][2]); m.rotation.set(rand(0,3),rand(0,3),0); m.userData.r=b[1][3]; m.visible=false; b[0].add(m); return m; });
   // Fäustlinge mit Daumen und Stulpe
   var hands=[0,1].map(function(i){ var h=new THREE.Group(); h.add(mesh(rbox(0.25,0.125,0.17,0.06),black,0.11,0,0)); var th=mesh(rbox(0.13,0.07,0.07,0.033),black,0.09,0.03,i?-0.095:0.095); th.rotation.y=i?0.5:-0.5; h.add(th); var cu=mesh(new THREE.CylinderGeometry(0.105,0.092,0.12,16),grey,-0.02,0,0); cu.rotation.z=Math.PI/2; h.add(cu); body.add(h); return h; });
-  rig={ carve:carve, boardG:boardG, torso:torso, legs:legs, arms:arms, chest:chest, headG:headG, hands:hands, sw:0, swAng:0, land:0,
-    c:{hx:-0.16,hy:1.36,hz:0,lx:0.26,lz:-0.05,open:0.5,by:0.05,bx:0,br:0,hyaw:1.15,hp:0,fx:0.32,fy:-0.42,fz:0.52,bkx:0.34,bky:-0.40,bkz:0.50,gf:0,gb:0,kd:0.1},
-    hip:V(),sh:V(),k:V(),e:V(),a:V(),b:V(),n:V(),f:V(),up:V(),pole:V(),refZ:V(0,0,1),refZn:V(0,0,-1),mid:V(),low:V(),neck:V(),gh:V() };
-  g.position.set(0,0,6); poseRider(0.5); return g;
+  rig={ zopf:zopf, farben:{ak:[amber,halsM],helm:hm,ruck:ruckM,haut:skin,haar:haarM,glas:glasM,brett:brett}, batzen:batzen, pivot:pivot, carve:carve, boardG:boardG, torso:torso, legs:legs, arms:arms, chest:chest, headG:headG, hands:hands, sw:0, swAng:0, land:0,
+    c:{hx:-0.16,hy:1.36,hz:0,lx:0.26,lz:-0.05,open:0.5,by:0.05,bx:0,br:0,hyaw:1.15,hp:0,fx:0.32,fy:-0.42,fz:0.52,bkx:0.34,bky:-0.40,bkz:0.50,gf:0,gb:0,kd:0.1,brk:0,df:0,db:0},
+    hip:V(),sh:V(),k:V(),e:V(),a:V(),b:V(),n:V(),f:V(),up:V(),pole:V(),refZ:V(0,0,1),refZn:V(0,0,-1),mid:V(),low:V(),neck:V(),gh:V(),q:new THREE.Quaternion() };
+  g.position.set(0,0,6); kleide(outfit()); poseRider(0.5); return g;
 }
 function poseRider(dt){
-  if(!rig) return; var R=rig, c=R.c, air=state.airborne, s=air?0:(state.carve||0), fb=air?0:clamp(-currentFB(),-1,1), T=U.time.value, idle=state.mode!=='playing', sp01=clamp(state.speed/28,0,1), i;
+  if(!rig) return; var R=rig, c=R.c, F=state.fall, air=state.airborne, s=air||F?0:(state.carve||0), fb=air||F?0:clamp(currentTempo(),-1,1), T=U.time.value, idle=state.mode!=='playing', sp01=clamp(state.speed/28,0,1), i;
   var grab=air?(state.grabHold||''):'';
   R.land=Math.max(0,R.land-dt*2.6); var L=Math.sin(R.land*Math.PI)*0.30, buzz=(idle||air)?0:Math.sin(T*23)*0.012*sp01+Math.sin(T*9.1)*0.018*sp01, m=R.sw?-1:1;
   var t={ hx:-0.17-s*0.06, hy:1.40-Math.abs(s)*0.17-Math.max(0,fb)*0.14-sp01*0.07-L+buzz+(idle?Math.sin(T*1.7)*0.012:0), hz:-fb*0.12*m, lx:0.26+Math.abs(s)*0.08+Math.max(0,fb)*0.16+L*0.5, lz:-fb*0.20*m,
-    open:0.5*m, by:0.05+Math.abs(Math.sin(s*0.62))*0.17, bx:0, br:0, hyaw:(1.2+s*0.1)*m, hp:-0.04, fx:0.30-s*0.10,fy:-0.42+s*0.16+Math.abs(s)*0.08,fz:0.50+Math.abs(s)*0.08, bkx:0.30+s*0.08,bky:-0.38-s*0.12+Math.abs(s)*0.14,bkz:0.46+Math.abs(s)*0.12, gf:0, gb:0, kd:0.1 };
+    open:0.5*m, by:0.05+Math.abs(Math.sin(s*0.62))*0.17, bx:0, br:0, hyaw:(1.2+s*0.1)*m, hp:-0.04, fx:0.30-s*0.10,fy:-0.42+s*0.16+Math.abs(s)*0.08,fz:0.50+Math.abs(s)*0.08, bkx:0.30+s*0.08,bky:-0.38-s*0.12+Math.abs(s)*0.14,bkz:0.46+Math.abs(s)*0.12, gf:0, gb:0, kd:0.1, brk:0, df:0, db:0 };
+  // Tief in die Kurve: Hüfte runter, Knie beugen, die kurveninnere Hand streift durch den Schnee
+  var kurve=idle?0:s*s*clamp(state.speed/19,.35,1), lage=s*(.62+.42*kurve), gleich=clamp(state.kipp||0,-1,1);
+  if(!air&&!F&&!idle){ t.hy-=kurve*.20; t.lx+=kurve*.14; if(kurve>.5){ if(s*m>0) t.df=1; else t.db=1; t.fx+=.1; } if(fb<-.35){ t.brk=(s>=0?1:-1)*clamp((-fb-.35)*1.7,0,1); t.hy-=.16*Math.abs(t.brk); }
+    if(Math.abs(gleich)>.25||state.wack>.6){ var w=Math.max(Math.abs(gleich),(state.wack||0)*.8); t.lz-=gleich*.42; t.hz-=gleich*.16; t.fy=.10+Math.sin(T*15)*.38*w; t.bky=.12-Math.sin(T*13)*.38*w; t.fz=.66; t.bkz=.64; } }
+  if(F){ var rol=clamp(F.t/F.roll,0,1), auf=sstep(F.roll,F.dauer,F.t); // erst eingerollt mit rudernden Armen, dann sitzend, dann aufstehen
+    t.hy=1.02+.36*auf; t.lx=.52-.2*auf; t.by=.05+.34*(1-rol); t.lz=Math.sin(F.t*9)*.18*(1-auf); t.fy=.25+Math.sin(F.t*13)*.55*(1-auf)-.5*auf; t.fz=.62; t.fx=.15+Math.cos(F.t*11)*.4*(1-auf); t.bky=.2+Math.cos(F.t*12)*.55*(1-auf)-.5*auf; t.bkz=.6; t.bkx=.1+Math.sin(F.t*10)*.4*(1-auf); t.hyaw=(1.2+Math.sin(F.t*(auf>0?26:7))*(auf>0?.45*(1-auf):.5))*m; t.hp=-.25*(1-auf); }
   if(air){ var tuck=clamp(state.airT*3.4,0,1); t.hy=1.42; t.by=0.05+0.30*tuck; t.lx=0.34; t.fy=0.02; t.fz=0.64; t.bky=0.06; t.bkz=0.62; t.fx=t.bkx=0.12; t.hyaw=clamp(1.2*m-state.trickVelY*0.06,-1.5,1.5);
     if(grab==='INDY'){ t.by=0.60; t.br=0.10; t.lx=0.50; t.hy=1.34; t.gb=1; t.fy=0.36; t.fz=0.60; }
     if(grab==='METHOD'){ t.by=0.68; t.bx=-0.42; t.br=-0.75; t.lx=0.06; t.hx=-0.02; t.hy=1.40; t.gf=1; t.kd=-0.55; t.bky=0.44; t.bkz=0.55; } }
   var k=1-Math.exp(-dt*(air?9:11)); for(var q in t) c[q]+=(t[q]-c[q])*k;
   // Neigung in die Kurve, Board steuert mit – unabhängig von Normal- oder Switch-Stand
-  R.carve.rotation.set(-fb*0.05,-s*0.42,-s*0.60);
-  R.boardG.position.set(c.bx,c.by,0); R.boardG.rotation.set(0,0,c.br); R.boardG.updateMatrix();
-  R.hip.set(c.hx,c.hy,c.hz); R.sh.set(c.hx+c.lx,c.hy+Math.sqrt(Math.max(0.3,0.80-c.lx*c.lx-c.lz*c.lz)),c.hz+c.lz);
+  R.carve.rotation.set(-fb*0.05-gleich*.30,-s*0.42-c.brk*1.05,-lage+c.brk*.34); R.carve.position.y=.27*Math.abs(Math.sin(R.carve.rotation.z)); R.carve.updateMatrix(); R.pivot.updateMatrix();
+  var fed=air||F||idle?0:clamp((state.gw||0)-(state.gy||0),-.36,.20), hy=c.hy+fed; // Buckel schlucken: das Board folgt dem Schnee, der Oberkörper bleibt ruhig
+  R.boardG.position.set(c.bx,c.by*(1-.8*Math.abs(kurve)),0); R.boardG.rotation.set(0,0,c.br); R.boardG.updateMatrix();
+  R.hip.set(c.hx,hy,c.hz); R.sh.set(c.hx+c.lx,hy+Math.sqrt(Math.max(0.3,0.80-c.lx*c.lx-c.lz*c.lz)),c.hz+c.lz);
   R.up.subVectors(R.sh,R.hip).normalize(); R.f.set(-Math.sin(c.open),-s*0.10,-Math.cos(c.open)).normalize(); R.n.crossVectors(R.f,R.up).normalize();
   // Rumpf
   R.low.copy(R.hip).addScaledVector(R.up,-0.17); R.neck.copy(R.sh).addScaledVector(R.up,0.15); R.mid.copy(R.low).lerp(R.neck,0.52).addScaledVector(R.n,-0.09);
   var low=R.low,mid=R.mid,neck=R.neck, fl=0.012+0.022*sp01, ro=[0,0];
   R.torso.update(function(t,o){ var u=1-t; return o.set(0,0,0).addScaledVector(low,u*u).addScaledVector(mid,2*u*t).addScaledVector(neck,t*t); },
-    function(t,a){ var w=1+Math.sin(t*46+a*2)*0.014*(1-t)+Math.sin(T*26+a*3+t*14)*fl*(1-sstep(0.05,0.5,t)); ro[0]=curveAt(RIDER_SIDE,t)*w; ro[1]=curveAt(RIDER_DEPTH,t)*w; return ro; }, R.refZn, R.f);
+    function(t,a){ var w=1+Math.sin(t*46+a*2)*0.014*(1-t)+Math.sin(T*26+a*3+t*14)*fl*(1-sstep(0.05,0.5,t)); if(AN.frau) w*=t>.55?.88:t>.25?.86+.16*Math.abs(t-.4)/.15*.5:1; ro[0]=curveAt(RIDER_SIDE,t)*w; ro[1]=curveAt(RIDER_DEPTH,t)*w; return ro; }, R.refZn, R.f);
   var mx=R.chest.matrix; tC.crossVectors(R.n,R.up).normalize(); mx.makeBasis(R.n,R.up,tC); R.mid.copy(R.hip).lerp(R.sh,0.66).addScaledVector(R.n,-0.03); mx.setPosition(R.mid); R.chest.matrixWorldNeedsUpdate=true;
   // Beine: Knöchel sitzen fest in der Bindung
   for(i=0;i<2;i++){ var z=i?1:-1; R.a.copy(R.hip); R.a.y-=0.09; R.a.z+=z*0.155; R.b.set(-0.10,0.40,z*0.5).applyMatrix4(R.boardG.matrix); R.pole.set(1,c.kd,z*(i?0.55:0.42)); solveIK(R.a,R.b,0.72,0.66,R.pole,R.k);
@@ -1367,39 +1440,86 @@ function poseRider(dt){
     R.b.copy(R.a).addScaledVector(R.f,i?-c.bkz:c.fz).addScaledVector(R.n,i?c.bkx:c.fx); R.b.y+=i?c.bky:c.fy;
     if(!idle) R.b.y+=Math.sin(T*5.3+i*2)*0.018;
     var ga=i?c.gb:c.gf; if(ga>0.01){ R.gh.set(i?0.34:-0.36,0.02,i?0.10:-0.12).applyMatrix4(R.boardG.matrix); R.b.lerp(R.gh,ga); }
+    var gd=i?c.db:c.df; if(gd>.02){ R.gh.set((s>=0?1:-1)*1.5,.05,-.25); R.gh.sub(R.carve.position).applyQuaternion(R.q.copy(R.carve.quaternion).conjugate()); R.gh.y-=1.15; R.gh.applyQuaternion(R.q.copy(R.pivot.quaternion).conjugate()); R.gh.y+=1.15; R.b.lerp(R.gh,gd); }
     R.pole.copy(R.n).multiplyScalar(-0.55); R.pole.y-=0.9; R.pole.addScaledVector(R.f,d*0.25); solveIK(R.a,R.b,0.52,0.50,R.pole,R.e);
     R.arms[i].update(bendCurve(R.a,R.e,R.b,0.12),function(t,a){ var r=curveAt(RIDER_ARM,t)*(1+Math.sin(t*50+a)*0.028+Math.sin(T*30+a*2+t*18)*fl*0.6); ro[0]=r; ro[1]=r; return ro; },R.n,R.n);
     var h=R.hands[i]; h.position.copy(R.b); tA.subVectors(R.b,R.e).normalize(); tC.crossVectors(tA,R.up); if(tC.lengthSq()<0.01) tC.copy(R.n); tC.normalize(); tB.crossVectors(tC,tA); handM.makeBasis(tA,tB,tC); h.quaternion.setFromRotationMatrix(handM); }
   R.headG.position.copy(R.sh).addScaledVector(R.up,0.27); R.headG.position.y+=0.17; R.headG.position.addScaledVector(R.n,0.03); R.headG.rotation.set(0,c.hyaw,c.hp+Math.sin(T*2.1)*0.012);
+  if(AN.frau){ var we=.22+.80*sp01+(air?clamp(-state.velY*.05,-.3,.5)+Math.abs(state.trickVelX||0)*.06:0)+(F?.5:0); R.zopf.forEach(function(z,i){ z.rotation.z=i?-.05*sp01+Math.sin(T*(5+sp01*7)-i*.9)*(.05+.09*sp01):-we+Math.sin(T*3.1)*.06; z.rotation.x=i?Math.sin(T*(4+sp01*4)-i*.8+1)*(.05+.05*sp01):-s*.45; }); }
+  var sn=SCHNEE.value; R.batzen.forEach(function(b){ b.visible=sn>.04; if(b.visible) b.scale.set(1,.72,.9).multiplyScalar(b.userData.r*Math.min(1,.25+sn)); });
 }
 // Körperprofile: [Position entlang des Körperteils, Radius]
-var RIDER_SIDE=[[0,0.17],[0.09,0.315],[0.2,0.315],[0.42,0.285],[0.7,0.33],[0.84,0.31],[0.94,0.17],[1,0.13]], RIDER_DEPTH=[[0,0.15],[0.09,0.255],[0.2,0.25],[0.42,0.215],[0.68,0.235],[0.84,0.185],[0.94,0.14],[1,0.12]];
+var RIDER_SIDE=[[0,0.02],[0.05,0.27],[0.09,0.315],[0.2,0.315],[0.42,0.285],[0.7,0.33],[0.84,0.31],[0.94,0.17],[1,0.13]], RIDER_DEPTH=[[0,0.02],[0.05,0.215],[0.09,0.255],[0.2,0.25],[0.42,0.215],[0.68,0.235],[0.84,0.185],[0.94,0.14],[1,0.12]];
 var RIDER_LEG=[[0,0.17],[0.12,0.205],[0.3,0.188],[0.5,0.152],[0.66,0.155],[0.85,0.155],[1,0.172]], RIDER_ARM=[[0,0.10],[0.1,0.150],[0.28,0.135],[0.5,0.112],[0.7,0.112],[0.93,0.090],[1,0.088]];
 
-function spawnGate(){ state.gateNext=state.time+diff().tor*rand(.9,1.1); var z=-125, reach=2.5+6.5*(state.time-state.gateT), gx=clamp(rand(-TRACK+4,TRACK-4),state.gateX-reach,state.gateX+reach); state.gateX=gx; state.gateT=state.time; // vom vorigen Tor aus immer erreichbar
-  var o={type:'gate', mesh:makeGate(), x:gx, z:z, half:3.4, scored:false}; o.mesh.position.set(gx,0,z); scene.add(o.mesh); obstacles.push(o); }
+function spawnGate(){ state.gateNext=state.time+diff().tor*rand(.9,1.1); var eng=3.6-.8*haerte(KUR.s), z=6-(KUR.lueckeFuerTor(KUR.s+131)-KUR.s), reach=2.5+6.5*(state.time-state.gateT), gx=clamp(rand(-TRACK+4,TRACK-4),state.gateX-reach,state.gateX+reach); state.gateX=gx; state.gateT=state.time; // vom vorigen Tor aus immer erreichbar
+  var o={type:'gate', mesh:makeGate(eng), x:gx, z:z, half:eng, scored:false}; hin(o,(KUR.boden(gx-3.4,KUR.s+6-z)+KUR.boden(gx+3.4,KUR.s+6-z))/2-.15); }
 function spawnObstacle(){
-  var roll=Math.random(), mx=mood.mix, c1=mx[0], c2=c1+mx[1], c3=c2+mx[2]; var x=rand(-TRACK+2, TRACK-2); var z=-125;
-  if(roll<c1){ var bump={type:'bump', mesh:makeBump(), x:rand(-TRACK+3.5,TRACK-3.5), z:z, used:false}; bump.mesh.position.set(bump.x,0,z); scene.add(bump.mesh); obstacles.push(bump); if(Math.random()<.45) spawnFlakeArc(bump.x,z); }
-  else if(roll<c2){ var o1={type:'tree', mesh:makeTree(), x:x, z:z, r:1.2}; o1.mesh.position.set(x,0,z); scene.add(o1.mesh); obstacles.push(o1); }
-  else if(roll<c3){ var o2={type:'rock', mesh:makeRock(), x:x, z:z, r:1.1}; o2.mesh.position.set(x,0,z); scene.add(o2.mesh); obstacles.push(o2); }
+  var roll=Math.random(), mx=mood.mix, c1=mx[0], c2=c1+mx[1], c3=c2+mx[2], z=-125, s=KUR.s+131, id=KUR.abschnitt(s).id, x, n=0; // Schanzen (c1) setzt der Streckenplan in piste.js
+  if(roll<c1||(id==='buckel'&&roll<c3&&Math.random()<.5)) return;
+  do x=rand(-TRACK+2,TRACK-2); while(!KUR.frei(x,s,2.4)&&++n<8); if(n>=8) return;
+  if(roll<c3){ var kahl=id==='grat'||id==='gletscher', baum=roll<c2&&!kahl; function setz(x,z){ hin({type:baum?'tree':'rock', fels:id!=='gletscher', mesh:baum?makeTree():makeRock(id!=='gletscher'), x:x, z:z, r:baum?1.2:1.1}); }
+    var h=haerte(s), gr=Math.random()<h*.75?(Math.random()<h*.5?2:1):0, sd=x>0?-1:1; setz(x,z); // weiter unten stehen Hindernisse in Gruppen: erst Paare mit Durchfahrt, dann Slalomgassen
+    if(gr===1&&KUR.frei(x+sd*7,s,2.4)) setz(x+sd*7,z-1.5); else if(gr===2) [1,2].forEach(function(i){ var q=x+sd*(i===1?5.5:1), w=s+i*17; if(KUR.frei(q,w,2.4)&&KUR.lueckeFuerTor(w)===w) setz(q,z-i*17); }); }
   else spawnItem(x,z);
   if(Math.random()<.10) spawnItem(rand(-TRACK+2,TRACK-2),z-7); // zusätzliche Items zwischen den Hindernissen
 }
 
-function resetGame(){ resetSwipe(); ACT.reset(); state.boost=0; fade=null; lvFlash=0.001; state.missed=0; state.missTotal=0; state.landT=0; state.gateX=0; state.gateT=0; state.gateNext=0; state.maxLives=diff().lives; state.bumpJump=false; state.score=0; state.dist=0; state.lives=state.maxLives; state.bonusPts=0; state.tricks=0; state.speed=0; state.baseSpeed=14; state.time=0; state.playerX=0; state.velX=0; state.playerY=0; state.velY=0; state.airborne=false; state.invuln=0; state.spawnT=0.6; state.rotX=0; state.rotY=0; state.trickRotX=0; state.trickRotY=0; state.trickVelX=0; state.trickVelY=0; state.grabKind=''; padInput.spin=0; padInput.flip=0; padInput.grab=''; shell.classList.remove('airborne'); obstacles.forEach(function(o){ scene.remove(o.mesh); }); obstacles=[]; trD.length=0; spD.forEach(function(p){ p.life=0; }); shake=0; state.carve=0; state.airT=0; state.grabHold=''; if(rig){ rig.sw=0; rig.swAng=0; rig.land=0; } if(player){ player.visible=true; player.position.set(0,0,6); if(riderGroup) riderGroup.rotation.set(0,0,0); } startLevel(); updateHUD(); }
-function startGame(){ if(!scene) return; tilt.calibrated=false; /* Haltung beim Start = Mitte */ initAudio(); restartIn=0; levelDirty=false; resetGame(); state.mode='playing'; startOverlay.hidden=true; overOverlay.hidden=true; shell.classList.remove('menu'); camPos.set(0,4,13.2); camLook.set(0,1.2,-12); camera.fov=state.baseFov; btnPause.disabled=false; btnPause.textContent='Pause'; setStatus('Los geht\u2019s! <strong>Neigen zum Lenken</strong>, über einen <strong>Bump</strong> fahren zum Springen – in der Luft links wischen für <strong>Tricks</strong>!'); pokeUI(); }
+function resetGame(){ resetSwipe(); ACT.reset(); state.boost=0; fade=null; lvFlash=0.001; state.missed=0; state.missTotal=0; state.landT=0; state.gateX=0; state.gateT=0; state.gateNext=0; state.maxLives=diff().lives; state.bumpJump=false; state.score=0; state.dist=0; state.lives=state.maxLives; state.bonusPts=0; state.tricks=0; state.speed=0; state.baseSpeed=14; state.time=0; state.playerX=0; state.velX=0; state.playerY=0; state.velY=0; state.airborne=false; state.invuln=0; state.spawnT=0.6; state.rotX=0; state.rotY=0; state.trickRotX=0; state.trickRotY=0; state.trickVelX=0; state.trickVelY=0; state.grabKind=''; padInput.spin=0; padInput.flip=0; padInput.grab=''; shell.classList.remove('airborne'); obstacles.forEach(function(o){ KUR.welt.remove(o.mesh); }); obstacles=[]; KUR.reset(); state.fall=null; state.gy=state.gw=state.playerY=KUR.boden(0,0); state.hoch=0; state.wack=0; state.kipp=0;  state.kante=0; state.kanteT=0; state.pop=0; SCHNEE.value=0; blick(0); scrollGround(0); trD.length=0; spD.forEach(function(p){ p.life=0; }); shake=0; state.carve=0; state.airT=0; state.grabHold=''; if(rig){ rig.sw=0; rig.swAng=0; rig.land=0; } if(player){ player.visible=true; player.position.set(0,state.gy,6); player.rotation.set(-Math.atan(KUR.neigung()),0,0); if(riderGroup) riderGroup.rotation.set(0,0,0); } startLevel(); updateHUD(); }
+function startGame(){ if(!scene) return; tilt.calibrated=false; /* Haltung beim Start = Mitte */ initAudio(); restartIn=0; levelDirty=false; resetGame(); state.mode='playing'; startOverlay.hidden=true; overOverlay.hidden=true; shell.classList.remove('menu'); camPos.set(0,4,13.2); camLook.set(0,1.2,-12); camera.fov=state.baseFov; btnPause.disabled=false; btnPause.textContent='Pause'; setStatus('Los geht\u2019s! <strong>Neigen zum Lenken</strong>, über eine <strong>Schneeschanze</strong> fahren zum Springen – in der Luft links wischen für <strong>Tricks</strong>!'); pokeUI(); }
 function syncPause(){ document.body.classList.toggle('game-paused',state.mode==='paused'); var pS=document.getElementById('btnPauseSound'); if(pS) pS.textContent=muted?'Ton einschalten':'Ton ausschalten'; var pF=document.getElementById('btnPauseFs'); if(pF) pF.textContent=document.fullscreenElement||fakeFull?'Vollbild beenden':'Vollbild'; // Pausenmenü zeigen, solange pausiert und die Einstellungen zu sind
   var on=state.mode==='paused'&&settingsPanel.hidden; document.getElementById('pauseOverlay').hidden=!on; document.getElementById('btnPauseGame').hidden=state.mode!=='playing';
   if(on) document.getElementById('pauseText').textContent='Level '+state.level+': '+levelName(state.level)+' · '+Math.floor(state.score)+' Punkte';
 }
 function pauseGame(){ if(state.mode==='playing'){ state.mode='paused'; btnPause.textContent='Weiter'; shell.classList.remove('ui-hidden'); document.body.classList.remove('ui-hidden'); clearTimeout(uiTimer); } else if(state.mode==='paused'){ state.mode='playing'; btnPause.textContent='Pause'; pokeUI(); } syncPause(); }
 function gameOver(why){ document.getElementById('overReason').textContent=why||'Keine Herzen mehr.'; updateHUD(); state.mode='over'; shell.classList.remove('ui-hidden'); document.body.classList.remove('ui-hidden'); clearTimeout(uiTimer); document.getElementById('finalScore').textContent=Math.floor(state.score); document.getElementById('finalText').textContent='Level '+state.level+' ('+levelName(state.level)+') · Distanz: '+Math.floor(state.dist)+' m · Tricks: '+state.tricks+' · Bonus gesamt: '+Math.floor(state.bonusPts)+' Punkte'; overOverlay.hidden=false; btnPause.disabled=true; restartIn=8; updateRestart(); [440,330,247].forEach(function(f,i){ setTimeout(function(){ beep(f,0.25,'triangle',0.06); },i*150); }); }
-function doJump(boost){
-  if(state.mode!=='playing'||state.airborne) return;
-  state.airborne=true; state.velY= boost? 13.5 : 9.5; state.trickRotX=0; state.trickRotY=0; state.trickVelX=0; state.trickVelY=0; state.grabTime=0; state.grabKind='';
-  state.airT=0; state.grabHold=''; shell.classList.add('airborne'); emitSpray(state.playerX,0,6.6,boost?26:14,1.0,2.6,0,1.1); whump(boost?0.5:0.3,900,0.22);
+function doJump(boost,vy){ // boost: Absprung von einer Schanze
+  if(state.mode!=='playing'||state.airborne||state.fall) return;
+  if(!boost&&KUR.rampe(state.playerX,7)){ state.pop=state.time+.7; return; } // auf der Schanze: genau an der Kante abdrücken gibt extra Höhe
+  gasHalt(); state.airborne=true; state.velY=vy||9.5; state.trickRotX=0; state.trickRotY=0; state.trickVelX=0; state.trickVelY=0; state.grabTime=0; state.grabKind='';
+  state.airT=0; state.grabHold=''; shell.classList.add('airborne'); emitSpray(state.playerX,0,6.6,boost?46:18,1.2,boost?4:2.8,0,1.15); whump(boost?0.5:0.3,900,0.22);
   beep(boost?620:520,0.09,'sine',0.05);
+}
+function abflug(k){ // Schanzenkante erreicht
+  var pop=state.pop>state.time, v=k.vy*(.84+.16*clamp(state.speed/20,.5,1.35))+(pop?2.1:0), pkt=(k.a.pkt+(pop?25:0))*ACT.mal(); state.pop=0; state.playerY=k.H+KUR.boden(k.x,k.s-1); state.bumpJump=true;
+  doJump(true,v); if(k.a.stoss) state.velX=-k.seite*k.a.stoss; state.score+=pkt; showTrick((pop?'⚡ PERFEKT ABGEDRÜCKT · ':'⛰ ')+k.a.name+' +'+pkt); if(pop) beep(990,.1,'triangle',.05);
+}
+// ---------- Sturz: Überschlag nach vorn oder hinten, der Fahrer rollt durch den Schnee, sitzt kurz und steht wieder auf ----------
+function sturz(dir,text,kosten,warum){
+  if(state.fall||state.mode!=='playing') return; var n=diffId==='leicht'||state.speed<18?1:2, roll=n>1?1.45:1.05, x0=riderGroup?riderGroup.rotation.x:0, voll=Math.PI*2, ziel=-dir*n*voll;
+  ziel=Math.round((x0+ziel)/voll)*voll; if((ziel-x0)*-dir<voll*.55) ziel-=dir*voll;
+  state.fall={t:0,dir:dir,roll:roll,dauer:roll+.8,x0:x0,x1:ziel,y0:riderGroup?riderGroup.rotation.y:0,hop:[0,.52,roll*.78],i:0}; state.airborne=false; state.velY=0; state.boost=0; shell.classList.remove('airborne'); endSwipeTrick(); swQueue.k='';
+  state.invuln=roll+1.9; state.wack=state.kipp=0; showTrick(text); shake=1; beep(140,.25,'sawtooth',.06); aufprall(1.3); blick(state.camMode===2?1:.62); ACT.weh(kosten,warum);
+}
+function aufprall(k){ emitSpray(state.playerX,.2,6,Math.round(120*k),3.4,5.5*k,0,1.7,.45); whump(1.1*k,1500,.5); shake=Math.max(shake,.75*k); SCHNEE.value=1; ACT.buzz(60); }
+function sturzTick(dt){
+  var F=state.fall, t=F.t+=dt, k=clamp(t/F.roll,0,1), h=0; state.speed*=Math.exp(-dt*(t<F.roll?1.15:2.2)); if(state.speed<4) state.speed=4; state.velX*=Math.exp(-dt*2.5);
+  while(F.i<2&&t>=F.hop[F.i+1]){ F.i++; aufprall(F.i===1?.95:.6); } // jeder Aufschlag wirbelt neuen Schnee auf
+  if(F.i<2){ var a=F.hop[F.i], b=F.hop[F.i+1]; h=Math.sin((t-a)/(b-a)*Math.PI)*(F.i?.42:1.0); }
+  state.playerY=state.gy+h-.28*Math.sin(k*Math.PI); if(k<1&&h<.35) emitSpray(state.playerX,.1,6.3,Math.round(dt*150),1.5,2.6,0,1.3);
+  if(riderGroup){ var e=1-Math.pow(1-k,1.5); riderGroup.rotation.set(F.x0+(F.x1-F.x0)*e,F.y0+((rig?rig.swAng:0)-F.y0)*e+Math.sin(k*Math.PI)*.5,Math.sin(k*Math.PI*2)*.22); }
+  if(t>F.roll&&Math.random()<dt*45) emitSpray(state.playerX,rand(1.0,1.9),6,2,.8,.8,0,.6,.7); // Schnee abschütteln
+  if(t>=F.dauer){ state.fall=null; state.landT=.8; if(riderGroup) riderGroup.rotation.set(0,rig?rig.swAng:0,0); }
+}
+// Schnee auf Brille und Kamera: klatscht auf und rutscht langsam herunter
+var blickC=null;
+function blick(k){
+  if(!blickC){ if(!k) return; blickC=document.createElement('canvas'); blickC.width=blickC.height=384; blickC.style.cssText='position:absolute;inset:0;width:100%;height:115%;pointer-events:none;z-index:3;opacity:0'; shell.insertBefore(blickC,shell.querySelector('.hud')); }
+  if(blickC.anim) blickC.anim.cancel(); if(!k) return;
+  var x=blickC.getContext('2d'), i, j; x.clearRect(0,0,384,384);
+  for(i=0;i<(k>.9?30:20);i++){ var a=rand(0,6.283), q=rand(.45,.78)*Math.pow(rand(.5,1),k>.9?.9:.4)*384*.72, cx=192+Math.cos(a)*q, cy=170+Math.sin(a)*q, r=rand(10,k>.9?44:30); for(j=0;j<9;j++){ var px=cx+rand(-r,r)*.8, py=cy+rand(-r,r)*.7, rr=r*rand(.25,.7), g=x.createRadialGradient(px-rr*.2,py-rr*.3,rr*.1,px,py,rr); g.addColorStop(0,'rgba(255,255,255,.95)'); g.addColorStop(.7,'rgba(228,238,248,.85)'); g.addColorStop(1,'rgba(200,218,236,0)'); x.fillStyle=g; x.beginPath(); x.arc(px,py,rr,0,7); x.fill(); } }
+  if(blickC.animate) blickC.anim=blickC.animate(REDUCED?[{opacity:k},{opacity:0}]:[{opacity:0,transform:'translateY(-2%) scale(1.06)'},{opacity:k,transform:'none',offset:.05},{opacity:k*.9,transform:'translateY(1%)',offset:.45},{opacity:0,transform:'translateY(13%)'}],{duration:k>.9?3200:2300,easing:'ease-in'});
+}
+// Gleichgewicht: hektisches Umkanten oder zu weit vor/zurück in Buckeln und nach der Landung wirft den Fahrer um
+function balance(dt,fb){
+  var q=diff().sturz*(.85+.35*haerte(KUR.s)), zone=Math.max(KUR.buckel(),state.nachL>0?1.3:0), a=Math.abs(fb); state.nachL=Math.max(0,(state.nachL||0)-dt);
+  state.wack=Math.max(0,state.wack-dt*.5); var st=Math.abs(state.carve)>.25?Math.sign(state.carve):0; // zählt nur mehrfaches Umkanten in weniger als 0,45 Sekunden, ruhiger Slalom ist immer sicher
+  if(st&&st!==state.kante){ var her=state.time-(state.kanteT||0); if(state.kante&&her<.45&&diffId!=='leicht') state.wack+=(.62-her)*.95*q*clamp(state.speed/18,.5,1.3); state.kante=st; state.kanteT=state.time; }
+  if(zone>.2&&a>.6) state.kipp+=Math.sign(fb)*(a-.42)*zone*q*.95*dt; else state.kipp*=Math.exp(-dt*2.4);
+  if(ACT.rausch>0){ state.wack=Math.min(state.wack,.6); state.kipp=clamp(state.kipp,-.6,.6); return; }
+  if(Math.abs(state.kipp)>.55&&!state.warnt){ state.warnt=1; showTrick(state.kipp>0?'⚠ ZU WEIT VORN':'⚠ ZU WEIT HINTEN'); beep(420,.1,'square',.03); } else if(Math.abs(state.kipp)<.3&&state.wack<.6) state.warnt=0;
+  if(Math.abs(state.kipp)>=1) sturz(state.kipp>0?1:-1,state.kipp>0?'💥 ÜBERSCHLAG NACH VORN':'💥 HINTENÜBER GEKIPPT',16,'Gleichgewicht verloren');
+  else if(state.wack>=1) sturz(state.carve>0?1:-1,'💥 KANTE VERSCHNITTEN',16,'Verkantet');
 }
 
 function updateHUD(){
@@ -1418,9 +1538,9 @@ function evaluateLanding(){
   var messy = remainderX>1.5 || remainderY>1.15;
   if(messy && (Math.abs(state.trickRotX)>1.4 || Math.abs(state.trickRotY)>1.2)){
     // unsaubere Landung nach halbfertigem Trick
-    state.invuln=1.2; beep(140,0.25,'sawtooth',0.07);
-    showTrick('💥 UNSAUBER GELANDET'); shake=1; emitSpray(state.playerX,0.2,6,70,3.2,5,0,1.6); whump(1.1,1400,0.5);
-    ACT.weh(28,'Sturz nach Trick');
+    var vorn=Math.abs(state.trickRotX)>.8?state.trickRotX>0:state.trickRotY>0; state.trickVelX=state.trickVelY=0;
+    if(ACT.rausch>0){ showTrick('UNSAUBER, ABER GEHALTEN'); emitSpray(state.playerX,0.2,6,70,3.2,5,0,1.6); }
+    else sturz(vorn?1:-1,vorn?'💥 ÜBERSCHLAG NACH VORN':'💥 ÜBERSCHLAG NACH HINTEN',28,'Sturz nach Trick');
   } else {
     var pts=0, names=[];
     if(flips>0){ pts+=flips*150; names.push(flips>1? flips+'× FRONTFLIP':'FRONTFLIP'); }
@@ -1434,7 +1554,7 @@ function evaluateLanding(){
   }
   state.bumpJump=false;
   // Halbe Drehung: Fahrer fährt sichtbar rückwärts (Switch) weiter statt zurückzuspringen
-  if(rig){ if(Math.abs(halfTurns)%2===1) rig.sw=rig.sw?0:1; rig.swAng=rig.sw*Math.PI; rig.land=1; if(riderGroup) riderGroup.rotation.set(-(state.trickRotX-flips*Math.PI*2),(state.trickRotY-halfTurns*Math.PI)+rig.swAng,0); }
+  if(rig){ if(Math.abs(halfTurns)%2===1) rig.sw=rig.sw?0:1; rig.swAng=rig.sw*Math.PI; rig.land=1; if(riderGroup&&!state.fall) riderGroup.rotation.set(-(state.trickRotX-flips*Math.PI*2),(state.trickRotY-halfTurns*Math.PI)+rig.swAng,0); }
   state.trickRotX=0; state.trickRotY=0; state.grabTime=0; state.grabKind=''; state.grabHold='';
 }
 function airSpin(inp,vel,rot,step,dt){ // Neigung -> Drehgeschwindigkeit in rad/s
@@ -1449,17 +1569,17 @@ function missGate(){
   setStatus(last?'<strong>Letzte Chance!</strong> Das nächste Tor musst du durchfahren oder überspringen, sonst ist Ende.':'<strong>Tor verpasst!</strong> '+state.missed+' von '+diff().miss+' erlaubten Auslassern in Folge. Ein durchfahrenes Tor setzt den Zähler zurück.');
 }
 function update(dt){
-  state.time+=dt; updateSwipe(dt);
+  state.time+=dt; updateSwipe(dt); var sVor=KUR.s;
   state.baseSpeed=Math.min(30,14+Math.min(5,(state.level-1)*0.9)+Math.min(9,(state.time-state.gateTime0)*0.2))*settings.speedFactor*diff().speed;
-  var fb=currentFB();
-  // Boden: nach vorn neigen = sanft abbremsen, nach hinten neigen = beschleunigen. In der Luft bleibt das Tempo konstant.
-  if(!state.airborne){
-    state.boost=Math.max(0,(state.boost||0)-dt); var targetSpeed=clamp(state.baseSpeed-(fb>0?fb*7:fb*8), 6, state.baseSpeed+9)+(state.boost>0?13:0)+(ACT.rausch>0?4:0);
-    state.speed+=(targetSpeed-state.speed)*Math.min(1, dt*(fb>0.05?0.7:2.2));
+  var fb=state.fall?0:state.airborne?currentFB():currentTempo(), quer=Math.max(0,Math.abs(state.carve)-.4)/.6;
+  // Boden: Gas und Bremse wirken stufenlos, leicht = sanft, weit = stark. Starke Kurven bremsen ebenfalls. In der Luft bleibt das Tempo konstant.
+  if(!state.airborne&&!state.fall){
+    state.boost=Math.max(0,(state.boost||0)-dt); var br=Math.max(0,-fb), targetSpeed=clamp(state.baseSpeed+(fb>0?fb*9:(state.baseSpeed-5)*-br)-quer*quer*state.baseSpeed*.34, 5, state.baseSpeed+9)+(1-br)*((state.boost>0?13:0)+(ACT.rausch>0?4:0)+KUR.tempo()*(.6+.4*haerte(KUR.s))+4*haerte(KUR.s));
+    state.speed+=(targetSpeed-state.speed)*Math.min(1, dt*(br>0?.8+2.6*br:quer>.3?1.3:fb>0?1+fb:2.2));
   }
-  state.dist+=state.speed*dt;
+  state.dist+=state.speed*dt; scrollGround(state.speed*dt);
   state.score+=state.speed*dt*0.35;
-  var s=currentSteer(); state.steer=s;
+  var s=state.fall?0:currentSteer(); state.steer=s;
   // fills
   var pctLR=s*50; fillLR.style.left=pctLR<0?(50+pctLR)+'%':'50%'; fillLR.style.width=Math.abs(pctLR)+'%';
   var pctFB=fb*50; fillFB.style.left=pctFB<0?(50+pctFB)+'%':'50%'; fillFB.style.width=Math.abs(pctFB)+'%';
@@ -1467,7 +1587,17 @@ function update(dt){
   // Im Sprung lenkt die Neigung die Flugrichtung, aber träger als auf der Kante
   var targetVel=s*(state.airborne?9:13);
   state.velX+=(targetVel-state.velX)*Math.min(1,dt*(state.airborne?3:6));
-  state.playerX=clamp(state.playerX+state.velX*dt, -TRACK+0.8, TRACK-0.8);
+  var nx=clamp(state.playerX+state.velX*dt, -TRACK+0.8, TRACK-0.8);
+  if(!state.airborne&&KUR.wand(state.playerX,nx)) state.velX*=.2; else state.playerX=nx; // steile Schanzenflanke lässt sich nicht hochfahren
+  // Gelände: am Boden folgt das Board dem Schnee, an einer Schanzenkante hebt der Fahrer ab
+  state.gy=KUR.boden(state.playerX,KUR.s);
+  if(!state.airborne&&!state.fall){
+    var K=KUR.absprung(state.playerX,sVor,KUR.s);
+    if(K&&(K.id!=='welle'||state.speed>13)) abflug(K);
+    else if(state.playerY-state.gy>.45){ doJump(true,.5); } // von einer Flanke gerutscht
+    else state.playerY=state.gy;
+  }
+  state.gw+=(state.gy-state.gw)*Math.min(1,dt*5.5); state.hoch=Math.max(0,state.playerY-state.gy);
 
   // Tricks: Der Neigungswinkel bestimmt direkt das Dreh-Tempo. Gerade halten beendet die Drehung,
   // dann richtet sich der Fahrer von selbst zur nächsten sauberen Landeposition aus.
@@ -1481,7 +1611,7 @@ function update(dt){
     state.trickRotX += state.trickVelX*dt;
     state.trickRotY += state.trickVelY*dt;
     // Landehilfe: kurz über dem Boden zieht die Drehung sanft auf die nächste volle Umdrehung
-    if(state.playerY<diff().assist && state.velY<0){
+    if(state.hoch<diff().assist && state.velY<0){
       var nx=Math.round(state.trickRotX/(Math.PI*2))*Math.PI*2, ny=Math.round(state.trickRotY/Math.PI)*Math.PI;
       var snapK=Math.min(1, dt*9);
       state.trickRotX += (nx-state.trickRotX)*snapK;
@@ -1494,56 +1624,63 @@ function update(dt){
     state.airT+=dt; state.grabHold=grabNow;
     if(grabNow){ state.grabTime+=dt; if(grabNow==='METHOD' || !state.grabKind) state.grabKind=grabNow; }
     if(riderGroup){ riderGroup.rotation.x=-state.trickRotX; riderGroup.rotation.y=state.trickRotY+(rig?rig.swAng:0); }
-    if(state.airT<0.5 && Math.random()<dt*40) emitSpray(state.playerX, state.playerY, 6.4, 1, 0.5, 0.6);
+    if(state.airT<0.5 && Math.random()<dt*40) emitSpray(state.playerX, state.hoch, 6.4, 2, 0.5, 0.6);
     // Fortschritt der Drehung im Flug-Badge anzeigen
     var fp=Math.abs(state.trickRotX)/(Math.PI*2), sp=Math.abs(state.trickRotY)/(Math.PI*2);
     if(state.grabKind && state.grabTime>0.15){ airBadge.textContent='✋ '+state.grabKind+' GRAB'; }
     else if(fp>0.08||sp>0.08){ airBadge.textContent=(fp>sp?(state.trickRotX>=0?'FRONTFLIP ':'BACKFLIP ')+Math.round(fp*100):'SPIN '+Math.round(sp*360))+(fp>sp?' %':'°'); }
     else { airBadge.textContent=''; }
-    if(state.playerY<=0){ state.playerY=0; state.velY=0; state.airborne=false; state.trickVelX=0; state.trickVelY=0; shell.classList.remove('airborne'); var im=clamp(state.airT,0.4,1.3); emitSpray(state.playerX, 0, 6, Math.round(44*im), 2.6, 3.4*im, 0, 1.4); whump(0.75*im,700,0.35); shake=Math.max(shake,0.35*im); evaluateLanding(); }
-  } else {
+    if(state.playerY<=state.gy&&(state.velY<=0||state.airT>.2)){ state.playerY=state.gy; state.hoch=0; state.velY=0; state.nachL=.55; state.airborne=false; state.trickVelX=0; state.trickVelY=0; shell.classList.remove('airborne'); var im=clamp(state.airT,0.4,1.3); emitSpray(state.playerX, 0, 6, Math.round(80*im), 3, 4*im, 0, 1.5); whump(0.75*im,700,0.35); shake=Math.max(shake,0.35*im); evaluateLanding(); }
+  } else if(state.fall) { state.carve*=Math.exp(-dt*8); sturzTick(dt); }
+  else {
     state.carve+=(clamp(state.velX/12,-1,1)*0.75+s*0.25-state.carve)*Math.min(1,dt*9);
     if(riderGroup){ var rk=Math.min(1,dt*10); riderGroup.rotation.x-=riderGroup.rotation.x*rk; riderGroup.rotation.y+=((rig?rig.swAng:0)-riderGroup.rotation.y)*rk; riderGroup.rotation.z=0; }
-    // Schneefontäne an der belasteten Kante, bei Geradeausfahrt nur feiner Staub
-    var ce=Math.abs(state.carve), want=(ce>0.22?ce*95:7)*state.speed/20*dt, cnt=Math.floor(want)+(Math.random()<want%1?1:0);
-    if(cnt) emitSpray(state.playerX+Math.sign(state.carve)*0.25*ce, 0, 6.7, cnt, 0.5+ce*0.8, 0.7+ce*3.4, -Math.sign(state.carve)*ce*4.2, 0.7+ce*0.7);
+    // Schneefontäne an der belasteten Kante: je tiefer die Kurve und je schneller, desto höher der Schneevorhang. Geradeaus nur feiner Staub.
+    var ce=Math.abs(state.carve), tb=clamp(state.speed/20,.3,1.5), sd=Math.sign(state.carve), qb=rig?Math.abs(rig.c.brk):0, voll=MOBILE?300:540, want=((ce>0.2?ce*ce*voll:9)+qb*voll*.9)*tb*dt, cnt=Math.floor(want)+(Math.random()<want%1?1:0);
+    if(cnt){ emitSpray(state.playerX+sd*.28*ce,0,6.5,cnt,0.45+ce*0.9+qb*1.3,0.8+ce*ce*8.2*tb+qb*5,-sd*ce*7*tb,0.75+ce*1.15+qb*.8,.38); }
+    balance(dt,fb); if(state.mode!=='playing') return;
   }
   updateSpray(dt); updateTrail(dt); poseRider(dt);
   if(state.invuln>0) state.invuln-=dt;
   if(state.airborne) state.landT=0.5; else if(state.landT>0) state.landT-=dt; // kurze Schonzeit nach der Landung
-  if(player){ player.position.x=state.playerX; player.position.y=state.playerY; player.visible = !(state.invuln>0 && Math.floor(state.invuln*12)%2===0 && state.mode==='playing'); }
+  if(player){ player.position.x=state.playerX; player.position.y=state.playerY;
+    var gz=state.fall?0:(KUR.boden(state.playerX,KUR.s+.7)-KUR.boden(state.playerX,KUR.s-.7))/1.4, gq=state.airborne||state.fall?0:(KUR.boden(state.playerX+.5,KUR.s)-KUR.boden(state.playerX-.5,KUR.s)), nk=Math.min(1,dt*(state.airborne?2.5:16)); // Board liegt am Hang an
+    player.rotation.x+=((state.airborne?.10-Math.atan(KUR.neigung())*.8:Math.atan(clamp(gz,-1.1,1.1)-KUR.neigung()))-player.rotation.x)*nk; player.rotation.z+=(Math.atan(clamp(gq,-.7,.7))-player.rotation.z)*nk;
+    player.visible = !(!state.fall && state.invuln>0 && Math.floor(state.invuln*12)%2===0 && state.mode==='playing'); }
 
-  // ground scroll
-  scrollGround(state.speed*dt);
   // spawn
   state.spawnT-=dt; var interval=clamp(1.9-(state.level-1)*0.07-(state.time-state.gateTime0)*0.003,1.1,1.9)/diff().dens;
   if(state.time>=state.gateNext){ spawnGate(); state.spawnT=Math.max(state.spawnT,.6); } // Tore im eigenen Takt, davor und dahinter bleibt Platz
-  else if(state.spawnT<=0&&state.gateNext-state.time>.5){ spawnObstacle(); state.spawnT=interval*rand(0.75,1.3); }
+  else if(state.spawnT<=0&&state.gateNext-state.time>.5){ spawnObstacle(); state.spawnT=interval*(1.12-.42*haerte(KUR.s))*rand(0.75,1.3); }
   ACT.gang.tick(dt); if(state.mode!=='playing') return;
-  if(!state.lernt&&ACT.gang.liste.length&&ACT.gang.liste[0].d<12){ state.lernt=true; showTrick(DM.touch()?'LINKS TIPPEN = WEGCHECKEN':'X = WEGCHECKEN'); DM.pulse('tap',4000); }
+  if(!state.lernt&&ACT.gang.liste.length&&ACT.gang.liste[0].d<12){ state.lernt=true; showTrick('GEGENLENKEN = ABDRÄNGEN'); }
   // obstacles
   for(var i=obstacles.length-1;i>=0;i--){
-    var o=obstacles[i]; o.z+=state.speed*dt; o.mesh.position.z=o.z;
+    var o=obstacles[i]; o.z=6-(o.s-KUR.s);
     if(o.type==='star' && o.mesh.userData.spin) o.mesh.userData.spin.rotation.y+=dt*3;
     var dz=o.z-6;
-    if(o.mesh.userData.item){ animItem(o,state.time); if(takeItem(o,dz)){ scene.remove(o.mesh); obstacles.splice(i,1); continue; } }
-    // bump launch
-    if(o.type==='bump' && !o.used && Math.abs(dz)<1.4 && Math.abs(state.playerX-o.x)<2.4 && !state.airborne){
-      o.used=true; state.bumpJump=true; state.score+=10; showTrick('⛰️ BUMP! +10'); doJump(true); setStatus('<strong>Bump getroffen!</strong> Du fliegst – jetzt <strong>vor/zurück oder seitlich neigen</strong> für einen Trick!');
-    }
-    if(o.type==='gate' && !o.scored && dz>0.6){ o.scored=true; if(Math.abs(state.playerX-o.x)<o.half-0.4){ var tp=50*ACT.mal(); state.score+=tp; ACT.plus(4); beep(880,0.12,'sine',0.06); showTrick('⛩️ TOR +'+tp); state.missed=0; state.lvGates++; }
+    if(o.mesh.userData.item){ animItem(o,state.time); if(takeItem(o,dz)){ KUR.welt.remove(o.mesh); obstacles.splice(i,1); continue; } }
+    if(o.type==='gate' && !o.scored && dz>0.6){ o.scored=true; if(Math.abs(state.playerX-o.x)<o.half-0.4&&!state.fall){ var tp=50*ACT.mal(); state.score+=tp; ACT.plus(4); beep(880,0.12,'sine',0.06); showTrick('⛩️ TOR +'+tp); state.missed=0; state.lvGates++; }
+      else if(state.fall) spawnFloat('STURZ – TOR ZÄHLT NICHT','bonus');
       else if(state.airborne || state.landT>0) spawnFloat('SPRUNG – TOR ZÄHLT NICHT','bonus');
       else { missGate(); if(state.mode!=='playing') break; } }
-    if(o.type==='star' && !o.taken && Math.abs(dz)<1.4 && Math.abs(state.playerX-o.x)<1.4 && state.playerY<2.6){ o.taken=true; state.score+=25*ACT.mal(); ACT.plus(7); starBurst(o.mesh.position.x,1.25+o.mesh.position.y,o.mesh.position.z); [1180,1580,2090].forEach(function(f,k){ setTimeout(function(){ beep(f,0.09,'triangle',0.05); },k*55); }); scene.remove(o.mesh); obstacles.splice(i,1); continue; }
-    if((o.type==='tree'||o.type==='rock') && state.invuln<=0 && Math.abs(dz)<1.1 && Math.abs(state.playerX-o.x)<(o.r+0.55) && state.playerY<0.9){
+    if(o.type==='star' && !o.taken && Math.abs(dz)<1.4 && Math.abs(state.playerX-o.x)<1.4 && state.hoch<2.6){ o.taken=true; state.score+=25*ACT.mal(); ACT.plus(7); starBurst(o.x,1.25+state.gy,o.z); [1180,1580,2090].forEach(function(f,k){ setTimeout(function(){ beep(f,0.09,'triangle',0.05); },k*55); }); KUR.welt.remove(o.mesh); obstacles.splice(i,1); continue; }
+    // In der Luft verletzt kein Hindernis: drüberspringen gibt Punkte, darauf landen federt den Fahrer wieder ab
+    if((o.type==='tree'||o.type==='rock') && state.airborne && !o.oben && Math.abs(dz)<1.2 && Math.abs(state.playerX-o.x)<o.r+.5){
+      var hoehe=o.type==='tree'?2.7:1.35;
+      if(state.velY<0&&state.hoch<hoehe){ o.oben=true; var vz=state.airT; evaluateLanding(); emitSpray(o.x,hoehe*.8,o.z,o.type==='tree'?70:40,2,3.4,0,1.4); whump(.7,o.type==='tree'?1900:1100,.3);
+        if(!state.fall){ state.airborne=false; doJump(true,7.2); state.airT=Math.min(vz,.2); var op=40*ACT.mal(); state.score+=op; spawnFloat((o.type==='tree'?'🌲 AUF DEM WIPFEL +':o.fels?'🪨 AUF DEM FELS +':'🧊 AUF DEM EIS +')+op,'bonus'); } }
+      else if(dz>0){ o.oben=true; var up=20*ACT.mal(); state.score+=up; if(o.type==='tree'&&state.hoch<4.5) emitSpray(o.x,Math.min(4,state.hoch),o.z,45,1.8,2,0,1.3); spawnFloat('DRÜBER! +'+up,'bonus'); }
+    }
+    if((o.type==='tree'||o.type==='rock') && !state.airborne && !(o.oben&&dz>-1.5) && state.invuln<=0 && Math.abs(dz)<1.1 && Math.abs(state.playerX-o.x)<(o.r+0.55) && state.hoch<0.9){
       // Hindernis getroffen: kostet Energie und Tempo. Im Adrenalin-Rausch kracht man einfach hindurch.
       state.invuln=1; emitSpray(o.x, 0.7, 5.4, 85, 2.8, 5.2, 0, 1.6); whump(0.9,1600,0.45); shake=Math.max(shake,0.7);
-      scene.remove(o.mesh); obstacles.splice(i,1); ACT.knall(o.x,1.1,6,o.type==='tree'?0x9fe0b0:0x8fd4ff,.9);
-      if(ACT.weh(24,o.type==='tree'?'Gegen den Baum gefahren':'Gegen den Eisklotz gefahren')){ state.speed*=.5; spawnFloat(o.type==='tree'?'BAUM!':'EISKLOTZ!','bad'); beep(130,.22,'square',.05); if(state.mode!=='playing') break; }
+      KUR.welt.remove(o.mesh); obstacles.splice(i,1); ACT.knall(o.x,1.1,6,o.type==='tree'?0x9fe0b0:0x8fd4ff,.9);
+      if(!(ACT.rausch>0)){ state.speed*=.72; sturz(1,o.type==='tree'?'💥 BAUM! ÜBERSCHLAG':o.fels?'💥 FELS! ÜBERSCHLAG':'💥 EISKLOTZ! ÜBERSCHLAG',24,o.type==='tree'?'Gegen den Baum gefahren':o.fels?'Gegen den Fels gefahren':'Gegen den Eisklotz gefahren'); if(state.mode!=='playing') break; }
       else { state.score+=100; state.bonusPts+=100; spawnFloat('DURCHBRUCH +100','bonus'); state.invuln=.1; }
       updateHUD(); continue;
     }
-    if(o.z>66){ scene.remove(o.mesh); obstacles.splice(i,1); }
+    if(o.z>66){ KUR.welt.remove(o.mesh); obstacles.splice(i,1); }
   }
   if(state.mode==='playing'&&!state.airborne){ var G=goals(state.level); if(state.score-state.lvScore>=G.pts||state.lvGates>=G.gates||state.lvTricks>=G.tricks) levelDone(); }
   // Kamera-Perspektiven (Augen-Button): weiche Übergänge zwischen 5 Modi
@@ -1553,14 +1690,16 @@ function update(dt){
     else if(state.camMode===2){ tp=[px, 2.55+py, 5.55]; tl=[px*0.92+state.velX*0.12, 0.7+py*0.55, -14]; modeFov=8; if(riderParts.headG) riderParts.headG.visible=false; } // Helm-Kamera
     else if(state.camMode===3){ tp=[Math.min(px+7.6,15.4), 2.5+py*0.5, 6.2]; tl=[px, 1.5+py, 5.2]; }                          // Seite
     else if(state.camMode===4){ tp=[px*0.8+1.6, 2.5+py*0.4, -0.6]; tl=[px, 1.3+py*0.9, 7]; }                            // Front
-    else { tp=[px*0.72, 4.0+py*0.5, 13.2]; tl=[px*0.88, 1.2+py*0.7, -12]; }                                      // Verfolger
+    else { tp=[px*0.72, 3.7+py*0.74, 13.0+Math.min(3,state.hoch*.3)]; tl=[px*0.88, 1.2+py*0.98, -12]; }                                      // Verfolger
     if(state.camMode!==2 && riderParts.headG) riderParts.headG.visible=true;
+    if(state.camMode<2&&state.fall){ tp[1]-=.9; tp[2]-=1.6; tl[1]+=1.4; tl[2]=0; }
+    if(state.camMode!==2) tp[1]+=KUR.tief(6-tp[2]); tl[1]+=KUR.tief(6-tl[2])*(state.camMode<2?.62:1); if(state.camMode<2){ KUR.ort(0,6-tl[2],0,ORT); tl[0]+=ORT.x*.8; } // Blick geht in die nächste Kurve
     var ck=Math.min(1, dt*(state.camMode===2?14:4.5));
-    camPos.x+=(tp[0]-camPos.x)*ck; camPos.y+=(tp[1]-camPos.y)*ck; camPos.z+=(tp[2]-camPos.z)*ck;
+    camPos.x+=(tp[0]-camPos.x)*ck; camPos.y+=(tp[1]-camPos.y)*ck; camPos.z+=(tp[2]-camPos.z)*ck; var cg=KUR.boden(clamp(camPos.x,-TRACK,TRACK),KUR.s+6-camPos.z)+KUR.tief(6-camPos.z)+1.1; if(camPos.y<cg) camPos.y=cg;
     camLook.x+=(tl[0]-camLook.x)*Math.min(1,dt*7); camLook.y+=(tl[1]-camLook.y)*Math.min(1,dt*7); camLook.z+=(tl[2]-camLook.z)*Math.min(1,dt*7);
     camera.position.copy(camPos); camera.lookAt(camLook);
     shake=Math.max(0,shake-dt*2.4); if(shake>0&&!REDUCED){ camera.position.x+=rand(-1,1)*0.16*shake*shake; camera.position.y+=rand(-1,1)*0.16*shake*shake; }
-    camera.rotateZ(-state.carve*(state.camMode===2?0.16:(state.camMode<2?0.075:0)));
+    camera.rotateZ(-state.carve*(REDUCED?.05:state.camMode===2?0.26:(state.camMode<2?0.13:0))); if(state.fall&&state.camMode===2&&!REDUCED&&riderGroup) camera.rotateX(riderGroup.rotation.x); // Helm-Kamera macht den Überschlag mit
     var targetFov=state.baseFov+modeFov+clamp((state.speed-14)*0.6,0,17)+(state.airborne?3:0);
     camera.fov += (targetFov-camera.fov)*Math.min(1,dt*3); camera.updateProjectionMatrix();
   }
@@ -1569,10 +1708,10 @@ function update(dt){
 
 function frame(dt){
   dt=ACT.schritt(dt); ACT.fluss[2]=state.mode==='playing'?state.speed:0; if(state.mode!=='paused'){ var tz=state.mode==='playing'?clamp((state.speed-20)/16,0,1)*.75+(state.boost>0?.6:0):0; ACT.bild.tempo+=(Math.min(1,tz)-ACT.bild.tempo)*Math.min(1,dt*5); ACT.tick(dt,state.airborne?.4:1); }
-  if(state.mode!=='paused'){ updateBursts(dt); updateFade(dt); updateWind(dt); updateSnowfall(dt,state.mode==='playing'?state.speed:(state.mode==='idle'&&!REDUCED?7:0)); if(drift) drift.material.uniforms.wx.value+=(1.5+wind.g*7)*dt; }
+  if(state.mode!=='paused'){ updateBursts(dt); updateFade(dt); updateWind(dt); if(SCHNEE.value>0&&!state.fall) SCHNEE.value=Math.max(0,SCHNEE.value-dt*.17); updateSnowfall(dt,state.mode==='playing'?state.speed:(state.mode==='idle'&&!REDUCED?7:0)); if(drift) drift.material.uniforms.wx.value+=(1.5+wind.g*7)*dt; }
   menuTimers(dt);
   if(state.mode==='playing') update(dt);
-  else if(state.mode!=='paused'){ if(state.mode==='idle'){ if(!REDUCED) scrollGround(dt*7); menuCamera(dt); } updateSpray(dt); poseRider(dt); if(player) player.visible=true; }
+  else if(state.mode!=='paused'){ if(state.mode==='idle'){ if(!REDUCED) scrollGround(dt*7); menuCamera(dt); } updateSpray(dt); if(state.fall){ var vs=state.speed; sturzTick(dt); state.speed=state.mode==='over'?0:vs; if(player) player.position.y=state.playerY; } poseRider(dt); if(player) player.visible=true; if(state.mode==='idle'&&player){ state.gy=state.gw=KUR.boden(0,KUR.s); player.position.y=state.gy; player.rotation.x+=(Math.atan((KUR.boden(0,KUR.s+.7)-KUR.boden(0,KUR.s-.7))/1.4-KUR.neigung())-player.rotation.x)*Math.min(1,dt*8); } }
   updateAudio(dt);
 }
 var manualTime=false;
@@ -1583,8 +1722,8 @@ function animate(){
 }
 if(/[?&]debug\b/.test(location.search)){ // Testhilfen, nur mit ?debug in der Adresse
   window.advanceTime=function(ms){ manualTime=true; for(var i=0,n=Math.max(1,Math.round(ms/16.667));i<n;i++) frame(1/60); ACT.render(); };
-  window.snowDebug={act:ACT, state:state, wind:wind, tilt:tilt, rig:function(){ return rig; }, pivot:function(){ return riderGroup; }, obstacles:function(){ return obstacles; }, info:function(){ return renderer.info; }, audio:function(){ return snd&&{ctx:audioCtx,snd:snd,master:master}; }, clear:function(){ obstacles.forEach(function(o){ scene.remove(o.mesh); }); obstacles.length=0; }, live:function(){ manualTime=false; },
-    put:function(type,x,z,y,ci){ if(/flake|heart|klee|snowman/.test(type)){ var it=addItem(type,x,z,y); if(ci!==undefined&&type==='flake'){ it.ci=ci; it.mesh.userData.item.material=FLAKES[ci].m; } return; } var o={type:type,x:x,z:z}; o.mesh={tree:makeTree,rock:makeRock,bump:makeBump,gate:makeGate,star:makeStar}[type](); if(type==='tree') o.r=1.2; if(type==='rock') o.r=1.1; if(type==='gate') o.half=3.4; o.mesh.position.set(x,0,z); scene.add(o.mesh); obstacles.push(o); }};
+  window.snowDebug={get kurs(){ return KUR; }, sturz:sturz, schnee:SCHNEE, get player(){ return player; }, get cam(){ return camera; }, frame:frame, act:ACT, state:state, wind:wind, tilt:tilt, rig:function(){ return rig; }, pivot:function(){ return riderGroup; }, obstacles:function(){ return obstacles; }, info:function(){ return renderer.info; }, audio:function(){ return snd&&{ctx:audioCtx,snd:snd,master:master}; }, clear:function(){ obstacles.forEach(function(o){ KUR.welt.remove(o.mesh); }); obstacles.length=0; }, live:function(){ manualTime=false; },
+    put:function(type,x,z,y,ci){ if(/flake|heart|klee|snowman/.test(type)){ var it=addItem(type,x,z,y); if(ci!==undefined&&type==='flake'){ it.ci=ci; it.mesh.userData.item.material=FLAKES[ci].m; } return; } var o={type:type,x:x,z:z}; o.mesh={tree:makeTree,rock:makeRock,gate:makeGate,star:makeStar}[type](); if(type==='tree') o.r=1.2; if(type==='rock') o.r=1.1; if(type==='gate') o.half=3.4; hin(o); }};
 }
 
 // Auto-Start: Fullscreen + Neigung + Spiel in einem Schritt
@@ -1624,10 +1763,9 @@ document.getElementById('btnJump').addEventListener('click', function(){ doJump(
 window.addEventListener('keydown', function(e){
   if(e.code==='ArrowLeft'||e.code==='KeyA'){ keys.left=true; e.preventDefault(); }
   if(e.code==='ArrowRight'||e.code==='KeyD'){ keys.right=true; e.preventDefault(); }
-  if(e.code==='ArrowDown'){ keys.down=true; e.preventDefault(); }
-  if(e.code==='ArrowUp'){ keys.up=true; e.preventDefault(); }
+  if(e.code==='ArrowDown'){ if(!e.repeat) keys.halt=false; keys.down=true; e.preventDefault(); }
+  if(e.code==='ArrowUp'){ if(!e.repeat) keys.halt=false; keys.up=true; e.preventDefault(); }
   if(e.code==='Space'){ doJump(false); e.preventDefault(); }
-  if((e.code==='KeyX'||e.code==='ShiftLeft'||e.code==='ShiftRight')&&!e.repeat&&ACT.gang) ACT.gang.check(0);
   if(e.code==='KeyS'&&!e.repeat) schub();
   if(e.code==='KeyQ') padInput.spin=-1;
   if(e.code==='KeyE') padInput.spin=1;
@@ -1730,6 +1868,15 @@ function settleRotation(sy,now){
   calibrateTilt(); tilt.baseRoll=0; rot.since=0;
   if(state.mode==='playing') showTrick(rot.angle%180?'QUERFORMAT AKTIV':'HOCHFORMAT AKTIV');
 }
+// Kurzer Ruck am Handy (Oberkante zu dir ziehen) = Absprung. Danach zählt die Neigung für Tricks erst wieder, wenn das Handy zurück in der Mitte war.
+var ruckL=[], ruckZeit=0;
+function ruck(now,dp){
+  ruckL.push([now,dp]); while(ruckL.length&&now-ruckL[0][0]>190) ruckL.shift();
+  if(tilt.sperre&&(Math.abs(tilt.fb)<.28||now>tilt.sperre)) tilt.sperre=0;
+  if(!tilt.active||state.mode!=='playing'||state.airborne||state.fall||now-ruckZeit<700||ruckL.length<3) return;
+  var hoch=-1e9; ruckL.forEach(function(q){ hoch=Math.max(hoch,q[1]); }); if((hoch-dp)*settings.sens<9.5) return;
+  ruckZeit=now; ruckL.length=0; tilt.sperre=now+450; doJump(false);
+}
 function handleOrientation(e){
   if(e.gamma===null && e.beta===null) return;
   tilt.seen=true; tilt.gamma=e.gamma||0; tilt.beta=(e.beta===null?42:e.beta);
@@ -1744,11 +1891,12 @@ function handleOrientation(e){
   if(rot.since){ settleRotation(sy,now); return; }
   if(!tilt.calibrated) calibrateTilt();
   var dp=tilt.basePitch-tilt.pitch; if(dp>180) dp-=360; if(dp<-180) dp+=360;
-  var rawSteer=clamp((tilt.roll-tilt.baseRoll)*settings.sens/16,-1,1), rawFB=clamp(dp*settings.sens/18,-1,1); // + = Oberkante nach vorn gekippt
+  var rawSteer=clamp((tilt.roll-tilt.baseRoll)*settings.sens/16,-1,1), rawFB=clamp(dp*settings.sens/GAS.winkel,-1,1); // + = Oberkante nach vorn gekippt
   // Totzone gegen Handzittern + Tiefpass-Glättung: ruhige, präzise Steuerung statt Wackeln
   if(Math.abs(tilt.roll-tilt.baseRoll)>50){ rawSteer=0; rawFB=0; } // Handy wird gerade gedreht
   if(Math.abs(rawSteer)<0.07) rawSteer=0;
   if(Math.abs(rawFB)<0.07) rawFB=0;
+  ruck(now,dp);
   tilt.steerX += (rawSteer - tilt.steerX)*0.45;
   tilt.fb += (rawFB - tilt.fb)*0.45;
   gammaVal.textContent='Seitlich: '+Math.round(tilt.roll)+'° · Steuer: '+tilt.steerX.toFixed(2);
@@ -1761,7 +1909,7 @@ function enableTilt(){
     window.addEventListener('deviceorientation', handleOrientation);
     tilt.active=true;
     document.getElementById('btnTilt').textContent='📱 Neigung aktiv ✓';
-    setStatus('<strong>Neigung aktiv!</strong> Halte das Handy so, wie du spielen willst, die Haltung beim Start ist die Mitte. Links/rechts = carven, nach vorn = sanft bremsen, nach hinten = schneller.');
+    setStatus('<strong>Neigung aktiv!</strong> Halte das Handy so, wie du spielen willst, die Haltung beim Start ist die Mitte. Links/rechts = carven, nach vorn = Gas, nach hinten = Bremse, kurzer Ruck nach hinten = Sprung.');
   }
   if(typeof DeviceOrientationEvent!=='undefined' && typeof DeviceOrientationEvent.requestPermission==='function'){
     DeviceOrientationEvent.requestPermission().then(function(r){ if(r==='granted') on(); else setStatus('Neigungs-Zugriff nicht erlaubt – Tastatur/Touch geht weiterhin.'); }).catch(function(){ setStatus('Neigung konnte nicht aktiviert werden.'); });
@@ -1816,8 +1964,7 @@ document.querySelectorAll('[data-download]').forEach(function(btn){ btn.addEvent
 
 // Boot
 var ok=initThree();
-if(ok){ // pre-spawn a few bumps/obstacles for idle view
-  for(var i=0;i<6;i++){ spawnObstacle(); obstacles[obstacles.length-1].z=-15-i*18; obstacles[obstacles.length-1].mesh.position.z=obstacles[obstacles.length-1].z; }
+if(ok){
   syncMenus(); animate(); updateHUD();
 }
 })();

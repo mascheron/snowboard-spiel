@@ -5,7 +5,7 @@
 const VERSION = 'spiele-v3';
 const DATEIEN = [
   'index.html', 'flug.html', 'jetski.html', 'tuktuk.html', 'monkey.html',
-  'daumen.js?v=2', 'action.js?v=2', 'pwa.js', 'monkey/spiel.js?v=3',
+  'daumen.js?v=2', 'action.js?v=2', 'action.js?v=3', 'piste.js?v=1', 'pwa.js', 'monkey/spiel.js?v=3',
   'monkey/figuren.webp', 'monkey/welt1.webp', 'monkey/welt2.webp', 'monkey/welt3.webp', 'monkey/welt4.webp',
   'motorrad.html', 'motorrad/strecke.js?v=1', 'motorrad/maschinen.js?v=1', 'motorrad/spiel.js?v=1',
   'lib/three-r128.min.js', 'lib/schriften.css', 'lib/bricolage-grotesque.woff2', 'lib/nunito-sans.woff2',

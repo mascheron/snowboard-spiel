@@ -197,6 +197,7 @@
   .trick-toast{ top:calc(118px + var(--st)); } .hint{ bottom:auto!important; top:calc(160px + var(--st)); }
   @media (orientation:landscape) and (max-height:560px){ .trick-toast{ top:64px; } .hint{ top:66px; } }
   @media (max-width:560px){ .hud{ gap:4px; } .stat{ padding:4px 7px; gap:4px; } .stat.lvl{ flex:none; } #hName,.stat.pts small{ display:none; } .stat svg{ width:16px; } .stat i{ width:20px; } }
+  @media (max-width:389px){ .hud{ gap:3px; padding-left:5px; } .stat{ padding:4px 5px; gap:3px; font-size:.8rem; } .stat i{ width:17px; } .hearts{ gap:0; } }
   @media (prefers-reduced-motion:reduce){ .dm .puls{ animation:none; } }
 </style>
 </head>
@@ -282,6 +283,7 @@
     <div class="over-row"><button class="btn" id="btnStay" type="button">Anhalten</button><button class="btn" id="btnMenu" type="button">Startbildschirm</button></div>
   </div></section>
 </main>
+<script src="bildschirm.js?v=1"></script>
 <script src="pwa.js"></script>
 <script src="daumen.js?v=2"></script>
 <script src="action.js?v=2"></script>

@@ -9,7 +9,7 @@ const DATEIEN = [
   'monkey/figuren.webp', 'monkey/welt1.webp', 'monkey/welt2.webp', 'monkey/welt3.webp', 'monkey/welt4.webp',
   'motorrad.html', 'motorrad/strecke.js?v=1', 'motorrad/maschinen.js?v=1', 'motorrad/spiel.js?v=1',
   'lib/three-r128.min.js', 'lib/schriften.css', 'lib/bricolage-grotesque.woff2', 'lib/nunito-sans.woff2',
-  'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'
+  'bildschirm.js?v=1', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'
 ];
 const WARTEZEIT = 4000;
 

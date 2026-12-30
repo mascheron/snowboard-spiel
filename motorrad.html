@@ -43,7 +43,7 @@
   .game-shell:not(.faehrt) .dm{ visibility:hidden; }
   .pause-btn{ position:absolute; left:50%; margin-left:-24px; bottom:calc(10px + var(--sb)); z-index:7; width:48px; height:48px; border-radius:50%; border:2px solid rgba(255,255,255,.65); background:var(--glass); color:#fff; display:grid; place-items:center; cursor:pointer; opacity:.85; }
   .toast{ position:absolute; left:50%; top:25%; z-index:6; transform:translateX(-50%) scale(.9); background:rgba(214,66,8,.78); color:#fff; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:clamp(1rem,2.8vw,1.5rem); padding:7px 16px; border-radius:14px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .15s,transform .15s; text-shadow:0 1px 3px rgba(50,14,0,.8); } .toast.show{ opacity:1; transform:translateX(-50%); }
-  .hint{ position:absolute; left:50%; top:33%; z-index:6; transform:translateX(-50%); width:max-content; max-width:min(82vw,460px); text-align:center; background:var(--glass); color:#fff; font-size:.92rem; font-weight:700; line-height:1.35; padding:9px 15px; border-radius:14px; opacity:0; pointer-events:none; transition:opacity .25s; } .hint.show{ opacity:1; }
+  .hint{ position:absolute; left:50%; top:33%; z-index:6; transform:translateX(-50%); width:max-content; max-width:min(82%,460px); text-align:center; background:var(--glass); color:#fff; font-size:.92rem; font-weight:700; line-height:1.35; padding:9px 15px; border-radius:14px; opacity:0; pointer-events:none; transition:opacity .25s; } .hint.show{ opacity:1; }
   .ampel{ position:absolute; left:50%; top:15%; z-index:6; transform:translateX(-50%); display:flex; gap:9px; background:rgba(8,12,18,.9); padding:11px 14px; border-radius:16px; } .ampel i{ width:28px; height:28px; border-radius:50%; background:#2a1512; } .ampel i.an{ background:#ff2a1a; box-shadow:0 0 16px #ff2a1a; } .ampel.gruen i{ background:#2fe05a; box-shadow:0 0 16px #2fe05a; }
   .flash{ position:absolute; inset:0; pointer-events:none; z-index:4; opacity:0; background:radial-gradient(ellipse at center,rgba(179,38,30,0) 45%,rgba(179,38,30,.75) 100%); }
 
@@ -70,8 +70,8 @@
   @media (orientation:landscape) and (max-height:560px){
     .start{ background:linear-gradient(90deg,rgba(4,18,34,.6) 0,rgba(4,18,34,.05) 36%,rgba(4,18,34,.05) 58%,rgba(4,18,34,.66) 100%); }
     .su{ flex-direction:row; justify-content:space-between; gap:12px; padding-top:10px; padding-bottom:8px; } .su-top{ width:27%; } .su h1{ font-size:1.7rem; } .su-games{ grid-template-columns:1fr 1fr; gap:6px; } .su-game{ min-height:46px; font-size:.78rem; padding:5px 7px; gap:5px; } .su-game svg{ width:21px; height:21px; }
-    .su-bottom{ width:40%; gap:6px; margin-top:0; justify-content:center; } .wahl{ padding:4px; } .wahl>button{ height:44px; } #radWesen{ display:none; } .werte{ padding:3px 6px 2px; } .su-go{ min-height:46px; font-size:1.2rem; } .seg button{ min-height:40px; } .su-links button{ min-height:30px; font-size:.86rem; }
-    #karte{ width:88px; height:88px; } .toast{ top:20%; } .hint{ top:34%; max-width:52vw; } .ampel{ top:8%; } .panel{ max-width:560px; padding:12px 16px; } .panel h2{ font-size:1.25rem; } td{ padding:2px 8px; } table{ font-size:.82rem; margin-bottom:8px; } .panel p{ margin:2px 0 6px; } .btn.primary{ min-height:44px; margin-bottom:6px; } .btn{ min-height:42px; }
+    .su-bottom{ width:40%; gap:6px; margin-top:0; padding-top:30px; justify-content:center; } .wahl{ padding:4px; } .wahl>button{ height:44px; } #radWesen{ display:none; } .werte{ padding:3px 6px 2px; } .su-go{ min-height:46px; font-size:1.2rem; } .seg button{ min-height:40px; } .su-links button{ min-height:30px; font-size:.86rem; }
+    #karte{ width:88px; height:88px; } .toast{ top:20%; } .hint{ top:34%; max-width:52%; } .ampel{ top:8%; } .panel{ max-width:560px; padding:12px 16px; } .panel h2{ font-size:1.25rem; } td{ padding:2px 8px; } table{ font-size:.82rem; margin-bottom:8px; } .panel p{ margin:2px 0 6px; } .btn.primary{ min-height:44px; margin-bottom:6px; } .btn{ min-height:42px; }
   }
   @media (max-width:400px) and (orientation:portrait){ .su-game{ gap:5px; padding:6px 7px; font-size:.76rem; } .su-game svg{ width:21px; height:21px; } .wahl small{ font-size:.75rem; } }
   @media (max-height:740px) and (orientation:portrait){ .su{ gap:7px; padding-top:max(10px,var(--st)); } .su h1{ font-size:1.6rem; margin-bottom:7px; } .su-games{ gap:5px; } .su-game{ min-height:44px; } .su-bottom{ gap:6px; } #radWesen{ display:none; } #radName{ font-size:1.1rem; } .wahl{ padding:4px; } .wahl>button{ height:44px; } .su-go{ min-height:50px; font-size:1.25rem; } .su-links button{ min-height:34px; } }
@@ -95,7 +95,7 @@
   <div class="tacho" id="tacho" aria-hidden="true"><div><em id="tGang">1</em><b class="z" id="tKmh">0</b><small>km/h</small></div><u><i id="tDreh"></i></u><u class="fb"><i id="tFb"></i></u></div>
   <button class="boost" id="boostTouch" type="button" aria-label="Boost, gedrückt halten"><b>»</b>Boost</button>
   <button class="boost" id="btnBoostPc" type="button" aria-label="Boost, gedrückt halten (Umschalt)"><b>»</b>Boost</button>
-  <button class="pause-btn" id="btnPause" type="button" aria-label="Pause" title="Pause (P)" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.500"/><rect x="14" y="4" width="5" height="16" rx="1.500"/></svg></button>
+  <button class="pause-btn" id="btnPauseGame" type="button" aria-label="Pause" title="Pause (P)" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.500"/><rect x="14" y="4" width="5" height="16" rx="1.500"/></svg></button>
 
   <section class="overlay start" id="startOverlay"><div class="su">
     <div class="su-top" id="suTop"><h1>Motorrad <span>3D</span></h1>
@@ -130,13 +130,14 @@
 
   <section class="overlay" id="pauseOverlay" hidden role="dialog" aria-label="Pause"><div class="panel"><h2>Pause</h2><p id="pauseText"></p>
     <button class="btn primary" id="btnResume" type="button">Weiterfahren</button>
-    <div class="reihe"><button class="btn" id="btnPauseRestart" type="button">Neu starten</button><button class="btn" id="btnPauseSettings" type="button">Einstellungen</button><button class="btn" id="btnPauseSound" type="button">Ton</button><button class="btn" id="btnPauseCam" type="button">Kamera</button><button class="btn" id="btnStop" type="button">Beenden</button></div></div></section>
+    <div class="reihe over-row"><button class="btn" id="btnPauseRestart" type="button">Neu starten</button><button class="btn" id="btnPauseSettings" type="button">Einstellungen</button><button class="btn" id="btnPauseSound" type="button">Ton ausschalten</button><button class="btn" id="btnPauseCam" type="button">Kamera</button><button class="btn" id="btnStop" type="button">Beenden</button></div></div></section>
   <section class="overlay" id="overOverlay" hidden role="dialog" aria-label="Ergebnis"><div class="panel"><h2 id="overTitle"></h2><p id="overText"></p><table><tbody id="tabelle"></tbody></table>
     <button class="btn primary" id="btnAgain" type="button">Nochmal fahren</button><div class="reihe"><button class="btn" id="btnMenu" type="button">Motorrad und Strecke wählen</button></div></div></section>
   <section class="settings-panel" id="settingsPanel" hidden role="dialog" aria-label="Einstellungen"><h2>Einstellungen</h2>
     <label for="setSens"><span>Neigungs-Empfindlichkeit</span><span id="sensVal">Normal</span></label><input type="range" id="setSens" min="60" max="160" value="100" step="10" />
     <div class="reihe"><button class="btn" id="setTilt" type="button">Neigung an</button><button class="btn" id="setCal" type="button">Kalibrieren</button><button class="btn" id="setLinie" type="button">Ideallinie</button><button class="btn" id="setCam" type="button">Kamera</button><button class="btn" id="setSound" type="button">Ton an</button><button class="btn" id="setFull" type="button">Vollbild</button><button class="btn" id="setHand" type="button">Lenken: rechter Daumen</button><button class="btn primary" id="setClose" type="button">Fertig</button></div></section>
 </main>
+<script src="bildschirm.js?v=1"></script>
 <script src="pwa.js"></script>
 <script src="daumen.js?v=2"></script>
 <script src="motorrad/strecke.js?v=1"></script>

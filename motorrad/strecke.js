@@ -39,7 +39,11 @@ M.Strecke=function(id){
   var q=c.getSpacedPoints(N); for(i=0;i<N;i++){ X[i]=q[i].x; Z[i]=q[i].z; B[i]=q[i].y; }
   var id_=function(i){ return ((i%N)+N)%N; };
   function glatt(A,r,n){ for(var t=0;t<n;t++){ var C=Float32Array.from(A); for(var i=0;i<N;i++){ var s=0; for(var j=-r;j<=r;j++) s+=C[id_(i+j)]; A[i]=s/(2*r+1); } } }
-  var g=cross?6:7; glatt(X,2,2); glatt(Z,2,2); glatt(B,g,4);
+  var g=cross?6:7, gl=cross?7:13; glatt(B,g,4);
+  // Die Stützpunkte erzeugen sonst Knicke im Bogen, in denen sich die Motorräder mitten in der Kurve aufrichten und wieder umlegen
+  glatt(X,gl,3); glatt(Z,gl,3); gleichmaessig();
+  function gleichmaessig(){ var S1=new Float32Array(N+1), X0=Float32Array.from(X), Z0=Float32Array.from(Z), B0=Float32Array.from(B), i, j=0; for(i=0;i<N;i++) S1[i+1]=S1[i]+Math.hypot(X0[id_(i+1)]-X0[i],Z0[id_(i+1)]-Z0[i]);
+    for(i=0;i<N;i++){ var t=S1[N]*i/N; while(S1[j+1]<t) j++; var f=(t-S1[j])/(S1[j+1]-S1[j]), k=id_(j+1); X[i]=mix(X0[j],X0[k],f); Z[i]=mix(Z0[j],Z0[k],f); B[i]=mix(B0[j],B0[k],f); } }
   var L=0; for(i=0;i<N;i++){ j=id_(i+1); L+=Math.hypot(X[j]-X[i],Z[j]-Z[i]); } ds=L/N;
   for(i=0;i<N;i++){ var a=id_(i-1), b=id_(i+1), tx=X[b]-X[a], tz=Z[b]-Z[a], l=Math.hypot(tx,tz); TX[i]=tx/l; TZ[i]=tz/l; }
   for(i=0;i<N;i++){ a=id_(i-2); b=id_(i+2); KR[i]=((TX[b]-TX[a])*-TZ[i]+(TZ[b]-TZ[a])*TX[i])/(4*ds); } glatt(KR,cross?3:4,2);
@@ -69,12 +73,18 @@ M.Strecke=function(id){
   for(i=0;i<N;i++){ a=id_(i-3); b=id_(i+3); var ax=X[a]-TZ[a]*LW[a], az=Z[a]+TX[a]*LW[a], mx=X[i]-TZ[i]*LW[i], mz=Z[i]+TX[i]*LW[i], cx=X[b]-TZ[b]*LW[b], cz=Z[b]+TX[b]*LW[b];
     var d1x=mx-ax,d1z=mz-az,d2x=cx-mx,d2z=cz-mz,l1=Math.hypot(d1x,d1z),l2=Math.hypot(d2x,d2z); LK[i]=(d1x*d2z-d1z*d2x)/(l1*l2)/((l1+l2)/2); } glatt(LK,3,2);
   var welle=new Uint8Array(N); spruenge.forEach(function(S){ if(S.art==='wellen') for(var d=0;d<S.l;d+=ds) welle[id_(Math.round((S.s+d)/ds))]=1; });
+  // Kurvensektoren (Meter ab Start): Bögen in eine Richtung, jeder Scheitelpunkt ist ein eigener Sektor mit dem Tempo an seiner engsten Stelle
+  var kurven=[], grenzV=cross?21:78, i0=id_(Math.round(K.start/ds)), kt=null, stufe=1.12, zu=function(e){ if(kt&&e-kt.a>(cross?7:18)) kurven.push({a:kt.a,e:e,v:kt.v,r:kt.r}); kt=null; };
+  for(var q0=0;q0<=N;q0++){ i=id_(i0+q0); var m0=q0*ds, vk=Math.sqrt((bo.quer*.8+Math.abs(BE[i])*2.2)/Math.max(1e-4,Math.abs(LK[i]))), ri=Math.sign(LK[i]);
+    if(q0===N||vk>=grenzV||(kt&&kt.r!==ri)) zu(m0); if(q0===N||vk>=grenzV) continue;
+    if(!kt){ kt={a:m0,v:vk,r:ri,hv:0,hm:m0}; continue; }
+    if(vk>kt.v*stufe&&vk>kt.hv){ kt.hv=vk; kt.hm=m0; } else if(kt.hv&&vk<kt.hv/stufe){ var hm=kt.hm; zu(hm); kt={a:hm,v:vk,r:ri,hv:0,hm:m0}; } if(vk<kt.v){ kt.v=vk; kt.hv=0; } }
   for(i=0;i<N;i++){ var grip=bo.quer*.8+Math.abs(BE[i])*2.2; VI[i]=Math.min(cross?30:112,Math.sqrt(grip/Math.max(1e-4,Math.abs(LK[i])))); if(welle[i]) VI[i]=Math.min(VI[i],15.5); }
   for(var r=0;r<2;r++) for(i=N-1;i>=0;i--){ j=id_(i+1); VI[i]=Math.min(VI[i],Math.sqrt(VI[j]*VI[j]+2*bo.brems*.72*ds)); }
 
-  var S={ id:id, K:K, cross:cross, L:L, N:N, ds:ds, X:X,Z:Z,Y:Y,B:B,TX:TX,TZ:TZ,KR:KR,BE:BE,LW:LW,VI:VI,HU:HU, spruenge:spruenge, halb:K.halb, grenze:K.halb+K.rand-1.2, start:K.start };
+  var S={ id:id, K:K, cross:cross, L:L, N:N, ds:ds, X:X,Z:Z,Y:Y,B:B,TX:TX,TZ:TZ,KR:KR,BE:BE,LW:LW,LK:LK,VI:VI,HU:HU, spruenge:spruenge, kurven:kurven, halb:K.halb, grenze:K.halb+K.rand-1.2, start:K.start };
   function lin(A,s){ var u=s/ds, i=Math.floor(u), f=u-i; i=id_(i); return A[i]+(A[(i+1)%N]-A[i])*f; }
-  S.lin=lin; S.krumm=function(s){ return lin(KR,s); }; S.linie=function(s){ return lin(LW,s); }; S.soll=function(s){ return lin(VI,s); };
+  S.lin=lin; S.krumm=function(s){ return lin(KR,s); }; S.linie=function(s){ return lin(LW,s); }; S.bogen=function(s){ return lin(LK,s); }; S.soll=function(s){ return lin(VI,s); };
   function seitlich(s,w){ // Höhe quer zur Fahrbahn: Steilkurve außen, Fahrbahnkante fällt zum Umland ab
     var h=0, a=Math.abs(w); if(cross){ var b=lin(BE,s), o=b*w>0?a:0; if(o>.8) h+=1.9*Math.abs(b)*Math.pow(clamp((o-.8)/(K.halb+.4),0,1),2); }
     return h; }

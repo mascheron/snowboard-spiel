@@ -2,7 +2,7 @@
    Seiten und Skripte kommen zuerst aus dem Netz, damit neue Versionen sofort ankommen.
    Ohne Netz (oder wenn es länger als 4 Sekunden dauert) kommt alles aus dem Speicher.
    Neue Dateien, die offline gebraucht werden, in DATEIEN eintragen und VERSION erhöhen. */
-const VERSION = 'spiele-v5';
+const VERSION = 'spiele-v6';
 const DATEIEN = [
   'index.html', 'flug.html', 'jetski.html', 'tuktuk.html', 'monkey.html',
   'daumen.js?v=2', 'action.js?v=2', 'action.js?v=3', 'piste.js?v=2', 'pwa.js', 'monkey/spiel.js?v=3',

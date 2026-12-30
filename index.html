@@ -1091,20 +1091,20 @@ function updateTrail(dt){
 }
 
 // ---------- Level: jedes hat eigene Stimmung, eigene Hindernis-Mischung und Ziele ----------
-// sun: Richtung, haze/mid/top: Himmel, mix: Anteile Schanze, Tanne, Eis, Tor (Rest = Stern)
+// sun: Richtung, haze/mid/top: Himmel, mix: Anteile Schanze, Tanne, Eis (Rest = Items). Tore kommen nach Zeit, siehe tor in DIFFS (Sekunden)
 var MOODS=[
-  { name:'Sonnenhang', sun:[-0.56,0.46,-0.62], haze:0xcfe0ee, mid:0x80b3e6, top:0x2b61ad, glow:0xffe6b3, sunC:0xffe9c9, sunI:2.15, sky:0x9cc4f2, gnd:0xd5e2f0, hemi:0.82, exp:0.95, near:42, far:185, wind:0.36, snow:0.8, cloud:0, night:0, tint:0xffffff, mix:[.24,.20,.10,.28] },
-  { name:'Tannenwald', sun:[0.50,0.62,-0.60], haze:0xc4dbe2, mid:0x7fb6cf, top:0x28698f, glow:0xfff0cf, sunC:0xfff0d6, sunI:1.8, sky:0xa6cfe2, gnd:0xd0dfe4, hemi:0.95, exp:0.93, near:34, far:150, wind:0.40, snow:1.1, cloud:0.05, night:0, tint:0xffffff, mix:[.20,.36,.06,.24] },
-  { name:'Abendrot', sun:[-0.46,0.20,-0.86], haze:0xf2b99a, mid:0xc98aa6, top:0x43508f, glow:0xffb066, sunC:0xffa865, sunI:2.0, sky:0xb09bd6, gnd:0xe0b7b0, hemi:0.72, exp:0.98, near:40, far:180, wind:0.42, snow:0.8, cloud:0.04, night:0, tint:0xffe9dc, mix:[.28,.18,.12,.26] },
-  { name:'Schneesturm', sun:[-0.40,0.60,-0.60], haze:0xb9c6d1, mid:0xa3b3c1, top:0x74879a, glow:0xdfe6ec, sunC:0xe6eef5, sunI:0.75, sky:0xb7c7d6, gnd:0xcdd8e2, hemi:1.25, exp:0.90, near:16, far:92, wind:0.72, snow:1.8, cloud:0.36, night:0, tint:0xffffff, mix:[.22,.24,.16,.26] },
-  { name:'Gletscher', sun:[0.60,0.36,-0.70], haze:0xbfe9ee, mid:0x5cc4dc, top:0x0f4f8c, glow:0xe8fbff, sunC:0xf2fbff, sunI:2.1, sky:0x86d6ea, gnd:0xc2e8ee, hemi:0.85, exp:0.92, near:44, far:190, wind:0.55, snow:0.9, cloud:0, night:0, tint:0xf4feff, mix:[.26,.06,.30,.26] },
-  { name:'Polarnacht', sun:[-0.42,0.42,-0.80], haze:0x223a5c, mid:0x142a4d, top:0x060f26, glow:0xaec8ff, sunC:0x9dbcff, sunI:1.15, sky:0x3f62a6, gnd:0x4a659a, hemi:0.62, exp:1.05, near:30, far:150, wind:0.45, snow:1.0, cloud:0, night:1, tint:0xb4c8ec, mix:[.26,.20,.16,.26] }
+  { name:'Sonnenhang', sun:[-0.56,0.46,-0.62], haze:0xcfe0ee, mid:0x80b3e6, top:0x2b61ad, glow:0xffe6b3, sunC:0xffe9c9, sunI:2.15, sky:0x9cc4f2, gnd:0xd5e2f0, hemi:0.82, exp:0.95, near:42, far:185, wind:0.36, snow:0.8, cloud:0, night:0, tint:0xffffff, mix:[.33,.28,.14] },
+  { name:'Tannenwald', sun:[0.50,0.62,-0.60], haze:0xc4dbe2, mid:0x7fb6cf, top:0x28698f, glow:0xfff0cf, sunC:0xfff0d6, sunI:1.8, sky:0xa6cfe2, gnd:0xd0dfe4, hemi:0.95, exp:0.93, near:34, far:150, wind:0.40, snow:1.1, cloud:0.05, night:0, tint:0xffffff, mix:[.26,.47,.08] },
+  { name:'Abendrot', sun:[-0.46,0.20,-0.86], haze:0xf2b99a, mid:0xc98aa6, top:0x43508f, glow:0xffb066, sunC:0xffa865, sunI:2.0, sky:0xb09bd6, gnd:0xe0b7b0, hemi:0.72, exp:0.98, near:40, far:180, wind:0.42, snow:0.8, cloud:0.04, night:0, tint:0xffe9dc, mix:[.38,.24,.16] },
+  { name:'Schneesturm', sun:[-0.40,0.60,-0.60], haze:0xb9c6d1, mid:0xa3b3c1, top:0x74879a, glow:0xdfe6ec, sunC:0xe6eef5, sunI:0.75, sky:0xb7c7d6, gnd:0xcdd8e2, hemi:1.25, exp:0.90, near:16, far:92, wind:0.72, snow:1.8, cloud:0.36, night:0, tint:0xffffff, mix:[.30,.32,.22] },
+  { name:'Gletscher', sun:[0.60,0.36,-0.70], haze:0xbfe9ee, mid:0x5cc4dc, top:0x0f4f8c, glow:0xe8fbff, sunC:0xf2fbff, sunI:2.1, sky:0x86d6ea, gnd:0xc2e8ee, hemi:0.85, exp:0.92, near:44, far:190, wind:0.55, snow:0.9, cloud:0, night:0, tint:0xf4feff, mix:[.35,.08,.41] },
+  { name:'Polarnacht', sun:[-0.42,0.42,-0.80], haze:0x223a5c, mid:0x142a4d, top:0x060f26, glow:0xaec8ff, sunC:0x9dbcff, sunI:1.15, sky:0x3f62a6, gnd:0x4a659a, hemi:0.62, exp:1.05, near:30, far:150, wind:0.45, snow:1.0, cloud:0, night:1, tint:0xb4c8ec, mix:[.35,.27,.22] }
 ];
 var DIFFS={
-  leicht:{ name:'Gemütlich', speed:0.82, miss:4, lives:5, goal:0.75, dens:0.88, assist:1.8 },
-  normal:{ name:'Normal', speed:1, miss:3, lives:5, goal:1, dens:1, assist:1.1 },
-  schwer:{ name:'Sportlich', speed:1.18, miss:2, lives:4, goal:1.25, dens:1.15, assist:0.5 },
-  extrem:{ name:'Extrem', speed:1.38, miss:1, lives:3, goal:1.5, dens:1.35, assist:0 }
+  leicht:{ name:'Gemütlich', speed:0.82, miss:4, lives:5, goal:0.75, dens:0.88, tor:11, assist:1.8 },
+  normal:{ name:'Normal', speed:1, miss:3, lives:5, goal:1, dens:1, tor:10, assist:1.1 },
+  schwer:{ name:'Sportlich', speed:1.18, miss:2, lives:4, goal:1.25, dens:1.15, tor:9, assist:0.5 },
+  extrem:{ name:'Extrem', speed:1.38, miss:1, lives:3, goal:1.5, dens:1.35, tor:7.5, assist:0 }
 };
 var mood=null, hemi=null, sunL=null, diffId='normal', unlocked=1;
 function load(k,d){ try{ var v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } }
@@ -1112,9 +1112,9 @@ function save(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
 (function(){ var d=load('sb3d.diff','normal'); diffId=DIFFS[d]?d:'normal'; unlocked=clamp(parseInt(load('sb3d.snow.level','1'),10)||1,1,999); state.level=unlocked; })();
 function diff(){ return DIFFS[diffId]; }
 function levelName(n){ var m=MOODS[(n-1)%MOODS.length].name, k=Math.floor((n-1)/MOODS.length); return m+(k?' '+(k+1):''); }
-function goals(n){ var g=diff().goal; return { pts:Math.round((4000+1000*(n-1))*g/100)*100, gates:Math.round((20+4*(n-1))*g), tricks:Math.round((12+2*(n-1))*g) }; }
+function goals(n){ var g=diff().goal; return { pts:Math.round((2800+700*(n-1))*g/100)*100, gates:Math.round((8+1.5*(n-1))*g), tricks:Math.round((9+1.5*(n-1))*g) }; }
 function goalText(n){ var g=goals(n); return g.pts+' Punkte, '+g.gates+' Tore oder '+g.tricks+' Tricks'; }
-var ACT=Action({shell:shell,hell:.93,glanz:.55,playing:function(){ return state.mode==='playing'; },diff:function(){ return diffId; },level:function(){ return state.level; },beep:beep,whump:whump,toast:showTrick,ort:function(){ return [state.playerX,state.playerY+.6,6,0,0,0]; },
+var ACT=Action({shell:shell,ruhig:true,hell:.93,glanz:.55,playing:function(){ return state.mode==='playing'; },diff:function(){ return diffId; },level:function(){ return state.level; },beep:beep,whump:whump,toast:showTrick,ort:function(){ return [state.playerX,state.playerY+.6,6,0,0,0]; },
   onLeer:function(why){ if(state.mode!=='playing') return; state.lives--; state.invuln=1.6; shake=Math.max(shake,.8); beep(130,.3,'sawtooth',.06); if(state.lives<=0) gameOver(why+'. Sammle Items, lande Tricks und checke Gegner, das lädt Energie auf.'); else { showTrick('💔 '+why.toUpperCase()+' · −1 HERZ'); updateHUD(); } }});
 // Gegner: drei Fahrer-Typen, je zu einem Netz gebacken
 function makeGang(){
@@ -1147,7 +1147,7 @@ function applyMood(){
 var settingsPanel=document.getElementById('settingsPanel');
 var restartIn=0, levelDirty=false;
 function startLevel(){ // Zähler für die Level-Ziele
-  state.lvScore=state.score; state.lvGates=0; state.lvTricks=0; state.gateTime0=state.time; state.missed=0; state.landT=0; state.gateX=state.playerX; state.gateT=state.time; state.spawnT=0.6; applyMood();
+  state.lvScore=state.score; state.lvGates=0; state.lvTricks=0; state.gateTime0=state.time; state.missed=0; state.landT=0; state.gateX=state.playerX; state.gateT=state.time; state.gateNext=Math.max(state.gateNext||0,state.time+1.5); state.spawnT=0.6; applyMood();
 }
 var fade=null, lvFlash=0;
 function moodState(){ // alles, was die Stimmung ausmacht, zum weichen Überblenden
@@ -1375,17 +1375,17 @@ var RIDER_SIDE=[[0,0.17],[0.09,0.315],[0.2,0.315],[0.42,0.285],[0.7,0.33],[0.84,
 var RIDER_LEG=[[0,0.17],[0.12,0.205],[0.3,0.188],[0.5,0.152],[0.66,0.155],[0.85,0.155],[1,0.172]], RIDER_ARM=[[0,0.10],[0.1,0.150],[0.28,0.135],[0.5,0.112],[0.7,0.112],[0.93,0.090],[1,0.088]];
 
 function spawnObstacle(){
-  var roll=Math.random(), mx=mood.mix, c1=mx[0], c2=c1+mx[1], c3=c2+mx[2], c4=c3+mx[3]; var x=rand(-TRACK+2, TRACK-2); var z=-125;
-  if(roll<c1){ var bump={type:'bump', mesh:makeBump(), x:rand(-TRACK+3.5,TRACK-3.5), z:z, used:false}; bump.mesh.position.set(bump.x,0,z); scene.add(bump.mesh); obstacles.push(bump); if(Math.random()<.65) spawnFlakeArc(bump.x,z); }
+  var roll=Math.random(), mx=mood.mix, c1=mx[0], c2=c1+mx[1], c3=c2+mx[2]; var x=rand(-TRACK+2, TRACK-2); var z=-125;
+  if(state.mode==='playing'&&state.time>=state.gateNext){ state.gateNext=state.time+diff().tor*rand(.9,1.15); var reach=2.5+6.5*(state.time-state.gateT), gx=clamp(rand(-TRACK+4,TRACK-4),state.gateX-reach,state.gateX+reach); state.gateX=gx; state.gateT=state.time; // vom vorigen Tor aus immer erreichbar
+    var o3={type:'gate', mesh:makeGate(), x:gx, z:z, half:3.4, scored:false}; o3.mesh.position.set(gx,0,z); scene.add(o3.mesh); obstacles.push(o3); return; }
+  if(roll<c1){ var bump={type:'bump', mesh:makeBump(), x:rand(-TRACK+3.5,TRACK-3.5), z:z, used:false}; bump.mesh.position.set(bump.x,0,z); scene.add(bump.mesh); obstacles.push(bump); if(Math.random()<.45) spawnFlakeArc(bump.x,z); }
   else if(roll<c2){ var o1={type:'tree', mesh:makeTree(), x:x, z:z, r:1.2}; o1.mesh.position.set(x,0,z); scene.add(o1.mesh); obstacles.push(o1); }
   else if(roll<c3){ var o2={type:'rock', mesh:makeRock(), x:x, z:z, r:1.1}; o2.mesh.position.set(x,0,z); scene.add(o2.mesh); obstacles.push(o2); }
-  else if(roll<c4){ var gx=rand(-TRACK+4, TRACK-4); if(state.mode==='playing'){ var reach=2.5+6.5*(state.time-state.gateT); gx=clamp(gx,state.gateX-reach,state.gateX+reach); state.gateX=gx; state.gateT=state.time; } // vom vorigen Tor aus immer erreichbar
-    var o3={type:'gate', mesh:makeGate(), x:gx, z:z, half:3.4, scored:false}; o3.mesh.position.set(gx,0,z); scene.add(o3.mesh); obstacles.push(o3); }
   else spawnItem(x,z);
-  if(Math.random()<.24) spawnItem(rand(-TRACK+2,TRACK-2),z-7); // zusätzliche Items zwischen den Hindernissen
+  if(Math.random()<.10) spawnItem(rand(-TRACK+2,TRACK-2),z-7); // zusätzliche Items zwischen den Hindernissen
 }
 
-function resetGame(){ resetSwipe(); ACT.reset(); state.boost=0; fade=null; lvFlash=0.001; state.missed=0; state.missTotal=0; state.landT=0; state.gateX=0; state.gateT=0; state.maxLives=diff().lives; state.bumpJump=false; state.score=0; state.dist=0; state.lives=state.maxLives; state.bonusPts=0; state.tricks=0; state.speed=0; state.baseSpeed=14; state.time=0; state.playerX=0; state.velX=0; state.playerY=0; state.velY=0; state.airborne=false; state.invuln=0; state.spawnT=0.6; state.rotX=0; state.rotY=0; state.trickRotX=0; state.trickRotY=0; state.trickVelX=0; state.trickVelY=0; state.grabKind=''; padInput.spin=0; padInput.flip=0; padInput.grab=''; shell.classList.remove('airborne'); obstacles.forEach(function(o){ scene.remove(o.mesh); }); obstacles=[]; trD.length=0; spD.forEach(function(p){ p.life=0; }); shake=0; state.carve=0; state.airT=0; state.grabHold=''; if(rig){ rig.sw=0; rig.swAng=0; rig.land=0; } if(player){ player.visible=true; player.position.set(0,0,6); if(riderGroup) riderGroup.rotation.set(0,0,0); } startLevel(); updateHUD(); }
+function resetGame(){ resetSwipe(); ACT.reset(); state.boost=0; fade=null; lvFlash=0.001; state.missed=0; state.missTotal=0; state.landT=0; state.gateX=0; state.gateT=0; state.gateNext=0; state.maxLives=diff().lives; state.bumpJump=false; state.score=0; state.dist=0; state.lives=state.maxLives; state.bonusPts=0; state.tricks=0; state.speed=0; state.baseSpeed=14; state.time=0; state.playerX=0; state.velX=0; state.playerY=0; state.velY=0; state.airborne=false; state.invuln=0; state.spawnT=0.6; state.rotX=0; state.rotY=0; state.trickRotX=0; state.trickRotY=0; state.trickVelX=0; state.trickVelY=0; state.grabKind=''; padInput.spin=0; padInput.flip=0; padInput.grab=''; shell.classList.remove('airborne'); obstacles.forEach(function(o){ scene.remove(o.mesh); }); obstacles=[]; trD.length=0; spD.forEach(function(p){ p.life=0; }); shake=0; state.carve=0; state.airT=0; state.grabHold=''; if(rig){ rig.sw=0; rig.swAng=0; rig.land=0; } if(player){ player.visible=true; player.position.set(0,0,6); if(riderGroup) riderGroup.rotation.set(0,0,0); } startLevel(); updateHUD(); }
 function startGame(){ if(!scene) return; tilt.calibrated=false; /* Haltung beim Start = Mitte */ initAudio(); restartIn=0; levelDirty=false; resetGame(); state.mode='playing'; startOverlay.hidden=true; overOverlay.hidden=true; shell.classList.remove('menu'); camPos.set(0,4,13.2); camLook.set(0,1.2,-12); camera.fov=state.baseFov; btnPause.disabled=false; btnPause.textContent='Pause'; setStatus('Los geht\u2019s! <strong>Neigen zum Lenken</strong>, über einen <strong>Bump</strong> fahren zum Springen – in der Luft links wischen für <strong>Tricks</strong>!'); pokeUI(); }
 function syncPause(){ document.body.classList.toggle('game-paused',state.mode==='paused'); var pS=document.getElementById('btnPauseSound'); if(pS) pS.textContent=muted?'Ton einschalten':'Ton ausschalten'; var pF=document.getElementById('btnPauseFs'); if(pF) pF.textContent=document.fullscreenElement||fakeFull?'Vollbild beenden':'Vollbild'; // Pausenmenü zeigen, solange pausiert und die Einstellungen zu sind
   var on=state.mode==='paused'&&settingsPanel.hidden; document.getElementById('pauseOverlay').hidden=!on; document.getElementById('btnPauseGame').hidden=state.mode!=='playing';
@@ -1514,7 +1514,7 @@ function update(dt){
   // ground scroll
   scrollGround(state.speed*dt);
   // spawn
-  state.spawnT-=dt; var interval=clamp(0.95-(state.level-1)*0.045-(state.time-state.gateTime0)*0.003,0.46,0.95)/diff().dens;
+  state.spawnT-=dt; var interval=clamp(1.9-(state.level-1)*0.07-(state.time-state.gateTime0)*0.003,1.1,1.9)/diff().dens;
   if(state.spawnT<=0){ spawnObstacle(); state.spawnT=interval*rand(0.75,1.3); }
   ACT.gang.tick(dt); if(state.mode!=='playing') return;
   if(!state.lernt&&ACT.gang.liste.length&&ACT.gang.liste[0].d<12){ state.lernt=true; showTrick(DM.touch()?'LINKS TIPPEN = WEGCHECKEN':'X = WEGCHECKEN'); DM.pulse('tap',4000); }

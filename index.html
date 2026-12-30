@@ -1588,11 +1588,11 @@ function missGate(){
 }
 function update(dt){
   state.time+=dt; updateSwipe(dt); var sVor=KUR.s;
-  state.baseSpeed=Math.min(30,14+Math.min(5,(state.level-1)*0.9)+Math.min(9,(state.time-state.gateTime0)*0.2))*settings.speedFactor*diff().speed*.94;
+  state.baseSpeed=Math.min(30,14+Math.min(5,(state.level-1)*0.9)+Math.min(9,(state.time-state.gateTime0)*0.2))*settings.speedFactor*diff().speed*.83;
   var fb=state.fall?0:state.airborne?currentFB():currentTempo(), quer=Math.max(0,Math.abs(state.carve)-.4)/.6;
   // Boden: Gas und Bremse wirken stufenlos, leicht = sanft, weit = stark. Starke Kurven bremsen ebenfalls. In der Luft bleibt das Tempo konstant.
   if(!state.airborne&&!state.fall){
-    state.boost=Math.max(0,(state.boost||0)-dt); var br=Math.max(0,-fb), targetSpeed=clamp(state.baseSpeed+(fb>0?fb*9:(state.baseSpeed-5)*-br)-quer*quer*state.baseSpeed*.34, 5, state.baseSpeed+9)+(1-br)*((state.boost>0?13:0)+(ACT.rausch>0?4:0)+KUR.tempo()*(.55+.35*haerte(KUR.s))+3.7*haerte(KUR.s));
+    state.boost=Math.max(0,(state.boost||0)-dt); var br=Math.max(0,-fb), targetSpeed=clamp(state.baseSpeed+(fb>0?fb*8:(state.baseSpeed-5)*-br)-quer*quer*state.baseSpeed*.34, 5, state.baseSpeed+8)+(1-br)*((state.boost>0?11.5:0)+(ACT.rausch>0?4:0)+KUR.tempo()*(.48+.31*haerte(KUR.s))+3.2*haerte(KUR.s));
     state.speed+=(targetSpeed-state.speed)*Math.min(1, dt*(br>0?.8+2.6*br:quer>.3?1.3:fb>0?1+fb:2.2));
   }
   state.dist+=state.speed*dt; scrollGround(state.speed*dt);

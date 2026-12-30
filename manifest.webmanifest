@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Snowboard 3D",
   "short_name": "Snowboard 3D",
-  "description": "Fünf Spiele in einer App: Snowboard, Fliegen, Jetski, Tuk-Tuk und Monkey Jump. Auch ohne Internet.",
+  "description": "Sechs Spiele in einer App: Snowboard, Fliegen, Jetski, Tuk-Tuk, Motorrad und Monkey Jump. Auch ohne Internet.",
   "lang": "de",
   "start_url": "/index.html",
   "scope": "/",
@@ -62,6 +62,17 @@
       "icons": [
         {
           "src": "icons/tuktuk-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Motorrad",
+      "url": "/motorrad.html",
+      "icons": [
+        {
+          "src": "icons/motorrad-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }

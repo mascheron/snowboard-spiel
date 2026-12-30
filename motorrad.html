@@ -37,12 +37,9 @@
   .tacho em{ position:relative; z-index:1; font-style:normal; background:#ffd23f; color:#10233b; text-shadow:none; border-radius:6px; padding:3px 7px; font-size:.95rem; }
   .tacho u{ position:relative; display:block; height:6px; margin-top:5px; border-radius:4px; background:rgba(6,24,42,.65); overflow:hidden; } .tacho u i{ position:absolute; inset:0; transform-origin:0 50%; transform:scaleX(0); } .tacho u.fb i{ left:50%; }
   /* Eigenes Tempo in Digitaluhr-Ziffern aus sieben Balken */
-  .zahl{ position:relative; width:76px; height:36px; overflow:visible; align-self:flex-end; filter:drop-shadow(0 1px 2px rgba(0,0,0,.8)); } .zahl path{ fill:#fff; opacity:.1; } .zahl path.an{ opacity:1; stroke:#fff; stroke-width:.9; } .tacho .digi{ align-items:flex-end; gap:2px; } .digi small{ padding-bottom:3px; }
-  .geist{ opacity:0; transition:opacity .3s; } .an .geist{ opacity:1; }
-  /* Halbkreis über dem Tempo: grau zu langsam, grün passend, orange bis rot zu schnell. Oben markiert ein weißer Strich das Idealtempo, der Punkt ist das eigene */
-  .digi{ position:relative; } .bogen{ position:absolute; left:50%; bottom:-2px; width:164px; height:88px; margin-left:-82px; overflow:visible; pointer-events:none; } .bogen .pkt{ transform-origin:82px 82px; transition:transform .1s linear; }
+  .zahl{ position:relative; width:76px; height:36px; overflow:visible; align-self:flex-end; filter:drop-shadow(0 1px 2px rgba(0,0,0,.8)); } .zahl path{ fill:#fff; opacity:.1; } .zahl path.an{ opacity:1; stroke:#fff; stroke-width:.9; } .tacho .digi{ align-items:flex-end; width:148px; gap:3px; padding:5px 4px; border-radius:10px; background:rgba(6,24,42,.42); } .digi small{ padding-bottom:3px; }
   .uhr{ display:none; width:148px; height:112px; margin:0 auto -8px; overflow:visible; } .tacho.rund .uhr{ display:block; } .tacho.rund .digi{ display:none; }
-  .uhr text{ font:800 11px "Nunito Sans",system-ui,sans-serif; fill:#fff; text-anchor:middle; } .uhr .zeiger{ transition:transform .06s linear; transform-origin:74px 70px; } .uhr .geist{ transform-origin:74px 70px; }
+  .uhr text{ font:800 11px "Nunito Sans",system-ui,sans-serif; fill:#fff; text-anchor:middle; } .uhr .zeiger{ transition:transform .06s linear; transform-origin:74px 70px; }
   .game-shell:not(.daumen) .tacho{ left:auto; top:auto; right:calc(22px + var(--sr)); bottom:calc(20px + var(--sb)); transform:scale(1.35); transform-origin:100% 100%; }
   .boost{ display:none; position:absolute; left:0; top:0; z-index:7; width:calc(82px*var(--k,1)); height:calc(82px*var(--k,1)); padding:0; border:0; border-radius:50%; color:#fff; font:800 14px/1.05 "Nunito Sans",system-ui,sans-serif; text-shadow:0 1px 3px rgba(0,0,0,.9); background:radial-gradient(closest-side,rgba(196,62,8,.95) 0 84%,transparent 86%),conic-gradient(#ffd23f var(--t,100%),rgba(6,24,42,.7) 0); flex-direction:column; align-items:center; justify-content:center; gap:1px; touch-action:none; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none; }
   .boost b{ font-size:26px; line-height:.9; } .boost.leer{ opacity:.6; } .boost.on{ box-shadow:0 0 0 7px rgba(255,210,63,.4); } .faehrt.daumen #boostTouch{ display:flex; }
@@ -99,7 +96,7 @@
   <div class="ampel" id="ampel" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="toast" id="toast" role="status"></div>
   <div class="hint" id="hint" role="status"></div>
-  <div class="tacho" id="tacho" aria-hidden="true"><div class="digi"><svg class="bogen geist" id="bogen" viewBox="0 0 164 88"></svg><em id="tGang">1</em><svg class="zahl" id="tKmh" viewBox="0 0 76 36"></svg><small>km/h</small></div><svg class="uhr" id="uhr" viewBox="0 0 148 112"></svg><u><i id="tDreh"></i></u><u class="fb"><i id="tFb"></i></u></div>
+  <div class="tacho" id="tacho" aria-hidden="true"><div class="digi"><em id="tGang">1</em><svg class="zahl" id="tKmh" viewBox="0 0 76 36"></svg><small>km/h</small></div><svg class="uhr" id="uhr" viewBox="0 0 148 112"></svg><u><i id="tDreh"></i></u><u class="fb"><i id="tFb"></i></u></div>
   <button class="boost" id="boostTouch" type="button" aria-label="Boost, gedrückt halten"><b>»</b>Boost</button>
   <button class="boost" id="btnBoostPc" type="button" aria-label="Boost, gedrückt halten (Umschalt)"><b>»</b>Boost</button>
   <button class="pause-btn" id="btnPauseGame" type="button" aria-label="Pause" title="Pause (P)" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.500"/><rect x="14" y="4" width="5" height="16" rx="1.500"/></svg></button>
@@ -124,7 +121,7 @@
         <li><b>Ausweichen:</b> mit den Tasten « und » oder Q und E ein Stück zur Seite ziehen</li>
         <li><b>Drängeln:</b> Berühren und Schieben ist erlaubt, für alle gleich. Lenke gegen den Nachbarn und halte dagegen: Wer von der Strecke gerät, stürzt</li>
         <li><b>Ideallinie:</b> Grün heißt Gas, Gelb rollen lassen, Rot bremsen. Dicht hinter anderen hilft der Windschatten</li>
-        <li><b>Kurventempo:</b> Kurz vor und in der Kurve erscheint über deinem Tempo ein Halbkreis. Der Punkt zeigt, wie du liegst: Grau ist zu langsam, Grün passt, Orange bis Rot ist zu schnell. Der weiße Strich markiert das Idealtempo. In der Pause wechselst du zwischen Digitalanzeige und Tachometer</li>
+        <li><b>Tempoanzeige:</b> In der Pause wechselst du zwischen Digitalanzeige und Tachometer</li>
         <li><b>Motocross:</b> In der Luft hebt Gas das Vorderrad, Bremse senkt es. Ab „Sportlich“ musst du die Landung selbst treffen</li>
         <li><b>Schwierigkeit:</b> „Gemütlich“ und „Normal“ helfen beim Bremsen und Lenken</li></ul></div>
       <div class="wahl" role="group" aria-label="Motorrad wählen"><button type="button" id="radL" aria-label="Voriges Motorrad">‹</button><div aria-live="polite"><b id="radName"></b><small><span id="radInfo"></span><span id="radNr" hidden></span></small><small id="radWesen"></small></div><button type="button" id="radR" aria-label="Nächstes Motorrad">›</button>

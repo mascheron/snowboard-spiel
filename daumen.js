@@ -3,6 +3,7 @@
    Daumen({shell, playing, pad:{u,d,l,r}, act:{tap,u,d,l,r}, onPad(x,y,an)})  act.x = {ic,t,on,off}
    Rechts gilt überall die Snowboard-Geste: seitlich ziehen lenkt, der Anker wandert mit, kurz hoch oder runter löst flick() aus,
    im Sprung wählt die Wischrichtung den Trick, Finger ruhig halten = still(). Neigung lenkt, solange der Finger nicht lenkt.
+   zug:true = hoch und runter ist ein stufenloser Regler (Gas und Bremse im Tuk-Tuk): wirkt sofort, kein flick() nach oben oder unten.
    eigen:true = das Spiel wertet den rechten Finger selbst aus (Snowboard), hier entsteht nur das Drehkreuz. */
 (function(){
 "use strict";
@@ -50,6 +51,8 @@ window.Daumen=function(o){
     var L=air(), g=rng(); if(L!==P.air){ P.air=L; P.used=false; anker(c,L?n:n-999); if(P.g){ P.g=false; o.still(false); } }
     var dx=c[0]-P.sx, dy=c[1]-P.sy, vert=Math.abs(dy)>Math.abs(dx), dir=vert?(dy<0?'u':'d'):(dx<0?'l':'r');
     if(P.air){ if(!P.used&&Math.max(Math.abs(dx),Math.abs(dy))>32){ P.used=true; o.flick(dir,true); } return [0,0]; }
+    if(o.zug){ var G=72*k; if(dx>g) P.sx=c[0]-g; else if(dx<-g) P.sx=c[0]+g; if(dy>G) P.sy=c[1]-G; else if(dy<-G) P.sy=c[1]+G; dx=Math.max(-g,Math.min(g,dx)); dy=Math.max(-G,Math.min(G,dy));
+      return [Math.abs(dx)<8?0:dx/g,Math.abs(dy)<9?0:(Math.abs(dy)-9)/(G-9)*(dy<0?-1:1)]; }
     if(!P.used&&vert&&Math.abs(dy)>42&&n-P.t<450){ P.used=true; P.fl=n; P.fd=dir; o.flick(dir,false); if(!o.mehr){ P.sy=c[1]; return [0,0]; } }
     if(o.mehr){ // laufen und springen mit einem Finger: jeder kurze Ruck zählt
       P.h.push([n,c[0],c[1]]); while(P.h.length>1&&n-P.h[1][0]>150) P.h.shift(); var vx=c[0]-P.h[0][1], vy=c[1]-P.h[0][2], d=vy<0?'u':'d';
@@ -74,7 +77,7 @@ window.Daumen=function(o){
   });
   window.addEventListener('pointermove',function(e){ var c;
     if(P&&e.pointerId===P.id){ c=loc(e); var g=44*k, dx=c[0]-P.vx, dy=c[1]-P.vy, l=Math.hypot(dx,dy); if(l>g){ P.vx+=dx*(1-g/l); P.vy+=dy*(1-g/l); dx*=g/l; dy*=g/l; put(pad,[P.vx+P.dx,P.vy+P.dy]); } knob.style.setProperty('--x',dx/k); knob.style.setProperty('--y',dy/k); mark(dx/g,dy/g);
-      if(!o.eigen){ var q=wisch(c,performance.now()); if(P) o.onPad(q[0],q[1],true); } }
+      if(!o.eigen){ var q=wisch(c,performance.now()); if(P&&o.zug){ knob.style.setProperty('--y',q[1]*44); mark(q[0],q[1]); } if(P) o.onPad(q[0],q[1],true); } }
     else if(A&&e.pointerId===A.id&&!A.g){ c=loc(e); var ax=c[0]-A.x, ay=c[1]-A.y, m=Math.max(Math.abs(ax),Math.abs(ay)); A.far=Math.max(A.far,m); if(m>20){ A.g=true; clearTimeout(A.to); fire(Math.abs(ax)>Math.abs(ay)?(ax<0?'l':'r'):(ay<0?'u':'d')); } }
   });
   ['pointerup','pointercancel'].forEach(function(v){ window.addEventListener(v,function(e){

@@ -33,6 +33,7 @@ function stab(a,b,r){ return rohr([a,b],r,1,7); }
 function walze(x,y,z,r,b,seg){ var g=new T.CylinderGeometry(r,r,b,seg||18); g.rotateZ(Math.PI/2); g.translate(x,y,z); return g; }
 function kasten(w,h,d,x,y,z,rx){ var g=new T.BoxGeometry(w,h,d); if(rx) g.rotateX(rx); g.translate(x,y,z); return g; }
 
+M.bau={ loft:loft, platte:platte, rohr:rohr, stab:stab, walze:walze, kasten:kasten, schrift:function(){ return schrift.apply(null,arguments); }, aufkleber:function(){ aufkleber.apply(null,arguments); } };
 var stoffe=null;
 M.stoffe=function(){ return stoffe||(stoffe={ lack:new T.MeshStandardMaterial({vertexColors:true,metalness:.25,roughness:.28,envMapIntensity:1}), spiegel:new T.MeshStandardMaterial({vertexColors:true,metalness:.9,roughness:.2,envMapIntensity:1.25}), matt:new T.MeshStandardMaterial({vertexColors:true,metalness:.05,roughness:.78,envMapIntensity:.6}), metall:new T.MeshStandardMaterial({vertexColors:true,metalness:.85,roughness:.34,envMapIntensity:1.1}), glas:new T.MeshStandardMaterial({color:0x0c1114,metalness:.3,roughness:.08,transparent:true,opacity:.62,envMapIntensity:1.4,side:T.DoubleSide}) }); };
 function Teile(){ var s={}; return { add:function(stoff,g,f,m){ (s[stoff]=s[stoff]||M.Sammler()).add(g,f,m); return this; }, bau:function(ziel,schatten){ var mt=M.stoffe(); Object.keys(s).forEach(function(k){ var m=new T.Mesh(s[k].geo(),mt[k]); m.castShadow=!!schatten; m.receiveShadow=!!schatten; ziel.add(m); }); return ziel; }, s:s }; }
@@ -141,9 +142,9 @@ M.Maschine=function(modell,farbe,einfach,nr){
   var GEO=cross?{ vz:-.745,hz:.74,vr:.345,hr:.335,kopf:V(0,.96,-.478),rake:.409,hand:[.385,1.17,-.335],fuss:[.205,.385,.17] }:{ vz:-.73,hz:.725,vr:.325,hr:.33,kopf:V(0,.95,-.437),rake:.438,hand:[.315,.925,-.405],fuss:[.185,.41,.36] };
   lenk.position.copy(GEO.kopf); lenk.rotation.x=GEO.rake; var inv=new T.Matrix4().compose(GEO.kopf,new T.Quaternion().setFromEuler(new T.Euler(GEO.rake,0,0)),V(1,1,1)).invert();
   var kt=Teile(), lt0=Teile(), lt={ add:function(s,g,f){ lt0.add(s,g,f,inv); } }, lf=[];
-  if(cross) bauCross(F,kt,lt,koerper,lf,nr); else bauH2R(F,kt,lt,koerper);
+  if(cross) bauCross(F,kt,lt,koerper,lf,nr); else if(D.form) M.bauSport(F,kt,lt,koerper,nr,D.form); else bauH2R(F,kt,lt,koerper);
   kt.bau(koerper,true); lt0.bau(dreh,!einfach); lf.forEach(function(m){ m.updateMatrix(); m.matrix.premultiply(inv); m.matrix.decompose(m.position,m.quaternion,m.scale); dreh.add(m); });
-  rad(GEO.vr,cross?.09:.125,cross,cross?F.felge:0x1a1c1f,false).bau(rv,!einfach); rad(GEO.hr,cross?.115:.2,cross,cross?F.felge:0x1a1c1f,true).bau(rh,!einfach);
+  rad(GEO.vr,cross?.09:.125,cross,F.felge||0x1a1c1f,false).bau(rv,!einfach); rad(GEO.hr,cross?.115:.2,cross,F.felge||0x1a1c1f,true).bau(rh,!einfach);
   var va=V(0,GEO.vr,GEO.vz).applyMatrix4(inv), radV=new T.Group(); radV.position.copy(va); radV.rotation.x=-GEO.rake; radV.add(rv); dreh.add(radV); rh.position.set(0,GEO.hr,GEO.hz);
   var fa=Fahrer(F,cross,nr), fuss=[[-GEO.fuss[0],GEO.fuss[1],GEO.fuss[2]],[GEO.fuss[0],GEO.fuss[1],GEO.fuss[2]]], hv=[V(0,0,0),V(0,0,0)];
   function haende(st){ [-1,1].forEach(function(v,i){ hv[i].set(v*GEO.hand[0],GEO.hand[1],GEO.hand[2]); if(st){ hv[i].applyMatrix4(inv); hv[i].applyAxisAngle(oben,st); hv[i].applyEuler(lenk.rotation).add(GEO.kopf); } }); return hv; }

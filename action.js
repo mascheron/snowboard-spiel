@@ -115,6 +115,9 @@ window.Action=function(o){
   /* ---------- Gegnerbande ----------
      b={scene, arten:[{id,geos:[normal,links,rechts],mat,hp,blockt,name}], ich():{x,vx,hoch,steer}, rand():[min,max], stell(f,dt), schub(dir,k), hoehe, abstand,
         ko(f,info), treffer(f,dir), hindernis(f) optional, max optional, frei() optional}
+     drang:true = kein Check, sondern Abdrängen: Wer neben dir fährt und gegen wen du lenkst, der wird Richtung Rand geschoben und stürzt dort (rutsch, dreher, salto, abflug).
+        Gegner drücken ebenso, dann musst du gegenhalten. Dafür zusätzlich: druck(v,dt,f) Seitentempo des Spielers angleichen, raus(f,dir) Spieler wurde vom Rand gedrängt,
+        reib(f,dir,netto) optional je Bild bei Berührung, kante():[min,max] optional, wenn der Sturzrand nicht bei rand() liegt, stell() zeigt den Sturz mit G.pose(f,f.k,Körpermitte). schub, wank, treffer und daneben entfallen.
      Ablauf eines Dränglers: an (holt auf) > bei (neben dir) > droh (Warnung !) > ramm > zurück oder taumel, wenn er ins Leere rammt. */
   A.bande=function(b){
     marke=marke||{pfeil:zeichen('v','#ff4b3a'),ruf:zeichen('!','#ffd23f')}; var L=[], tNeu=ERST, dash={t:0,dir:0,cd:0,hit:0}, G={liste:L,dash:dash}, gap=1.7, neben=3, dyn=typeof b.abstand==='function'; function masse(){ gap=dyn?b.abstand():b.abstand||1.7; neben=b.neben||Math.max(gap*1.35,gap+1.4); } masse();
@@ -124,31 +127,50 @@ window.Action=function(o){
     G.neu=neu; G.leeren=function(){ while(L.length) weg(0); tNeu=ERST; dash.t=dash.cd=0; A.warn(0); };
     function ko(f,dir,info){ if(f.st==='flug') return; info=info||{}; f.st='flug'; f.t=0; f.dir=dir; f.vx=dir*(10+Math.random()*4); f.vh=6.5+Math.random()*2; f.vd=-3-Math.random()*4; f.z.visible=false; info.kombo=A.komboPlus(); A.checks++; info.punkte=Math.round((info.konter?200:info.domino?150:100)*Math.min(5,info.kombo)); buzz(info.konter?[30,20,50]:40); A.zeitlupe(info.konter?.28:.45,info.konter?.34:.16); o.whump(.9,900,.3); o.beep(info.konter?990:660,.12,'square',.05); o.beep(180,.2,'sawtooth',.05); b.ko(f,info); A.plus(info.konter?24:15); }
     G.ko=ko; G.masse=function(){ return gap; };
+    // Abdrängen: vier Stürze, die Lage steht in f.gier (Drehen), f.roll (seitlich), f.nick (vor/zurück) und f.lieg (liegt am Boden)
+    function crash(f,dir,info){ if(f.st==='flug') return; ko(f,dir,info); var q=Math.random(); f.sturz=info&&info.falle?(q<.5?'salto':'abflug'):q<.28?'rutsch':q<.52?'dreher':q<.78?'salto':'abflug'; f.T=0; f.gier=f.roll=f.nick=f.lieg=0; f.auf=0; f.vd=3; f.vx=dir*{rutsch:8,dreher:6,salto:6.5,abflug:10}[f.sturz]; f.vh={rutsch:0,dreher:0,salto:5.5,abflug:9.5}[f.sturz]; }
+    function sturzTick(f,dt){ f.T+=dt; var s=f.sturz, luft=f.h>0||f.vh>0, brems=luft?.4:2.2; f.vx*=Math.exp(-dt*brems); f.vd-=(luft?5:13)*dt; f.x+=f.vx*dt; f.d+=f.vd*dt; if(luft){ f.vh-=19*dt; f.h+=f.vh*dt; if(f.h<=0){ f.h=0; f.auf++; f.vh=f.auf<(s==='abflug'?3:2)?3.6/f.auf:0; if(b.auf) b.auf(f); } }
+      var frei=f.h>0||f.vh>0, liegt=s==='rutsch'||s==='dreher'&&f.T>.65||(s==='salto'||s==='abflug')&&!frei; if(s==='dreher'&&liegt&&!f.auf){ f.auf=1; f.vh=2.6; }
+      if(s==='rutsch') f.gier+=f.dir*3.2*Math.exp(-f.T*.8)*dt; else if(s==='dreher') f.gier+=f.dir*13*Math.exp(-f.T*1.1)*dt; else if(frei){ f.roll-=f.dir*(s==='salto'?9.5:5)*dt; if(s==='abflug'){ f.nick-=7*dt; f.gier+=f.dir*4*dt; } } else f.gier+=f.dir*2.5*Math.exp(-f.T)*dt;
+      if(liegt){ var w=Math.min(1,dt*9), z=-f.dir*1.45+Math.round((f.roll+f.dir*1.45)/6.2832)*6.2832; f.roll+=(z-f.roll)*w; f.nick+=(Math.round(f.nick/6.2832)*6.2832-f.nick)*w; f.lieg+=(1-f.lieg)*w; } }
+    G.crash=crash; G.pose=function(f,k,mitte){ if(f.st!=='flug'){ k.position.set(0,0,0); return; } k.rotation.set(f.nick,f.gier,f.roll,'YXZ'); var v=G.v||(G.v=new THREE.Vector3()); v.set(0,mitte,0).applyEuler(k.rotation); k.position.set(-v.x,mitte-v.y-f.lieg*mitte*.68,-v.z); };
+    function draengen(f,i,r,dx,lv,dt){ if(b.kante) r=b.kante(); // Kräftemessen Schulter an Schulter. netto > 0: du schiebst ihn, netto < 0: er schiebt dich
+      var sd=dx>=0?1:-1, dr=i.steer*sd, ram=f.st==='ramm', kr=(ram?.95:.42)*(1+.14*((f.a.hp||1)-1))*(1+.05*Math.min(lv-1,6))*({leicht:.72,schwer:1.08,extrem:1.16}[o.diff()]||1), netto=dr*(A.rausch>0?2.4:1.25)-kr;
+      if(dr<.12&&!ram){ f.x=i.x+sd*gap; f.kon=0; return 0; }
+      if(!f.kon){ o.whump(.45,800,.14); buzz(12); } f.kon=.25; netto=clamp(netto,-1,1.4); if(!ram&&netto<0) netto*=.25;
+      if(b.druck) b.druck(sd*netto*(netto>0?4.4:6),dt,f); f.x+=sd*netto*(netto>0?4.4:6)*dt; if((f.x-i.x)*sd<gap||netto>0) f.x=i.x+sd*gap; if(b.reib) b.reib(f,sd,netto);
+      if(netto>0&&(sd>0?f.x>=r[1]-.1:f.x<=r[0]+.1)){ f.kante=(f.kante||0)+dt; if(f.kante>.1){ crash(f,sd,{drang:true}); return sd; } } else f.kante=0;
+      if(netto<0&&(sd>0?i.x<=r[0]+.3:i.x>=r[1]-.3)){ if(!f.press) o.beep(880,.09,'square',.04); f.press=(f.press||0)+dt; if(f.press>(o.diff()==='leicht'?1.3:.85)){ f.press=0; f.st='taumel'; f.t=1.4; f.vx=0; if(b.raus) b.raus(f,-sd); } } else f.press=0;
+      return netto<0?sd:0; }
     function hau(f,dir,info){ f.hp--; if(f.hp>0&&!(A.rausch>0)&&!(info&&info.konter)){ f.st='taumel'; f.t=.9; f.vx=dir*9; b.wank&&b.wank(f); o.whump(.6,700,.2); buzz(25); A.zeitlupe(.5,.08); } else ko(f,dir,info); }
     G.hau=hau;
     // Check: Sprung zur Seite, ohne Richtung automatisch auf den nächsten Gegner
-    G.check=function(dir){ if(!o.playing()||dash.cd>0) return false; var i=b.ich(), best=null, bw=99; if(b.frei&&!b.frei()) return false; L.forEach(function(f){ if(f.st==='flug'||f.st==='fort') return; var dx=f.x-i.x; if(dir&&dx*dir<-.6) return; var w=Math.abs(dx)+Math.abs(f.d)*.6; if(f.d>-4&&f.d<10&&Math.abs(dx)<6.5+gap&&w<bw){ bw=w; best=f; } });
+    G.check=function(dir){ if(b.drang||!o.playing()||dash.cd>0) return false; var i=b.ich(), best=null, bw=99; if(b.frei&&!b.frei()) return false; L.forEach(function(f){ if(f.st==='flug'||f.st==='fort') return; var dx=f.x-i.x; if(dir&&dx*dir<-.6) return; var w=Math.abs(dx)+Math.abs(f.d)*.6; if(f.d>-4&&f.d<10&&Math.abs(dx)<6.5+gap&&w<bw){ bw=w; best=f; } });
       if(!dir) dir=best?(best.x>=i.x?1:-1):(i.steer<-.1?-1:i.steer>.1?1:(i.vx<0?-1:1)); dash.t=.3; dash.cd=.55; dash.dir=dir; dash.f=best; b.schub(dir,best?clamp(Math.abs(best.x-i.x)/3,.55,1.6):.8); o.whump(.35,1500,.16); buzz(12); return true; };
-    G.tick=function(dt){ if(dyn) masse(); var i=b.ich(), S=A.stufe(), r=b.rand(), lv=o.level(), n=0, warn=0, j,k,f,dx; dash.t=Math.max(0,dash.t-dt); dash.cd=Math.max(0,dash.cd-dt); L.forEach(function(q){ if(q.st!=='flug'&&q.st!=='fort') n++; });
+    G.tick=function(dt){ if(dyn) masse(); var i=b.ich(), S=A.stufe(), r=b.rand(), lv=o.level(), n=0, warn=0, j,k,f,dx,blk; dash.t=Math.max(0,dash.t-dt); dash.cd=Math.max(0,dash.cd-dt); L.forEach(function(q){ if(q.st!=='flug'&&q.st!=='fort') n++; });
       var max=b.max?b.max():Math.min(S.zahl,1+Math.floor(lv/2)); if((!b.ruhe||!b.ruhe())&&n<max&&(tNeu-=dt)<=0){ neu(lv<2&&A.checks<2?0:undefined); tNeu=S.takt*(.7+Math.random()*.6)/(1+Math.min(.5,lv*.05)); }
-      for(j=L.length-1;j>=0;j--){ f=L[j]; f.t-=dt; f.al+=dt; dx=f.x-i.x; var sd=dx>=0?1:-1, nah=Math.abs(f.d)<(b.lang||2.1), ziel=f.x, zug=3, lean=0;
+      for(j=L.length-1;j>=0;j--){ f=L[j]; blk=f.a.blockt&&!b.drang; f.kon=Math.max(0,(f.kon||0)-dt); f.t-=dt; f.al+=dt; dx=f.x-i.x; var sd=dx>=0?1:-1, nah=Math.abs(f.d)<(b.lang||2.1), ziel=f.x, zug=3, lean=0;
+        if(f.st==='flug'&&f.sturz){ sturzTick(f,dt); b.stell(f,dt); if(f.T>3||f.d<-22) weg(j); continue; }
         if(f.st==='flug'){ f.t+=2*dt; f.vh-=17*dt; f.h+=f.vh*dt; f.x+=f.vx*dt; f.d+=f.vd*dt; f.dreh+=dt*11*f.dir; if(f.h<0&&!f.auf){ f.auf=true; f.h=0; f.vh=3; f.vd-=8; if(b.auf) b.auf(f); } b.stell(f,dt);
           for(k=0;k<L.length;k++){ var g=L[k]; if(g!==f&&g.st!=='flug'&&Math.abs(g.x-f.x)<gap&&Math.abs(g.d-f.d)<2.6&&f.h<2.4) ko(g,f.dir,{domino:true}); } if(f.t>1.5||f.d<-22) weg(L.indexOf(f)); continue; }
-        if(f.st==='fort'){ f.d+=(f.a.blockt?16:-13)*dt; if(f.d>60||f.d<-16) { weg(j); continue; } b.stell(f,dt); continue; }
-        if(f.al>(f.a.blockt?15:20)&&f.st==='bei'){ f.st='fort'; f.z.visible=false; continue; }
-        if(f.st==='an'){ var zd=f.a.blockt?6.5:0, v=clamp(Math.abs(f.d-zd)*1.4,2.5,17); f.d+=clamp(zd-f.d,-v*dt,v*dt); if(f.a.blockt||Math.abs(f.d)<14){ ziel=f.a.blockt?i.x:i.x+f.s*(neben+.4); zug=2.2; } if(Math.abs(f.d-zd)<.7){ f.st='bei'; f.t=.5+Math.random()*.9; } }
-        else if(f.a.blockt){ ziel=i.x; zug=1.9; f.d+=(3.4-f.d)*Math.min(1,dt*.35); if(f.d<(b.lang||2.1)+1&&Math.abs(dx)<gap&&f.t<=0&&i.hoch<1.1&&!(dash.t>0)&&!(A.rausch>0)){ f.t=1.6; f.d+=2.6; b.treffer(f,0); if(!o.playing()) return; } }
+        if(f.st==='fort'){ f.d+=(blk?16:-13)*dt; if(f.d>60||f.d<-16) { weg(j); continue; } b.stell(f,dt); continue; }
+        if(f.al>(blk?15:20)&&f.st==='bei'){ f.st='fort'; f.z.visible=false; continue; }
+        if(f.st==='an'){ var zd=blk?6.5:0, v=clamp(Math.abs(f.d-zd)*1.4,2.5,17); f.d+=clamp(zd-f.d,-v*dt,v*dt); if(blk||Math.abs(f.d)<14){ ziel=blk?i.x:i.x+f.s*(neben+.4); zug=2.2; } if(Math.abs(f.d-zd)<.7){ f.st='bei'; f.t=.5+Math.random()*.9; } }
+        else if(blk){ ziel=i.x; zug=1.9; f.d+=(3.4-f.d)*Math.min(1,dt*.35); if(f.d<(b.lang||2.1)+1&&Math.abs(dx)<gap&&f.t<=0&&i.hoch<1.1&&!(dash.t>0)&&!(A.rausch>0)){ f.t=1.6; f.d+=2.6; b.treffer(f,0); if(!o.playing()) return; } }
+        else if(f.st==='bei'&&b.drang&&i.steer*sd>.2&&Math.abs(dx)<neben+2){ ziel=f.x; f.d+=(0-f.d)*Math.min(1,dt*3); if(f.t<.3) f.t=.3; } // hält seine Linie, wenn du auf ihn zu lenkst
         else if(f.st==='bei'){ f.s=sd; if(i.x+f.s*neben>r[1]+.2||i.x+f.s*neben<r[0]-.2) f.s=-f.s; ziel=i.x+f.s*neben; zug=3.2; f.d+=(0-f.d)*Math.min(1,dt*2); if(f.t<=0&&Math.abs(dx)<neben+1.4&&Math.abs(dx)>gap*.85){ f.st='droh'; f.t=S.warn; o.beep(1320,.07,'square',.035); } }
-        else if(f.st==='droh'){ ziel=i.x+sd*neben*1.12; zug=5; lean=.5*sd; warn=sd; if(f.t<=0){ f.st='ramm'; f.t=.55; f.rd=-sd; } }
+        else if(f.st==='droh'){ ziel=i.x+sd*neben*1.12; zug=5; lean=.5*sd; warn=sd; if(f.t<=0){ f.st='ramm'; f.t=b.drang?2.2:.55; f.rd=-sd; } }
+        else if(f.st==='ramm'&&b.drang){ if(!f.kon){ f.vx+=(-sd*6-f.vx)*Math.min(1,dt*8); f.x+=f.vx*dt; } f.d+=(0-f.d)*Math.min(1,dt*3); lean=-sd; if(f.t<=0||i.hoch>1.3){ f.st='bei'; f.t=2.5+Math.random()*2; } }
         else if(f.st==='ramm'){ f.vx+=(f.rd*12.5-f.vx)*Math.min(1,dt*12); f.x+=f.vx*dt; lean=f.rd; if(dx*f.rd>1.4||f.t<=0){ f.st='taumel'; f.t=1; f.vx=f.rd*5; o.beep(330,.1,'sine',.04); if(b.daneben) b.daneben(f); } }
         else if(f.st==='taumel'){ f.x+=f.vx*dt; f.vx*=Math.exp(-dt*3); lean=Math.sin(f.al*22)*.8; if(f.t<=0){ f.st='bei'; f.t=.8+Math.random(); } }
         if(f.st!=='ramm'&&f.st!=='taumel'){ var vz=clamp((ziel-f.x)*zug,-9,9); f.vx+=(vz-f.vx)*Math.min(1,dt*6); f.x+=f.vx*dt; if(!lean) lean=clamp(f.vx/8,-1,1); }
-        f.x=clamp(f.x,r[0],r[1]); f.lean+=(lean-f.lean)*Math.min(1,dt*10);
+        if(!(b.drang&&f.kon&&b.kante)) f.x=clamp(f.x,r[0],r[1]); f.lean+=(lean-f.lean)*Math.min(1,dt*10);
         // Begegnung mit dem Spieler
         dx=f.x-i.x; var tief=i.hoch<1.3, trifft=false;
-        if(dash.t>0&&tief){ var vor=dx*dash.dir, weit=f.a.blockt?8:3.2; if(vor>-1.1&&vor<Math.max(3.1,gap*1.7)&&f.d>-3&&f.d<weit){ trifft=true; if(dash.f===f||nah||f.a.blockt) { var kon=f.st==='droh'||f.st==='ramm'; dash.t=Math.min(dash.t,.06); hau(f,dash.dir,{konter:kon}); } } }
-        if(!trifft&&f.st!=='flug'&&nah&&tief&&Math.abs(dx)<gap){ if(A.rausch>0) ko(f,dx>=0?1:-1,{}); else if(f.st==='ramm'){ f.st='taumel'; f.t=.5; f.vx=-f.rd*7; f.rams++; b.treffer(f,f.rd); if(!o.playing()) return; if(f.rams>=3){ f.st='fort'; f.z.visible=false; } } else if(!f.a.blockt&&i.vx*(dx>=0?1:-1)>(b.wucht||7)&&!(f.ab>f.al)){ f.ab=f.al+.6; hau(f,dx>=0?1:-1,{}); } else { f.x=i.x+(dx>=0?gap:-gap); } }
-        if(f.st!=='flug'){ for(k=0;k<j;k++){ var h=L[k]; if(h.st!=='flug'&&Math.abs(h.d-f.d)<2.4&&Math.abs(h.x-f.x)<gap){ var pu=(gap-Math.abs(h.x-f.x))*.5*(f.x>=h.x?1:-1); f.x+=pu; h.x-=pu; } } if(b.hindernis&&f.st!=='an'&&b.hindernis(f)) ko(f,f.x>=0?1:-1,{falle:true}); }
+        if(dash.t>0&&tief){ var vor=dx*dash.dir, weit=blk?8:3.2; if(vor>-1.1&&vor<Math.max(3.1,gap*1.7)&&f.d>-3&&f.d<weit){ trifft=true; if(dash.f===f||nah||blk) { var kon=f.st==='droh'||f.st==='ramm'; dash.t=Math.min(dash.t,.06); hau(f,dash.dir,{konter:kon}); } } }
+        if(b.drang){ if(f.st!=='flug'&&f.st!=='taumel'&&nah&&tief&&Math.abs(dx)<gap+(f.kon?.35:.08)) warn=draengen(f,i,r,dx,lv,dt)||warn; if(!o.playing()) return; if(f.kon&&f.st!=='flug') f.lean+=(-sd*.34-f.lean)*Math.min(1,dt*12); }
+        else if(!trifft&&f.st!=='flug'&&nah&&tief&&Math.abs(dx)<gap){ if(A.rausch>0) ko(f,dx>=0?1:-1,{}); else if(f.st==='ramm'){ f.st='taumel'; f.t=.5; f.vx=-f.rd*7; f.rams++; b.treffer(f,f.rd); if(!o.playing()) return; if(f.rams>=3){ f.st='fort'; f.z.visible=false; } } else if(!blk&&i.vx*(dx>=0?1:-1)>(b.wucht||7)&&!(f.ab>f.al)){ f.ab=f.al+.6; hau(f,dx>=0?1:-1,{}); } else { f.x=i.x+(dx>=0?gap:-gap); } }
+        if(f.st!=='flug'){ for(k=0;k<j;k++){ var h=L[k]; if(h.st!=='flug'&&Math.abs(h.d-f.d)<2.4&&Math.abs(h.x-f.x)<gap){ var pu=(gap-Math.abs(h.x-f.x))*.5*(f.x>=h.x?1:-1); f.x+=pu; h.x-=pu; } } if(b.hindernis&&f.st!=='an'&&b.hindernis(f)) (b.drang?crash:ko)(f,f.x>=0?1:-1,{falle:true}); }
         if(f.st!=='flug'){ var dr=f.st==='droh'; f.z.material=dr?marke.ruf:marke.pfeil; f.z.visible=dr||f.d<30; f.z.scale.setScalar((b.marke||.8)*(dr?1.5+.3*Math.sin(f.al*26):1+(f.d>8?f.d*.03:0))); f.k.geometry=f.a.geos[f.lean<-.35?1:f.lean>.35?2:0]||f.a.geos[0]; }
         b.stell(f,dt); }
       A.warn(warn); };

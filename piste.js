@@ -4,16 +4,16 @@
    Alles Feste (Schnee, Bäume, Schanzen, Tore) hängt in P.welt und wird über P.setze(mesh,x,s,h) platziert. */
 (function(){
 "use strict";
-// neig: Gefälle in Grad, tempo: Zuschlag in m/s, links/rechts: Hang neben der Piste (1 = steigt an, -1 = fällt ab), schild: Pistenfarbe
+// kur: Kurven als [stärkste Krümmung in 1/m, kürzester und längster Bogen in m, Anteil Geraden], neig: Gefälle in Grad, tempo: Zuschlag in m/s, links/rechts: Hang neben der Piste (1 = steigt an, -1 = fällt ab), schild: Pistenfarbe
 var ART={
-  piste:    { name:'CARVINGPISTE', neig:9,  tempo:0,  len:[130,180], schild:'blau',    baum:13, fels:1, hang:[1,1],    schanzen:['kicker','welle','wechte'], takt:88 },
-  wald:     { name:'WALDABFAHRT',  neig:10, tempo:0,  len:[130,180], schild:'blau',    baum:28, fels:2, hang:[1.5,1.5], schanzen:['wechte','kicker','felsdrop'], takt:92 },
-  buckel:   { name:'BUCKELPISTE',  neig:14, tempo:-4, len:[120,160], schild:'schwarz', baum:9,  fels:3, hang:[1.1,1.1], schanzen:['kicker'], takt:78 },
-  downhill: { name:'DOWNHILL',     neig:19, tempo:5,  len:[190,250], schild:'schwarz', baum:8,  fels:3, hang:[1,1],    schanzen:['welle','felsdrop','welle'], takt:105, netz:true },
-  grat:     { name:'PANORAMAGRAT', neig:7,  tempo:0,  len:[150,200], schild:'rot',     baum:0,  fels:6, hang:[-1,-1],  schanzen:['wechte','felsdrop'], takt:95 },
-  park:     { name:'SNOWPARK',     neig:11, tempo:1,  len:[270,300], schild:'rot',     baum:6,  fels:0, hang:[1,1],    schanzen:['tisch','doppel','bigair'], takt:86, fest:true },
-  rinne:    { name:'SCHNEERINNE',  neig:12, tempo:1,  len:[140,180], schild:'rot',     baum:5,  fels:5, hang:[1.6,1.6], schanzen:['hip','hip','wechte'], takt:72 },
-  gletscher:{ name:'GLETSCHER',    neig:9,  tempo:1,  len:[150,190], schild:'rot',     baum:0,  fels:8, hang:[1,-1],   schanzen:['wechte','kicker','felsdrop'], takt:92, eis:true }
+  piste:    { name:'CARVINGPISTE', neig:9,  tempo:0,  kur:[.0085,45,90,.12], len:[120,200], schild:'blau',    baum:13, fels:1, hang:[1,1],    schanzen:['kicker','welle','wechte'], takt:88 },
+  wald:     { name:'WALDABFAHRT',  neig:10, tempo:0,  kur:[.0100,32,62,.08], len:[130,180], schild:'blau',    baum:28, fels:2, hang:[1.5,1.5], schanzen:['wechte','kicker','felsdrop'], takt:92 },
+  buckel:   { name:'BUCKELPISTE',  neig:14, tempo:-4, kur:[.0045,45,80,.25], len:[120,160], schild:'schwarz', baum:9,  fels:3, hang:[1.1,1.1], schanzen:['kicker'], takt:78 },
+  downhill: { name:'DOWNHILL',     neig:19, tempo:5,  kur:[.0070,70,130,.25], len:[180,270], schild:'schwarz', baum:8,  fels:3, hang:[1,1],    schanzen:['welle','felsdrop','welle'], takt:105, netz:true },
+  grat:     { name:'PANORAMAGRAT', neig:7,  tempo:0,  kur:[.0095,40,85,.10], len:[130,210], schild:'rot',     baum:0,  fels:6, hang:[-1,-1],  schanzen:['wechte','felsdrop'], takt:95 },
+  park:     { name:'SNOWPARK',     neig:11, tempo:1,  kur:[.0016,60,90,.5], len:[270,300], schild:'rot',     baum:6,  fels:0, hang:[1,1],    schanzen:['tisch','doppel','bigair'], takt:86, fest:true },
+  rinne:    { name:'SCHNEERINNE',  neig:12, tempo:1,  kur:[.0105,28,52,.05], len:[110,190], schild:'rot',     baum:5,  fels:5, hang:[1.6,1.6], schanzen:['hip','hip','wechte'], takt:72 },
+  gletscher:{ name:'GLETSCHER',    neig:9,  tempo:1,  kur:[.0070,80,150,.10], len:[130,210], schild:'rot',     baum:0,  fels:8, hang:[1,-1],   schanzen:['wechte','kicker','felsdrop'], takt:92, eis:true }
 };
 // vy: Absprung, lip: Absprungkante, w: halbe Breite, weich: Breite der Flanken, bau: gebaute Wettkampfschanze mit Farblinien und Fahnen
 var SCHANZE={
@@ -21,7 +21,7 @@ var SCHANZE={
   tisch:   { name:'TABLE',        pkt:20, L:28,   lip:8.5, H:2.4,  w:3.0, vy:14,   bau:true },
   bigair:  { name:'BIG AIR',      pkt:40, L:46,   lip:13,  H:4.3,  w:3.3, vy:17.3, bau:true },
   hip:     { name:'HIP',          pkt:25, L:11,   lip:9,   H:2.7,  w:3.3, vy:13.6, bau:true, stoss:6 },
-  welle:   { name:'GELÄNDEWELLE', pkt:10, L:20,   lip:8.6, H:1.35, w:4.6, vy:9.2,  weich:3.4 },
+  welle:   { name:'GELÄNDEWELLE', pkt:10, L:26,   lip:11.5, H:1.1, w:5.0, vy:8.8,  weich:4.4 },
   wechte:  { name:'SCHNEEWECHTE', pkt:15, L:16.5, lip:15,  H:2.25, w:3.9, vy:10.6, weich:1.8 },
   felsdrop:{ name:'FELSDROP',     pkt:25, L:18.8, lip:18,  H:3.1,  w:3.8, vy:6.4,  weich:2.6 }
 };
@@ -34,16 +34,19 @@ window.Piste=function(o){
   function mix(a,b,t){ return a+(b-a)*t; }
 
   // ---------- Verlauf: Meter für Meter Lage, Richtung und Höhenverlust ----------
-  var CX=[],CZ=[],TH=[],TI=[];
+  var CX=[],CZ=[],TH=[],TI=[],KA=[], bogen={bis:0,k:0,zuletzt:1}, ka=0;
   function sekt(s){ var i=sekt.i||0; if(i>=secs.length) i=0; while(i>0&&s<secs[i].s0) i--; while(i<secs.length-1&&s>=secs[i].s1) i++; sekt.i=i; return i; }
   function wert(s,f){ var i=sekt(s), a=secs[i], v=secs[i-1]||a; return mix(f(v),f(a),sstep(0,28,s-a.s0)); }
-  function neigung(s){ return Math.tan(wert(s,function(a){ return a.art.neig*(.88+.42*a.h); })*Math.PI/180); }
-  function richtung(s){ return 0.34*Math.sin(s/210+k1)+0.19*Math.sin(s/127+k2); }
-  function verlauf(){ var ende=secs[secs.length-1].s1; if(!CX.length){ CX.push(0); CZ.push(0); TI.push(0); TH.push(richtung(START)); }
-    for(var n=CX.length;n+START<=ende;n++){ var s=n+START, th=richtung(s), m=(th+TH[n-1])/2; TH.push(th); CX.push(CX[n-1]-Math.sin(m)); CZ.push(CZ[n-1]-Math.cos(m)); TI.push(TI[n-1]+neigung(s-.5)); } }
+  function neigung(s){ return Math.tan(wert(s,function(a){ return a.art.neig*(.88+.42*a.h); })*(.66+.68*noise(s/62+k1*9,k2*7))*Math.PI/180); } // Steilhänge, Kuppen und Flachstücke wechseln sich ab
+  // Kurven: jeder Abschnitt reiht eigene Bögen aneinander, mal lange Schwünge, mal enges Schlängeln. Krümmung wechselt weich, die Richtung bleibt hangabwärts.
+  function naechster(s,th){ var a=secs[sekt(s)], q=a.art.kur, sg=Math.random()<.78?-bogen.zuletzt:bogen.zuletzt; if(th>.6) sg=-1; else if(th<-.6) sg=1; bogen.k=s<50||Math.random()<q[3]?0:sg*q[0]*rnd(.5,1); if(bogen.k) bogen.zuletzt=sg; bogen.bis=s+(bogen.k?rnd(q[1],q[2]):rnd(25,50)); }
+  function richtung(s,th){ if(s>=bogen.bis) naechster(s,th); var vor=th+ka*22; if(vor>.98&&bogen.k>0||vor<-.98&&bogen.k<0){ bogen.zuletzt=-bogen.zuletzt; bogen.k=-bogen.k*.8; bogen.bis=s+rnd(40,70); } ka+=(bogen.k-ka)/13; return th+ka; }
+  function verlauf(){ var ende=secs[secs.length-1].s1; if(!CX.length){ CX.push(0); CZ.push(0); TI.push(0); KA.push(0); TH.push(0); ka=0; bogen.k=0; bogen.bis=START; bogen.zuletzt=Math.random()<.5?1:-1; }
+    for(var n=CX.length;n+START<=ende;n++){ var s=n+START, th=richtung(s,TH[n-1]), m=(th+TH[n-1])/2; TH.push(th); KA.push(ka); CX.push(CX[n-1]-Math.sin(m)); CZ.push(CZ[n-1]-Math.cos(m)); TI.push(TI[n-1]+neigung(s-.5)); } }
   function les(A,s){ var q=clamp(s-START,0,A.length-1.001), i=Math.floor(q); return A[i]+(A[i+1]-A[i])*(q-i); }
   P.tief=function(d){ return les(TI,P.s)-les(TI,P.s+d); };            // Höhe der Falllinie d Meter voraus, gegenüber dem Fahrer
   P.neigung=function(){ return neigung(P.s); };
+  P.kurve=function(d){ return les(KA,P.s+(d||0)); };                  // Krümmung in 1/m, + = Linkskurve
   P.ort=function(x,d,h,z){ var s=P.s+d, a=les(TH,P.s), t=les(TH,s), X=les(CX,s)+x*Math.cos(t)-les(CX,P.s), Z=les(CZ,s)-x*Math.sin(t)-les(CZ,P.s), c=Math.cos(a), q=Math.sin(a); z.set(X*c-Z*q,h+P.tief(d),X*q+Z*c+6); z.dreh=t-a; return z; };
   P.setze=function(m,x,s,h){ var t=les(TH,s); m.position.set(les(CX,s)+x*Math.cos(t),h-les(TI,s),les(CZ,s)-x*Math.sin(t)); m.rotation.y=t; P.welt.add(m); };
 
@@ -51,11 +54,13 @@ window.Piste=function(o){
   function hangwert(i,s,k){ var a=secs[i], v=secs[i-1]||a, n=secs[i+1], h=mix(v.hang[k],a.hang[k],.5+.5*sstep(0,45,s-a.s0)); return n?mix(h,(h+n.hang[k])/2,sstep(-45,0,s-a.s1)):h; } // weich über 90 m
   function zeile(s){ // alles, was über die Pistenbreite gleich bleibt
     var i=sekt(s), a=secs[i], K=[], k; for(k=0;k<P.kicker.length;k++){ var c=P.kicker[k]; if(s>c.s-10&&s<c.s+c.a.L+42) K.push(c); }
-    return { s:s, id:a.id, h:a.h, e:sstep(0,14,s-a.s0)*sstep(0,14,a.s1-s), hl:hangwert(i,s,0), hr:hangwert(i,s,1), K:K };
+    return { s:s, id:a.id, h:a.h, ka:KA.length?les(KA,s):0, e:sstep(0,14,s-a.s0)*sstep(0,14,a.s1-s), hl:hangwert(i,s,0), hr:hangwert(i,s,1), K:K };
   }
-  function gross(r,x){ var h=0.28*Math.sin(r.s*PI2/41)+0.16*Math.sin(r.s*PI2/67+x*.05); if(r.id==='rinne') h+=r.e*(0.0215*x*x-.35); else if(r.id==='downhill') h+=r.e*(.5+.4*r.h)*Math.sin(r.s*PI2/54); return h; }
-  function fein(r,x){ var h=(noise(x*.23+40,r.s*.13+400)-.5)*.30, i;
-    if(r.id==='buckel'){ var w=.9*(noise(x*.16+9,r.s*.07+300)-.5), m=Math.cos(PI2*(x/4.9+w))*Math.cos(PI2*(r.s/10.6+w*.6)); h=h*.5+r.e*(.72+.6*r.h)*(m>0?.92*Math.pow(m,.9):.50*m)*(1-sstep(B-2.2,B,Math.abs(x))); }
+  // Große Formen: lange, unregelmäßige Bodenwellen, leichte Querneigung und überhöhte Kurven
+  function gross(r,x){ var h=.95*(noise(r.s/38+11,x/30+5)-.5)+.34*(noise(r.s/17+31,x/13+8)-.5)+x*.05*(noise(r.s/75+3,60)-.5)+x*r.ka*5; if(r.id==='rinne') h+=r.e*(3*x*x/(RAND*RAND)-.35); else if(r.id==='downhill') h+=r.e*(.55+.35*r.h)*(noise(r.s/30+90,2)-.5)*1.5; return h; }
+  function fein(r,x){ var h=(noise(x*.23+40,r.s*.13+400)-.5)*.16, i;
+    if(r.id==='buckel'){ // runde, versetzte Buckel in ungleicher Größe, dazwischen ausgefahrene Mulden
+      var w=.9*(noise(x*.13+9,r.s*.06+300)-.5), m=.5+.5*Math.cos(PI2*(x/5.2+w))*Math.cos(PI2*(r.s/12.5+w*.7)), g=.65+.7*noise(x*.21+17,r.s*.09+120); h=h*.5+r.e*(.62+.38*r.h)*g*(m*m*(3-2*m)-.42)*(1-sstep(B-2.8,B,Math.abs(x))); }
     for(i=0;i<r.K.length;i++){ var k=r.K[i], dx=Math.abs(x-k.x); h*=1-(1-sstep(k.a.w+.4,k.a.w+2.4,dx))*sstep(-8,-2,r.s-k.s)*(1-sstep(Math.max(k.a.L,k.a.lip+18)+2,Math.max(k.a.L,k.a.lip+18)+12,r.s-k.s)); }
     return h; }
   function form(k,u,x){ // Höhe der Schanze, u = Meter ab Anlauf, x = quer ab Schanzenmitte
@@ -65,7 +70,7 @@ window.Piste=function(o){
       case 'tisch': h=u<a.lip?H*Math.pow(u/a.lip,1.7):u<a.lip+7.5?H-.35*sstep(0,.8,u-a.lip):(H-.35)*(1-sstep(0,a.L-a.lip-7.5,u-a.lip-7.5)); break;
       case 'bigair': if(u<a.lip) h=H*Math.pow(u/a.lip,1.95); else { q=u-a.lip; h=H*(1-sstep(0,2.2,q))+3.1*sstep(4.5,10.5,q)*(1-sstep(12,a.L-a.lip,q)); w+=1.7*sstep(3,8,q); } break;
       case 'hip': h=(u<a.lip?H*Math.pow(u/a.lip,1.7):H*(1-sstep(0,1.9,u-a.lip)))*(.42+.58*sstep(-3.3,2.6,x*k.seite)); break;
-      case 'welle': q=u<9.4?u/9.4:1+(u-9.4)/(a.L-9.4); h=H*Math.pow(Math.sin(q*Math.PI/2),2); break;
+      case 'welle': q=u<12.4?u/12.4:1+(u-12.4)/(a.L-12.4); h=H*Math.pow(Math.sin(q*Math.PI/2),2); break;
       case 'wechte': h=u<a.lip?H*Math.pow(u/a.lip,1.5):H*(1-sstep(0,.9,u-a.lip)); h*=.92+.12*Math.sin(x*1.3+k.s); break;
       default: h=u<a.lip?H*sstep(0,1.15,u/a.lip)*1.04:H*(1-sstep(0,.55,u-a.lip)); } // Felsdrop
     return h*(1-sstep(w-.1,w+wb,Math.abs(x)));
@@ -81,7 +86,7 @@ window.Piste=function(o){
 
   // ---------- Streckenplan ----------
   function plane(bis){
-    while(secs[secs.length-1].s1<bis){ var L=o.folge(), id=L[folgeI++%L.length]; if(id===letzte) id=L[folgeI++%L.length]; neu(id,secs[secs.length-1].s1); }
+    while(secs[secs.length-1].s1<bis){ var L=o.folge(), id; if(Math.random()<.3) folgeI++; id=L[folgeI++%L.length]; if(id===letzte) id=L[folgeI++%L.length]; neu(id,secs[secs.length-1].s1); }
     verlauf();
   }
   function neu(id,s0,len){
@@ -104,7 +109,7 @@ window.Piste=function(o){
   P.buckel=function(){ var r=zeile(P.s); return r.id==='buckel'?r.e:0; };
 
   // ---------- Netze: ein Stück Piste ist 15 m lang und wird vorn neu geformt, sobald es hinten aus dem Bild ist ----------
-  var XP=[], i; for(i=-15;i<=15;i++) XP.push(i*.8); [9.25,9.45,9.75,9.95].forEach(function(v){ XP.push(v,-v); }); XP=XP.filter(function(v){ return Math.abs(Math.abs(v)-9.6)>.01; }); XP.sort(function(a,b){ return a-b; });
+  var XP=[], i; var LX=B-1.4, nx=Math.round(RAND/.8); for(i=-nx;i<=nx;i++) XP.push(i*RAND/nx); XP=XP.filter(function(v){ return Math.abs(Math.abs(v)-LX)>.45; }); [-.35,-.15,.15,.35].forEach(function(v){ XP.push(LX+v,-LX-v); }); XP.sort(function(a,b){ return a-b; });
   var XB=[0,.6,1.2,1.9,2.8,4,5.5,7.5,10,13,17,22,28,36,46,58,72,90], RP=20, RB=10, weiss=T.lin(0xf4f8fd), blau=T.lin(0x5fa4dc), eis=T.lin(0xc6def2), mulde=T.lin(0x9fbcdc);
   function gitter(cols,rows){ var g=new THREE.BufferGeometry(), n=cols*(rows+1), ix=[]; ['position','normal','color'].forEach(function(k){ g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(n*3),3)); }); g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(n*2),2));
     for(var j=1;j<=rows;j++) for(var c=1;c<cols;c++){ var a=(j-1)*cols+c-1,b=a+1,d=a+cols,e=d+1; ix.push(a,b,d,b,e,d); } g.setIndex(ix); return g; }
@@ -119,8 +124,8 @@ window.Piste=function(o){
   }
   var fc=new THREE.Color();
   function farbePiste(r,x){ fc.copy(weiss); var a=Math.abs(x);
-    if(r.id==='downhill'){ if(a>9.4&&a<9.8) return fc.lerp(blau,.85*r.e); fc.lerp(eis,r.e*.75*sstep(.5,.72,noise(x*.35+70,r.s*.09+90))); } // blaue Rennlinien, vereiste Stellen
-    else if(r.id==='buckel') fc.lerp(mulde,r.e*.95*sstep(.25,-.38,fein(r,x))); else if(r.id==='gletscher') fc.lerp(eis,r.e*.55*sstep(.55,.75,noise(x*.2+7,r.s*.16+50)));
+    if(r.id==='downhill'){ if(Math.abs(a-LX)<.2) return fc.lerp(blau,.85*r.e); fc.lerp(eis,r.e*.75*sstep(.5,.72,noise(x*.35+70,r.s*.09+90))); } // blaue Rennlinien, vereiste Stellen
+    else if(r.id==='buckel') fc.lerp(mulde,r.e*.95*sstep(.10,-.30,fein(r,x))); else if(r.id==='gletscher') fc.lerp(eis,r.e*.55*sstep(.55,.75,noise(x*.2+7,r.s*.16+50)));
     return fc; }
   function farbeHang(r,x){ fc.copy(weiss); if(r.id==='gletscher') fc.lerp(blau,r.e*.6*sstep(.60,.72,noise(x*.09+3,r.s*.30+20))*sstep(14,20,Math.abs(x))); return fc; }
 
@@ -172,8 +177,8 @@ window.Piste=function(o){
   function weg(k){ if(k.mesh){ P.welt.remove(k.mesh); k.geo.dispose(); k.mesh=null; } }
   function stelle(){ var a=les(TH,P.s), X=-les(CX,P.s), Z=-les(CZ,P.s), c=Math.cos(a), q=Math.sin(a); P.welt.rotation.y=-a; P.welt.position.set(X*c-Z*q,les(TI,P.s),X*q+Z*c+6); P.himmel=-a; }
   P.fahre=function(d){ P.s+=d; auslegen(); stelle(); for(var i=0;i<P.kicker.length;i++){ var k=P.kicker[i]; vorbei(k); if(!k.gemeldet&&k.lip-P.s<128){ k.gemeldet=true; if(o.neueSchanze) o.neueSchanze(k); } } var a=secs[sekt(P.s)]; if(a!==jetzt){ if(jetzt&&o.neuerAbschnitt) o.neuerAbschnitt(a); jetzt=a; } };
-  P.reset=function(){ P.kicker.forEach(weg); P.kicker.length=0; secs.length=0; CX.length=CZ.length=TH.length=TI.length=0; sekt.i=0; k1=rnd(0,6.28); k2=rnd(0,6.28); folgeI=0; letzteSchanze=0; jetzt=null; P.s=0; neu('piste',START,-START+62); stuecke.forEach(function(q){ q.nr=null; }); auslegen(); stelle(); jetzt=secs[0]; };
-  P.zeige=function(id){ P.kicker.forEach(weg); P.kicker.length=0; secs.length=1; secs[0].s1=62; CX.length=CZ.length=TH.length=TI.length=0; sekt.i=0; P.s=0; letzteSchanze=0; neu(id,62); stuecke.forEach(function(q){ q.nr=null; }); auslegen(); stelle(); }; // Testhilfe: nächster Abschnitt
+  P.reset=function(){ P.kicker.forEach(weg); P.kicker.length=0; secs.length=0; CX.length=CZ.length=TH.length=TI.length=KA.length=0; sekt.i=0; k1=rnd(0,6.28); k2=rnd(0,6.28); folgeI=Math.floor(Math.random()*6); letzteSchanze=0; jetzt=null; P.s=0; neu('piste',START,-START+62); stuecke.forEach(function(q){ q.nr=null; }); auslegen(); stelle(); jetzt=secs[0]; };
+  P.zeige=function(id){ P.kicker.forEach(weg); P.kicker.length=0; secs.length=1; secs[0].s1=62; CX.length=CZ.length=TH.length=TI.length=KA.length=0; sekt.i=0; P.s=0; letzteSchanze=0; neu(id,62); stuecke.forEach(function(q){ q.nr=null; }); auslegen(); stelle(); }; // Testhilfe: nächster Abschnitt
   return P;
 };
 })();

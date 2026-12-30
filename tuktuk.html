@@ -820,7 +820,7 @@ function initCraft(){
 }
 
 // ---------- Verkehr, Menschen, Tiere und Segen: alles in Straßenkoordinaten (w = Abstand zur Mitte, z = Strecke) ----------
-var TOR_M=800; // Meter zwischen zwei Etappenbögen
+var TOR_M=520; // Meter zwischen zwei Etappenbögen
 var obs=[], picks=[], evN=0, evS=0, itS=0, luS=0, gateS=0, gateN=0, evR=null, lastEv='', busN=0, U0=9;
 var KIND={ bus:{n:'Bus',hw:1.30,hl:4.75,f:2,veh:1}, auto:{n:'Auto',hw:.85,hl:2.03,f:1.2,veh:1}, tuk:{n:'Tuk-Tuk',hw:.66,hl:1.38,f:1.2,veh:1}, roller:{n:'Roller',hw:.36,hl:.95,f:1,veh:1},
   karren:{n:'Obstkarren',hw:.92,hl:1.18,f:1,fest:1}, tisch:{n:'Obststand',hw:.62,hl:.75,f:1,fest:1}, schild:{n:'Absperrung',hw:.88,hl:.28,f:1,fest:1}, kuh:{n:'Kuh',hw:.45,hl:1.25,f:1,leb:1}, hund:{n:'Hund',hw:.26,hl:.42,f:1,leb:1}, mensch:{n:'Mensch',hw:.32,hl:.30,f:1,leb:1}, loch:{flat:1,hw:.70,hl:.8}, welle:{flat:1,hw:4.6,hl:.55}, zebra:{flat:1,hw:0,hl:0} };
@@ -1147,12 +1147,13 @@ function sparks(x,y,z,n){ var pos=sp.geometry.attributes.position; while(n-->0){
 var LOTUS='<svg viewBox="0 0 24 20" aria-hidden="true"><path d="M12 1c3 3 4 7 4 10 1.500-2.500 4-4 7-4 0 6-4 11-11 12C5 18 1 13 1 7c3 0 5.500 1.500 7 4 0-3 1-7 4-10z"/></svg>';
 function km(m){ return (m/1000).toFixed(1).replace('.',','); }
 function goalText(n){ if(race) return km(raceLen(n))+' km, Ziel: Platz 1 bis 3'; var g=goalsFor(n); return km(g.dist)+' km, '+g.buds+' Buddhas oder '+g.dods+'-mal ausweichen'; }
-function loadLevel(n,flow){ var oz=state.z; // flow: in Fahrt weiter, Spur und Tempo bleiben
+function loadLevel(n,flow){ var oz=state.z, torRest=gateS+oz; while(torRest>TOR_M) torRest-=TOR_M; // Abstand zum nächsten Bogen, läuft über den Levelwechsel weiter
+  // flow: in Fahrt weiter, Spur und Tempo bleiben
   var d=levelDef(n), R; biome=d[1]; TH=THEMES[biome]; mood=MOODS[d[2]]; runSeed++; seedN=(n*137+runSeed*53)%6000+11; R=Rng(seedN*7+3); cp=[R()*6.28,R()*6.28,R()*6.28,R()*6.28]; evR=Rng(seedN*13+5); clearWorld(); bursts.forEach(clearBurst); bursts=[];
   state.sf=diff.speed*(1+Math.min(0.36,(n-1)*0.026)); U0=8.5+3*state.sf; state.z=0; state.lvScore=state.lvDist=state.lvBud=state.lvDod=0;
   if(!flow){ cloud=null; lvFlash=0; $('hudLvlBox').classList.remove('done'); U.uCl.value=0; state.w=-2.25; state.rel=state.bank=state.steer=state.fb=0; state.v=T0()*.8; state.combo=state.comboT=0; state.turbo=state.turboCd=0; state.back=0; state.klee=0; shake=0; }
   state.push=null; state.trick=null; state.invuln=0; state.cool=0; state.dir=state.yaw=roadYaw(0); state.x=cx(0)+state.w; state.y=ry(0); autoS.w=undefined; autoS.t=0;
-  chunks.forEach(function(c){ c.k=null; c.g.visible=false; }); updateChunks(!flow); if(flow) updateChunks(false); setMarks(); applyMood(); moodB=moodGrab(); raceLoad(flow,oz); planEvents(); if(!flow){ veil=1; cInit=true; } }
+  chunks.forEach(function(c){ c.k=null; c.g.visible=false; }); updateChunks(!flow); if(flow) updateChunks(false); setMarks(); applyMood(); moodB=moodGrab(); raceLoad(flow,oz); if(flow&&!race) gateS=Math.max(150,torRest); planEvents(); if(!flow){ veil=1; cInit=true; } }
 var veil=1;
 function gone(){ ['startOverlay','overOverlay','pauseOverlay'].forEach(function(i){ $(i).hidden=true; }); shell.classList.remove('menu'); }
 function resetInput(){ DM.reset(); keys.left=keys.right=keys.up=keys.down=false; pointerSteer=pointerFB=null; drag.id=null; drag.on=false; drag.steer=drag.fb=0; }

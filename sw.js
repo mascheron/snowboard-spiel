@@ -2,13 +2,13 @@
    Seiten und Skripte kommen zuerst aus dem Netz, damit neue Versionen sofort ankommen.
    Ohne Netz (oder wenn es länger als 4 Sekunden dauert) kommt alles aus dem Speicher.
    Neue Dateien, die offline gebraucht werden, in DATEIEN eintragen und VERSION erhöhen. */
-const VERSION = 'spiele-v23';
+const VERSION = 'spiele-v24';
 const DATEIEN = [
   'index.html', 'flug.html', 'jetski.html', 'tuktuk.html', 'monkey.html',
   'daumen.js?v=2', 'action.js?v=2', 'action.js?v=3', 'piste.js?v=2', 'pwa.js', 'monkey/spiel.js?v=3',
   'monkey/figuren.webp', 'monkey/welt1.webp', 'monkey/welt2.webp', 'monkey/welt3.webp', 'monkey/welt4.webp',
   'motorrad.html', 'motorrad/strecke.js?v=4', 'motorrad/stadt.js?v=1', 'motorrad/maschinen.js?v=2',
-  'motorrad/sport.js?v=1', 'motorrad/klang.js?v=1', 'motorrad/spiel.js?v=8',
+  'motorrad/sport.js?v=1', 'motorrad/klang.js?v=1', 'motorrad/spiel.js?v=9',
   'rallye.html', 'rallye/strecke.js?v=1', 'rallye/autos.js?v=2', 'rallye/cockpit.js?v=1', 'rallye/klang.js?v=1', 'rallye/spiel.js?v=2',
   'blockdrop.html', 'blockdrop/spiel.js?v=8',
   'lib/three-r128.min.js', 'lib/schriften.css', 'lib/bricolage-grotesque.woff2', 'lib/nunito-sans.woff2',

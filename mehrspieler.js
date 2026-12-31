@@ -170,6 +170,7 @@ function rangZeigen(){ MP.rang().forEach(function(p,i){ var z=rz[p.nr], t; if(!z
   if(z.a.textContent!==t) z.a.textContent=t; if(hud.children[i]!==z.d) hud.insertBefore(z.d,hud.children[i]||null); }); }
 
 // ---------- Namensschilder ----------
+MP.plakette=function(p){ return plakette(p.farbe,p.sym); };
 MP.schild=function(p){ var c=el('canvas'), x=c.getContext('2d'); c.width=256; c.height=64; x.font='700 30px system-ui,sans-serif'; var b=Math.min(190,x.measureText(p.name).width), l=(256-b-58)/2; x.fillStyle='rgba(6,24,42,.62)'; x.beginPath(); x.arc(l+30,32,28,Math.PI/2,Math.PI*1.5); x.arc(l+b+34,32,28,-Math.PI/2,Math.PI/2); x.fill(); x.fillStyle=p.hex; x.beginPath(); x.arc(l+30,32,23,0,7); x.fill(); x.lineWidth=2.5; x.strokeStyle='#fff'; x.stroke();
   x.save(); x.translate(l+17,19); x.scale(1.08,1.08); x.fillStyle='#fff'; x.fill(new Path2D(SYMBOLE[p.sym][1])); x.restore(); x.fillStyle='#fff'; x.textBaseline='middle'; x.fillText(p.name,l+60,33,190); return c; };
 MP.schild3d=function(p,g){ var t=new THREE.CanvasTexture(MP.schild(p)); t.encoding=THREE.sRGBEncoding; var s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,depthTest:false,fog:false,toneMapped:false})); s.scale.set(4*(g||1),(g||1),1); s.renderOrder=20; return s; };

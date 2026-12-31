@@ -59,7 +59,7 @@ function Fahrer(F,cross,nr){ // Glieder zeigen entlang +z ihres Knotens
   var g=new T.Group(), f={ g:g }, k=F.kombi, k2=F.kombi2;
   function kn(fn){ var n=new T.Group(), t=Teile(); fn(t); t.bau(n,true); g.add(n); return n; }
   f.rumpf=kn(function(t){ t.add('matt',loft([[-.06,-.10,.10,.13,2.6],[.06,-.115,.115,.165,2.6],[.22,-.11,.12,.165,2.5],[.40,-.11,.13,.20,2.5],[.50,-.09,.10,.17,2.3],[.56,-.05,.06,.08,2]],14),k); t.add('matt',loft([[.10,.085,.125,.10,3],[.28,.10,.135,.14,3],[.46,.085,.12,.13,3]],12),k2); if(!cross) t.add('matt',loft([[.34,.08,.14,.06,2.4],[.44,.08,.19,.07,2.4],[.54,.06,.14,.05,2.4]],10),k); t.add('matt',loft([[.52,-.05,.05,.055,2],[.64,-.05,.05,.055,2]],8),0x16181a); });
-  if(nr!==undefined){ var pl=new T.Mesh(new T.PlaneGeometry(.2,.16),schrift(String(nr),cross?'#111':'#fff',.2,.16)); pl.position.set(0,.142,.30); pl.rotation.set(-Math.PI/2,0,Math.PI); f.rumpf.add(pl); }
+  if(nr!==undefined){ var pl=new T.Mesh(new T.PlaneGeometry(.2,.16),schrift(String(nr),cross?'#111':'#fff',.2,.16)); pl.position.set(0,.142,.30); pl.rotation.set(-Math.PI/2,0,Math.PI); pl.userData.nummer=true; f.rumpf.add(pl); }
   f.kopf=kn(function(t){ var h=F.helm; // Blick entlang -z
     t.add('lack',loft([[-.150,-.075,.055,.06,2.2],[-.125,-.11,.10,.105,2.2],[-.06,-.12,.135,.128,2.2],[.02,-.115,.145,.132,2.2],[.09,-.09,.13,.115,2.2],[.14,-.04,.08,.065,2]],18),h);
     if(cross){ t.add('lack',loft([[-.225,-.12,-.055,.04,2.6],[-.17,-.125,-.03,.085,2.6],[-.09,-.12,-.02,.115,2.6]],14),k2); t.add('lack',loft([[-.32,.125,.135,.075,3],[-.2,.12,.145,.10,3],[-.05,.11,.15,.10,3]],12),k2); t.add('spiegel',loft([[-.166,-.022,.066,.075,3],[-.12,-.028,.075,.112,3],[-.07,-.02,.066,.127,3]],14),0x6a3a12); }
@@ -156,7 +156,7 @@ M.Maschine=function(modell,farbe,einfach,nr){
   pose({});
   var fahrer=fa.g;
   if(einfach){ // Fahrer in fester Haltung zusammenfassen, das spart je Gegner rund zwanzig Zeichenaufrufe
-    if(!cross) pose({ducken:.45}); else pose({stehen:.25}); fahrer=new T.Group(); fa.g.updateMatrixWorld(true); var bt=Teile(), mt=M.stoffe(); fa.g.traverse(function(m){ if(!m.isMesh) return; var s=Object.keys(mt).find(function(k){ return mt[k]===m.material; }); if(s) bt.add(s==='spiegel'?'lack':s,m.geometry,undefined,m.matrixWorld); else { var c=new T.Mesh(m.geometry,m.material); m.matrixWorld.decompose(c.position,c.quaternion,c.scale); fahrer.add(c); } }); bt.bau(fahrer,true); }
+    if(!cross) pose({ducken:.45}); else pose({stehen:.25}); fahrer=new T.Group(); fa.g.updateMatrixWorld(true); var bt=Teile(), mt=M.stoffe(); fa.g.traverse(function(m){ if(!m.isMesh) return; var s=Object.keys(mt).find(function(k){ return mt[k]===m.material; }); if(s) bt.add(s==='spiegel'?'lack':s,m.geometry,undefined,m.matrixWorld); else { var c=new T.Mesh(m.geometry,m.material); c.userData.nummer=m.userData.nummer; m.matrixWorld.decompose(c.position,c.quaternion,c.scale); fahrer.add(c); } }); bt.bau(fahrer,true); }
   // Drehpunkt des Fahrers nahe der Körpermitte, damit er sich beim Sturz um sich selbst dreht
   var fk=new T.Group(), mitte=V(0,1.0,.1); fahrer.position.copy(mitte).negate(); fk.position.copy(mitte); fk.add(fahrer); koerper.add(fk);
   return { modell:modell, D:D, cross:cross, g:wurzel, neig:neig, nick:nick, koerper:koerper, dreh:dreh, radV:rv, radH:rh, naV:radV, vy:va.y, fahrer:fk, teile:einfach?null:fa, mitte:mitte, geo:GEO, pose:einfach?function(){}:pose, einfach:!!einfach,

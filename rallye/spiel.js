@@ -133,10 +133,14 @@ function zeitText(t){ var m=Math.floor(t/60), s=t-m*60; return m+':'+(s<10?'0':'
 /* ---- Mehrspieler: Jeder rechnet sein eigenes Auto, ein Handy rechnet die Computergegner für alle ---- */
 var STURZART=['dreher','ueberschlag','abflug'], autoVon={}, mpBau=false, KD=[DIFFS.leicht,DIFFS.normal,DIFFS.schwer];
 function fern(b){ return !!(MP.an&&b.mp&&!b.mp.ich&&!(b.mp.ki&&MP.chef)); }
-function weg(b){ if(b.m.cockpit) b.m.cockpit.weg(); szene.remove(b.m.g); b.m.weg(); }
+function weg(b){ if(b.schild) MP.wegwerfen(b.schild); if(b.m.cockpit) b.m.cockpit.weg(); szene.remove(b.m.g); b.m.weg(); }
 function raeumen(){ fahrer.forEach(weg); fahrer=[]; ich=null; besetztMit=''; }
+// Name auf der Heckscheibe: je Modell Höhe und Schriftgröße so, dass der Heckflügel ihn aus der Verfolgersicht nicht verdeckt
+var HECK={evo:[1.25,.15],subaru:[1.25,.15],amg:[1.23,.15],ford:[1.19,.14],alfa:[1.29,.14],toyota:[1.26,.19],lancia:[1.18,.19]};
+function heckname(p,a){ var y=HECK[a.modell]; if(y) return MP.druck(p,a.g,{m:MP.hinten(y[0]),b:.94,h:y[1],hell:false,neigen:true,glanz:true,nur:function(q){ return q===a.scheiben; }});
+  return MP.druck(p,a.g,{m:MP.hinten(.81),b:.62,h:.13,hell:false,glanz:true,nur:function(q){ return q.parent===a.koerper&&q!==a.scheiben; }}); } // Audi: Der große Flügel verdeckt die ganze Scheibe, deshalb auf der schwarzen Blende
 function mpAuto(p){ var id=p.ich?M.ORDNUNG[wahl]:p.ki?M.ORDNUNG[(p.nr*3+MP.M.seed)%M.ORDNUNG.length]:M.MODELLE[autoVon[p.nr]]?autoVon[p.nr]:M.ORDNUNG[0], a=M.Auto(id,p.zahl,null,p.nr+1,p.ich||!MOBIL), b={ m:a, D:a.D, name:p.name, nr:p.nr+1, spieler:p.ich, rad:[0,1,2,3].map(function(){ return new T.Vector3(); }), mp:p }, q=M.startplatz(S,(p.nr*3+MP.M.seed)%8); szene.add(a.g); p.b=b; p.rad=id;
-  if(p.ki) b.k=mix(KD[MP.M.st].k[0],KD[MP.M.st].k[1],((p.nr*7+MP.M.seed)%5)/4); if(!p.ich){ b.schild=MP.amRuecken(p,a.g,.92,.66,.25,1); } stelle(b,q.s,q.w); return b; }
+  if(p.ki) b.k=mix(KD[MP.M.st].k[0],KD[MP.M.st].k[1],((p.nr*7+MP.M.seed)%5)/4); if(!p.ich){ b.schild=heckname(p,a); } stelle(b,q.s,q.w); return b; }
 function mpBesetzen(){ raeumen(); MP.liste.forEach(function(p){ var b=mpAuto(p); fahrer.push(b); if(p.ich) ich=b; }); fahrer.sort(function(a,b){ return (b===ich)-(a===ich); }); }
 function mpStand(b){ return [b.s-S.start,b.w,b.y,b.v,b.v*Math.sin(b.psi),(b.sturz?1:0)|(b.luft?2:0)|(b.boost?4:0),b.psi,b.dr,b.fb,b.lenk,b.rpm/1000,b.quer,b.beschl||0,b.sturz?STURZART.indexOf(b.sturz.art):0,b.zug||0,b.druck||0]; }
 function mpSchreibe(p,z){ p.s=z[0]; p.x=z[1]; p.h=z[2]; p.v=z[3]; p.vx=z[4]; p.fl=z[5]; p.a=z.slice(6); }

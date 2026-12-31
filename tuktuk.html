@@ -314,7 +314,7 @@
 <script src="bildschirm.js?v=2"></script>
 <script src="pwa.js"></script>
 <script src="daumen.js?v=2"></script>
-<script src="mehrspieler.js?v=1"></script>
+<script src="mehrspieler.js?v=2"></script>
 <script src="action.js?v=2"></script>
 <script>
 (function(){
@@ -1207,7 +1207,7 @@ var MP=Mehrspieler({ spiel:'tuktuk', titel:'Tuk-Tuk-Rennen', hudOben:[210,96],
   felder:function(){ return [{id:'level',name:'Strecke',werte:LEVELS.map(function(l,i){ return [i+1,l[0]]; }),wert:(state.level-1)%LEVELS.length+1},{id:'diff',name:'Tempo',werte:[['leicht','Gemütlich'],['normal','Normal'],['schwer','Sportlich'],['extrem','Extrem']],wert:diffId}]; },
   geste:function(){ try{ goFullscreen(); }catch(e){} try{ enableTilt(); }catch(e){} initAudio(); },
   bereit:function(m){ if(!mpAlt) mpAlt={race:race,level:state.level,diff:diffId}; if(!RIVALEN) RIVALEN=riv; RIVALEN.forEach(function(r){ r.g.visible=false; }); riv=[]; race=true; state.level=clamp(m.opt.level|0,1,LEVELS.length); diffId=DIFFS[m.opt.diff]?m.opt.diff:'normal'; diff=DIFFS[diffId]; mpBau=true; startGame(); mpBau=false; state.mpT=0;
-    state.w=mpPlatz(MP.ich); state.x=cx(state.z)+state.w; MP.faerben(rig.root.children[0],MP.ich); mpWeg(); MP.liste.forEach(function(p){ p.x=mpPlatz(p); p.v=state.v; p.vx=0; p.a=[0,0,0]; if(p.ich) return; var g=new THREE.Group(), t=MP.schild3d(p,.55); g.rotation.order='YXZ'; g.add(mesh(merge(tukL(p.zahl,MP.dunkel(p),0x1d2126,1).concat(driverL(p.zahl),whl(.23,.13,0,-1.08),whl(.23,.13,.58,.80),whl(.23,.13,-.58,.80))),B.vn)); t.position.y=2.5; g.add(t); scene.add(g); mpR.push({p:p,g:g,w:p.x,z:0,crash:null,th:0,tw:p.x,risk:0}); }); mpZeig(0); },
+    state.w=mpPlatz(MP.ich); state.x=cx(state.z)+state.w; MP.faerben(rig.root.children[0],MP.ich); mpWeg(); MP.liste.forEach(function(p){ p.x=mpPlatz(p); p.v=state.v; p.vx=0; p.a=[0,0,0]; if(p.ich) return; var g=new THREE.Group(); g.rotation.order='YXZ'; g.add(mesh(merge(tukL(p.zahl,MP.dunkel(p),0x1d2126,1).concat(driverL(p.zahl),whl(.23,.13,0,-1.08),whl(.23,.13,.58,.80),whl(.23,.13,-.58,.80))),B.vn)); MP.amRuecken(p,g,1.05,.8,.36,1); scene.add(g); mpR.push({p:p,g:g,w:p.x,z:0,crash:null,th:0,tw:p.x,risk:0}); }); mpZeig(0); },
   los:function(){}, stand:function(){ var c=state.crash; return [-state.z,state.w,0,state.v,state.dw||0,state.back>0||state.push?1:0,c?Math.min(1,c.t/c.dur):0,state.dwW||0,c?c.dir*(c.art+1):0,state.turbo?1:0]; },
   laenge:function(){ return raceLen(1); }, piep:function(n){ beep(n?440:880,n?.14:.4,'triangle',.06); }, schluss:function(){ mpSchluss(); },
   ende:function(){ mpWeg(); MP.faerben(rig.root.children[0],null); if(mpAlt){ race=mpAlt.race; state.level=mpAlt.level; diffId=mpAlt.diff; diff=DIFFS[diffId]; mpAlt=null; } if(RIVALEN) riv=RIVALEN; showMenu(); } });

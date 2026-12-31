@@ -291,7 +291,7 @@
 <script src="bildschirm.js?v=2"></script>
 <script src="pwa.js"></script>
 <script src="daumen.js?v=2"></script>
-<script src="mehrspieler.js?v=1"></script>
+<script src="mehrspieler.js?v=2"></script>
 <script src="action.js?v=3"></script>
 <script>
 (function(){
@@ -1102,7 +1102,7 @@ var MP=Mehrspieler({ spiel:'jetski', titel:'Jetski-Rennen', hudOben:[246,96], fe
   bereit:function(m){ if(!mpAlt) mpAlt={level:state.level,diff:diffId}; mpWeg(); state.level=clamp(m.opt.level|0,1,LEVELS.length); diffId=DIFFS[m.opt.diff]?m.opt.diff:'normal'; diff=DIFFS[diffId]; mpBau=true; startGame(); mpBau=false;
     state.x=cx(0)+MP.startplatz(MP.ich,9); prev.x=state.x; mpZiel=MP.zielbogen(44,11); scene.add(mpZiel); MP.faerben(rig.root,MP.ich);
     var mat=std(0xffffff,.35,{vertexColors:true,envMap:envTex,envMapIntensity:.6,side:THREE.DoubleSide}), R=buildJet(), st=Object.assign({},state,{air:false,trick:null,jolt:0,dip:0,steer:0}); for(var i=0;i<30;i++) R.pose(.1,1,st);
-    MP.liste.forEach(function(p){ p.x=MP.startplatz(p,9); p.h=state.y; p.v=state.v; p.vx=0; p.a=[0,0,0]; if(p.ich) return; var g=new THREE.Group(), k=new THREE.Group(), f=mesh(ACT.backen(R.root,MP.um(p),p.zahl),mat), t=MP.schild3d(p,.75); g.rotation.order='YXZ'; f.scale.setScalar(1.15); f.position.y=-1; k.position.y=.95; k.add(f); g.add(k); t.position.y=3; g.add(t); scene.add(g); mpR.push({p:p,g:g,k:k,t:t}); });
+    MP.liste.forEach(function(p){ p.x=MP.startplatz(p,9); p.h=state.y; p.v=state.v; p.vx=0; p.a=[0,0,0]; if(p.ich) return; var g=new THREE.Group(), k=new THREE.Group(), f=mesh(ACT.backen(R.root,MP.um(p),p.zahl),mat); g.rotation.order='YXZ'; f.scale.setScalar(1.15); f.position.y=-1; k.position.y=.95; k.add(f); g.add(k); MP.amRuecken(p,k,.62,.5,.25,1); scene.add(g); mpR.push({p:p,g:g,k:k}); });
     R.root.traverse(function(q){ if(q.isMesh) q.geometry.dispose(); }); mpZeig(0); },
   los:function(){}, stand:function(){ var c=state.crash, a=state.dir-valleyYaw(state.z); return [-state.z,state.x-cx(state.z),state.y,state.v,Math.sin(a)*state.v+(state.seit||0),(c?1:0)|(state.air?2:0)|(state.turbo>0?4:0),c?Math.min(1,c.t/c.dur):0,Math.sin(a)*state.v+state.steer*7,c?c.dir*(1+Object.keys(STZ).indexOf(c.art)):0,a,state.loopA,state.spinA,state.bank]; },
   laenge:mpLaenge, piep:function(n){ beep(n?440:880,n?.14:.4,'triangle',.06); }, schluss:function(){ mpSchluss(); },

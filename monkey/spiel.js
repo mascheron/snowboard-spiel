@@ -420,7 +420,7 @@ function spawn(){ P=newP(2.5,GR); S.cp=[2.5,GR]; shots=[]; FX=[]; lastMark=''; c
 function load(n){ buildLevel(n); spawn(); shake=0; hudDirty=true; bgImg(Lv.w); }
 // ---------- Mehrspieler: Wettlauf durch dasselbe Level, jeder läuft auf seinem eigenen Gerät ----------
 var mpAlt=null, mpBau=false, mpWeg=null, mpBilder={}, mpBot=false, SCHAL=null;
-var MP=Mehrspieler({ spiel:'monkey', titel:'Dschungel-Wettlauf', hudOben:[158,72],
+var MP=Mehrspieler({ spiel:'monkey', titel:'Dschungel-Wettlauf', hudOben:[178,72],
   felder:function(){ return [{id:'level',name:'Level',werte:LV.map(function(l,i){ return [i+1,l.n]; }).filter(function(l){ return l[0]%3; }),wert:level%3?level:level-1},{id:'diff',name:'Schwierigkeit',werte:[['leicht','Gemütlich'],['normal','Normal'],['schwer','Sportlich'],['extrem','Extrem']],wert:diffId}]; },
   geste:function(){ initAudio(); if(MOB&&!document.fullscreenElement&&!fake) fs(true); },
   bereit:function(m){ if(!mpAlt) mpAlt={level:level,diff:diffId}; level=clamp(m.opt.level|0,1,LV.length); diffId=DIFF[m.opt.diff]?m.opt.diff:'normal'; mpBilder={}; mpBau=true; start(); mpBau=false; mpWeg=mpPlan(); MP.liste.forEach(function(p){ p.s=P.x; p.h=P.y; p.a=[1,0]; p.fl=1; p.anim=p.nr; p.t0=0; }); },

@@ -32,14 +32,19 @@
   .platz b{ font-family:"Bricolage Grotesque",sans-serif; font-size:2rem; line-height:1; color:#ffd23f; } .platz span{ color:#a9cdeb; margin-left:3px; } .platz p{ margin:3px 0 0; white-space:nowrap; } .platz p small{ font-size:.86rem; color:#a9cdeb; font-weight:700; margin-right:4px; }
   .naechste{ margin-top:6px; font-size:.8rem; font-weight:800; line-height:1.4; text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.5); white-space:nowrap; } .naechste div{ min-height:1.1em; }
   #karte{ width:104px; height:104px; filter:drop-shadow(0 1px 3px rgba(0,0,0,.4)); }
-  .tacho{ display:none; position:absolute; z-index:6; left:50%; top:calc(98px + var(--st)); margin-left:-74px; transform-origin:50% 0; width:148px; color:#fff; pointer-events:none; text-align:center; font-weight:800; font-variant-numeric:tabular-nums; text-shadow:0 1px 4px rgba(0,0,0,.9); }
-  .faehrt .tacho{ display:block; } .tacho div{ display:flex; justify-content:center; align-items:baseline; gap:6px; line-height:1; } .tacho b.z{ font-family:"Bricolage Grotesque",sans-serif; font-size:2.1rem; min-width:2.6ch; text-align:right; } .tacho small{ position:relative; font-size:.75rem; }
-  .tacho em{ position:relative; z-index:1; font-style:normal; background:#ffd23f; color:#10233b; text-shadow:none; border-radius:6px; padding:3px 7px; font-size:.95rem; }
-  .tacho u{ position:relative; display:block; height:6px; margin-top:5px; border-radius:4px; background:rgba(6,24,42,.65); overflow:hidden; } .tacho u i{ position:absolute; inset:0; transform-origin:0 50%; transform:scaleX(0); } .tacho u.fb i{ left:50%; }
-  /* Eigenes Tempo in Digitaluhr-Ziffern aus sieben Balken */
-  .zahl{ position:relative; width:76px; height:36px; overflow:visible; align-self:flex-end; filter:drop-shadow(0 1px 2px rgba(0,0,0,.8)); } .zahl path{ fill:#fff; opacity:.1; } .zahl path.an{ opacity:1; stroke:#fff; stroke-width:.9; } .tacho .digi{ align-items:flex-end; width:148px; gap:3px; padding:5px 4px; border-radius:10px; background:rgba(6,24,42,.42); } .digi small{ padding-bottom:3px; }
-  .uhr{ display:none; width:148px; height:112px; margin:0 auto -8px; overflow:visible; } .tacho.rund .uhr{ display:block; } .tacho.rund .digi{ display:none; }
-  .uhr text{ font:800 11px "Nunito Sans",system-ui,sans-serif; fill:#fff; text-anchor:middle; } .uhr .zeiger{ transition:transform .06s linear; transform-origin:74px 70px; }
+  /* Tempoanzeige: Digitalziffern oder Tachonadel, darunter Drehzahl und Gas/Bremse */
+  .tacho{ --tb:186px; display:none; position:absolute; z-index:6; left:50%; top:calc(98px + var(--st)); margin-left:calc(var(--tb)/-2); width:var(--tb); transform-origin:50% 0; color:#fff; pointer-events:none; text-align:center; font-weight:800; font-variant-numeric:tabular-nums; text-shadow:0 1px 4px rgba(0,0,0,.9); }
+  .faehrt .tacho{ display:block; } .tacho small{ position:relative; font-size:.78rem; line-height:1; padding-bottom:4px; }
+  .tacho em{ position:relative; font-style:normal; min-width:29px; background:#ffd23f; color:#10233b; text-shadow:none; border-radius:7px; padding:5px 6px; font-size:1.1rem; line-height:1; }
+  .tacho u{ position:relative; display:block; height:6px; margin-top:5px; border-radius:4px; background:rgba(6,24,42,.65); overflow:hidden; } .tacho u.fb i{ position:absolute; inset:0 0 0 50%; transform-origin:0 50%; transform:scaleX(0); }
+  .tacho u.dz{ height:10px; border-radius:3px; } .tacho u.dz i{ position:absolute; inset:0; background:repeating-linear-gradient(90deg,transparent 0 5.4px,rgba(6,24,42,.95) 5.4px 7.44px),linear-gradient(90deg,#ffe27a,#ffd23f 60%,#ffb01f 88%,#ff4a3a 90%); clip-path:inset(0 100% 0 0); }
+  .digi{ position:relative; display:flex; justify-content:center; align-items:flex-end; gap:5px; padding:7px 5px 6px; border-radius:13px; overflow:hidden; background:linear-gradient(180deg,rgba(6,24,42,.5),rgba(6,24,42,.74)); box-shadow:inset 0 0 0 1px rgba(190,225,255,.22); }
+  /* Ziffern aus sieben Balken: gehen sofort an und glimmen kurz nach */
+  .zahl{ position:relative; flex:none; width:104px; height:49px; overflow:visible; } .zahl path{ fill:#fff; stroke:rgba(150,212,255,0); stroke-width:3; paint-order:stroke; opacity:.09; transition:opacity .13s ease-in,stroke .2s; } .zahl path.an{ opacity:1; stroke:rgba(150,212,255,.42); transition:opacity .03s; }
+  .schein,.lauf{ position:absolute; inset:0; opacity:0; } .schein{ background:radial-gradient(ellipse 70% 90% at 58% 105%,rgba(120,200,255,.75),rgba(120,200,255,0)); }
+  .lauf::before{ content:""; position:absolute; top:0; bottom:0; left:0; width:200%; background:linear-gradient(90deg,transparent 0 8%,#fff 20%,transparent 20.5% 50%,transparent 58%,#fff 70%,transparent 70.5%) 0 22%/100% 1.5px no-repeat,linear-gradient(90deg,transparent 0 24%,#fff 40%,transparent 40.5% 74%,#fff 90%,transparent 90.5%) 0 52%/100% 1.5px no-repeat,linear-gradient(90deg,transparent 0 2%,#fff 12%,transparent 12.5% 52%,#fff 62%,transparent 62.5%) 0 84%/100% 1.5px no-repeat; animation:lauf .7s linear infinite; } .boostet .lauf::before{ animation-duration:.32s; } @keyframes lauf{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+  .uhr{ display:none; position:relative; width:180px; height:143.5px; margin:0 auto -2px; } .uhr svg{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; } .tacho.rund .uhr{ display:block; } .tacho.rund .digi{ display:none; }
+  .uhr text{ font:800 11.5px "Nunito Sans",system-ui,sans-serif; fill:#fff; text-anchor:middle; } #nadel{ transform-origin:50% 62.712%; will-change:transform; }
   /* Tempo oben in der Mitte: im Hochformat unter Platz und Karte, sonst ganz oben dazwischen */
   @media (orientation:landscape),(min-width:700px){ .tacho{ top:calc(8px + var(--st)); } } @media (min-width:900px) and (min-height:561px){ .tacho{ transform:scale(1.3); } }
   .boost{ display:none; position:absolute; left:0; top:0; z-index:7; width:calc(82px*var(--k,1)); height:calc(82px*var(--k,1)); padding:0; border:0; border-radius:50%; color:#fff; font:800 14px/1.05 "Nunito Sans",system-ui,sans-serif; text-shadow:0 1px 3px rgba(0,0,0,.9); background:radial-gradient(closest-side,rgba(196,62,8,.95) 0 84%,transparent 86%),conic-gradient(#ffd23f var(--t,100%),rgba(6,24,42,.7) 0); flex-direction:column; align-items:center; justify-content:center; gap:1px; touch-action:none; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none; }
@@ -50,6 +55,7 @@
   .toast{ position:absolute; left:50%; top:max(29%,236px); z-index:6; transform:translateX(-50%) scale(.9); background:rgba(214,66,8,.78); color:#fff; font-family:"Bricolage Grotesque",sans-serif; font-weight:800; font-size:clamp(1rem,2.8vw,1.5rem); padding:7px 16px; border-radius:14px; white-space:nowrap; opacity:0; pointer-events:none; transition:opacity .15s,transform .15s; text-shadow:0 1px 3px rgba(50,14,0,.8); } .toast.show{ opacity:1; transform:translateX(-50%); }
   .hint{ position:absolute; left:50%; top:max(36%,288px); z-index:6; transform:translateX(-50%); width:max-content; max-width:min(82%,460px); text-align:center; background:var(--glass); color:#fff; font-size:.92rem; font-weight:700; line-height:1.35; padding:9px 15px; border-radius:14px; opacity:0; pointer-events:none; transition:opacity .25s; } .hint.show{ opacity:1; }
   .ampel{ position:absolute; left:50%; top:max(29%,236px); z-index:6; transform:translateX(-50%); display:flex; gap:9px; background:rgba(8,12,18,.9); padding:11px 14px; border-radius:16px; } .ampel i{ width:28px; height:28px; border-radius:50%; background:#2a1512; } .ampel i.an{ background:#ff2a1a; box-shadow:0 0 16px #ff2a1a; } .ampel.gruen i{ background:#2fe05a; box-shadow:0 0 16px #2fe05a; }
+  @media (orientation:portrait) and (max-width:699px){ .naechste{ width:66px; white-space:normal; line-height:1.3; } .rundtacho .toast,.rundtacho .ampel{ top:max(29%,272px); } .rundtacho .hint{ top:max(36%,326px); } }
   .flash{ position:absolute; inset:0; pointer-events:none; z-index:4; opacity:0; background:radial-gradient(ellipse at center,rgba(179,38,30,0) 45%,rgba(179,38,30,.75) 100%); }
 
   /* Menüs */
@@ -76,13 +82,13 @@
     .start{ background:linear-gradient(90deg,rgba(4,18,34,.6) 0,rgba(4,18,34,.05) 36%,rgba(4,18,34,.05) 58%,rgba(4,18,34,.66) 100%); }
     .su{ flex-direction:row; justify-content:space-between; gap:12px; padding-top:10px; padding-bottom:8px; } .su-top{ width:27%; } .su h1{ font-size:1.7rem; } .su-games{ grid-template-columns:1fr 1fr; gap:6px; } .su-game{ min-height:46px; font-size:.78rem; padding:5px 7px; gap:5px; } .su-game svg{ width:21px; height:21px; }
     .su-bottom{ width:40%; gap:6px; margin-top:0; padding-top:30px; justify-content:center; } .wahl{ padding:4px; } .wahl>button{ height:44px; } #radWesen{ display:none; } .werte{ padding:3px 6px 2px; } .su-go{ min-height:46px; font-size:1.2rem; } .seg button{ min-height:40px; } .su-links button{ min-height:30px; font-size:.86rem; }
-    #karte{ width:88px; height:88px; } .toast,.ampel{ top:calc(122px + var(--st)); } .hint{ top:calc(172px + var(--st)); max-width:52%; } .tacho.rund{ transform:scale(.84); } .panel{ max-width:560px; padding:12px 16px; } .panel h2{ font-size:1.25rem; } td{ padding:2px 8px; } table{ font-size:.82rem; margin-bottom:8px; } .panel p{ margin:2px 0 6px; } .btn.primary{ min-height:44px; margin-bottom:6px; } .btn{ min-height:42px; }
+    #karte{ width:88px; height:88px; } .toast,.ampel{ top:calc(122px + var(--st)); } .hint{ top:calc(172px + var(--st)); max-width:52%; } .tacho.rund{ transform:scale(.76); } .rundtacho .toast,.rundtacho .ampel{ top:calc(146px + var(--st)); } .rundtacho .hint{ top:calc(198px + var(--st)); } .panel{ max-width:560px; padding:12px 16px; } .panel h2{ font-size:1.25rem; } td{ padding:2px 8px; } table{ font-size:.82rem; margin-bottom:8px; } .panel p{ margin:2px 0 6px; } .btn.primary{ min-height:44px; margin-bottom:6px; } .btn{ min-height:42px; }
   }
   @media (max-width:400px) and (orientation:portrait){ .su-game{ gap:5px; padding:6px 7px; font-size:.76rem; } .su-game svg{ width:21px; height:21px; } .wahl small{ font-size:.75rem; } }
   @media (max-height:740px) and (orientation:portrait){ .su{ gap:7px; padding-top:max(10px,var(--st)); } .su h1{ font-size:1.6rem; margin-bottom:7px; } .su-games{ gap:5px; } .su-game{ min-height:44px; } .su-bottom{ gap:6px; } #radWesen{ display:none; } #radName{ font-size:1.1rem; } .wahl{ padding:4px; } .wahl>button{ height:44px; } .su-go{ min-height:50px; font-size:1.25rem; } .su-links button{ min-height:34px; } }
   @media (orientation:landscape) and (max-height:560px){ .su-game{ font-size:.72rem; gap:4px; } .su-game svg{ width:19px; height:19px; } #radName{ font-size:1.05rem; } .wahl{ grid-template-columns:44px 1fr 44px; } .wahl>button{ width:44px; } .wahl small{ font-size:.74rem; } .su-top{ width:29%; } }
   @media (min-width:900px) and (min-height:561px){ .su-top{ max-width:560px; } .su{ padding:28px 36px; } .su-game small{ display:block; font-weight:600; font-size:.72rem; opacity:.85; } .su-games{ max-width:560px; } #karte{ width:170px; height:170px; } .platz{ font-size:1rem; } .platz b{ font-size:2.6rem; } }
-  @media (prefers-reduced-motion:reduce){ .toast,.hint{ transition:none; } }
+  @media (prefers-reduced-motion:reduce){ .toast,.hint,.zahl path{ transition:none; } .lauf{ display:none; } }
 </style>
 </head>
 <body>
@@ -97,7 +103,7 @@
   <div class="ampel" id="ampel" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="toast" id="toast" role="status"></div>
   <div class="hint" id="hint" role="status"></div>
-  <div class="tacho" id="tacho" aria-hidden="true"><div class="digi"><em id="tGang">1</em><svg class="zahl" id="tKmh" viewBox="0 0 76 36"></svg><small>km/h</small></div><svg class="uhr" id="uhr" viewBox="0 0 148 112"></svg><u><i id="tDreh"></i></u><u class="fb"><i id="tFb"></i></u></div>
+  <div class="tacho" id="tacho" aria-hidden="true"><div class="digi"><i class="schein" id="tSchein"></i><i class="lauf" id="tLauf"></i><em id="tGang">1</em><svg class="zahl" id="tKmh" viewBox="0 0 76 36"></svg><small>km/h</small></div><div class="uhr"><svg id="uhr" viewBox="0 0 148 118"></svg><svg id="nadel" viewBox="0 0 148 118"></svg><svg id="nabe" viewBox="0 0 148 118"></svg></div><u class="dz"><i id="tDreh"></i></u><u class="fb"><i id="tFb"></i></u></div>
   <button class="boost" id="boostTouch" type="button" aria-label="Boost, gedrückt halten"><b>»</b>Boost</button>
   <button class="boost" id="btnBoostPc" type="button" aria-label="Boost, gedrückt halten (Umschalt)"><b>»</b>Boost</button>
   <button class="pause-btn" id="btnPauseGame" type="button" aria-label="Pause" title="Pause (P)" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.500"/><rect x="14" y="4" width="5" height="16" rx="1.500"/></svg></button>
@@ -124,7 +130,7 @@
         <li><b>Ausweichen:</b> mit den Tasten « und » oder Q und E ein Stück zur Seite ziehen</li>
         <li><b>Drängeln:</b> Berühren und Schieben ist erlaubt, für alle gleich. Lenke gegen den Nachbarn und halte dagegen: Wer von der Strecke gerät, stürzt</li>
         <li><b>Ideallinie:</b> Grün heißt Gas, Gelb rollen lassen, Rot bremsen. Dicht hinter anderen hilft der Windschatten</li>
-        <li><b>Tempoanzeige:</b> In der Pause wechselst du zwischen Digitalanzeige und Tachometer</li>
+        <li><b>Tempoanzeige:</b> In der Pause wechselst du zwischen Digitalanzeige und Tachonadel</li>
         <li><b>Motocross:</b> In der Luft hebt Gas das Vorderrad, Bremse senkt es. Ab „Sportlich“ musst du die Landung selbst treffen</li>
         <li><b>Schwierigkeit:</b> „Gemütlich“ und „Normal“ helfen beim Bremsen und Lenken</li></ul></div>
       <div class="wahl" role="group" aria-label="Motorrad wählen"><button type="button" id="radL" aria-label="Voriges Motorrad">‹</button><div aria-live="polite"><b id="radName"></b><small><span id="radInfo"></span><span id="radNr" hidden></span></small><small id="radWesen"></small></div><button type="button" id="radR" aria-label="Nächstes Motorrad">›</button>
@@ -153,6 +159,6 @@
 <script src="motorrad/maschinen.js?v=2"></script>
 <script src="motorrad/sport.js?v=1"></script>
 <script src="motorrad/klang.js?v=1"></script>
-<script src="motorrad/spiel.js?v=8"></script>
+<script src="motorrad/spiel.js?v=9"></script>
 </body>
 </html>

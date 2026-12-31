@@ -513,7 +513,8 @@ window.addEventListener('deviceorientation', e =&gt; {
 <script src="pwa.js"></script>
 <script src="daumen.js?v=2"></script>
 <script src="action.js?v=3"></script>
-<script src="piste.js?v=2"></script>
+<script src="piste.js?v=3"></script>
+<script src="mehrspieler.js?v=1"></script>
 <script>
 (function(){
 "use strict";
@@ -626,7 +627,8 @@ var tilt={ active:false, gamma:0, beta:45, steerX:0, fb:0, roll:0, pitch:42, bas
 var settings={ sens:1, speedFactor:1 };
 var autoStarted=false;
 
-function currentSteer(){
+var botS=null; // Testfahrer, nur mit ?debug
+function currentSteer(){ if(botS) return botS();
   // Tastatur und Touch-Tasten haben Vorrang, Neigung zählt erst, wenn der Sensor wirklich Daten liefert
   if(keys.left||keys.right) return (keys.right?1:0)-(keys.left?1:0);
   if(touchSteer!==0) return touchSteer;
@@ -1168,14 +1170,14 @@ function levelName(n){ var m=MOODS[(n-1)%MOODS.length].name, k=Math.floor((n-1)/
 function goals(n){ var g=diff().goal; return { pts:Math.round((3200+800*(n-1))*g/100)*100, gates:Math.round((15+3*(n-1))*g), tricks:Math.round((9+1.5*(n-1))*g) }; }
 function goalText(n){ var g=goals(n); return g.pts+' Punkte, '+g.gates+' Tore oder '+g.tricks+' Tricks'; }
 var ACT=Action({shell:shell,ruhig:true,hell:.93,glanz:.55,playing:function(){ return state.mode==='playing'; },diff:function(){ return diffId; },level:function(){ return state.level; },beep:beep,whump:whump,toast:showTrick,ort:function(){ return [state.playerX,state.playerY+.6,6,0,0,0]; },
-  onLeer:function(why){ if(state.mode!=='playing') return; state.lives--; state.invuln=1.6; shake=Math.max(shake,.8); beep(130,.3,'sawtooth',.06); if(state.lives<=0) gameOver(why+'. Sammle Items, lande Tricks und dräng Gegner ab, das lädt Energie auf.'); else { showTrick('💔 '+why.toUpperCase()+' · −1 HERZ'); updateHUD(); } }});
+  onLeer:function(why){ if(MP.an||state.mode!=='playing') return; state.lives--; state.invuln=1.6; shake=Math.max(shake,.8); beep(130,.3,'sawtooth',.06); if(state.lives<=0) gameOver(why+'. Sammle Items, lande Tricks und dräng Gegner ab, das lädt Energie auf.'); else { showTrick('💔 '+why.toUpperCase()+' · −1 HERZ'); updateHUD(); } }});
 // Gegner: drei Fahrer-Typen, je zu einem Netz gebacken
 function makeGang(){
   var arten=[], old=state.mode, mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.5,envMap:envTex,envMapIntensity:.35}); state.mode='playing'; state.speed=20;
   var g=makeRider(), hatte=AN;
   [[.79,0x7a28d8,'Rempler',1],[.30,0x4fae10,'Frechdachs',1],[.985,0xd0103a,'Blocker',2]].forEach(function(a,i){ AN=Object.assign({},OUTFIT[0],{frau:i===1,haar:0x7a4a22}); rig.zopf[0].visible=AN.frau; var q=[0,-1,1].map(function(c){ state.carve=c; for(var k=0;k<30;k++) poseRider(.1); return ACT.backen(g,ACT.farbton(a[0]),a[1]); }); arten.push({geos:q,mat:mat,hp:a[3],blockt:i===2,name:a[2]}); });
   AN=hatte; state.carve=0; state.speed=0; state.mode=old; rig=null; riderParts={}; g.traverse(function(m){ if(m.isMesh){ m.geometry.dispose(); } });
-  ACT.bande({scene:scene,arten:arten,hoehe:3.05,marke:.75,abstand:1.6,drang:true,weit:70,
+  ACT.bande({scene:scene,arten:arten,hoehe:3.05,marke:.75,abstand:1.6,drang:true,weit:70,ruhe:function(){ return MP.an; },
     ich:function(){ return {x:state.playerX,vx:state.velX,hoch:state.fall?9:state.hoch,steer:state.steer||0}; }, rand:function(){ return [-TRACK+.8,TRACK-.8]; }, frei:function(){ return !state.airborne&&!state.fall; },
     stell:function(f,dt){ var z=6-f.d, st=f.st; if((st==='an'||st==='bei'||st==='fort')&&!f.kon) obstacles.forEach(function(o){ var q=z-o.z, dx=f.x-o.x; if((o.type==='tree'||o.type==='rock')&&q>-1&&q<15&&Math.abs(dx)<2.3) f.x+=(dx>=0?1:-1)*7*dt; });
       KUR.ort(f.x,f.d,KUR.boden(f.x,KUR.s+f.d)+f.h,ORT); f.m.position.copy(ORT); f.m.rotation.set(-Math.atan(KUR.neigung())*.8,ORT.dreh,0); f.k.rotation.set(0,0,st==='taumel'||f.kon?f.lean*-.35:0); ACT.gang.pose(f,f.k,1.05); if(st==='flug'&&f.h<=0&&Math.random()<dt*70) emitSpray(f.x,.1,z,5,1.1,2.6,f.dir*3,1.2); if(st!=='flug'&&f.d>-6&&f.d<40&&Math.random()<dt*(st==='ramm'?90:16)) emitSpray(f.x,0,z+.7,st==='ramm'?3:1,.5,st==='ramm'?3:1,-f.lean*3,.9); },
@@ -1213,7 +1215,7 @@ function updateFade(dt){
   fade.a.forEach(function(a,i){ var b=fade.b[i]; if(a.k) a.o[a.k]=a.v+(b.v-a.v)*e; else a.o.copy(a.v).lerp(b.v,e); });
   if(q>=1) fade=null;
 }
-function levelDone(){ // fließend: Die Fahrt läuft weiter, nur Anzeige und Stimmung wechseln
+function levelDone(){ if(MP.an) return; // fließend: Die Fahrt läuft weiter, nur Anzeige und Stimmung wechseln
   state.level++; if(state.level>unlocked){ unlocked=state.level; save('sb3d.snow.level',unlocked); }
   state.lives=state.maxLives; state.lvScore=state.score; state.lvGates=0; state.lvTricks=0; state.gateTime0=state.time; state.missed=0; state.missTotal=0;
   var a=moodState(); applyMood(); fade={a:a,b:moodState(),t:0}; updateFade(0);
@@ -1231,7 +1233,7 @@ function syncMenus(){
 document.querySelectorAll('[data-lv]').forEach(function(b){ b.addEventListener('click',function(){ state.level=clamp(state.level+Number(b.getAttribute('data-lv')),1,unlocked); restartIn=0; updateRestart(); if(state.mode==='paused') levelDirty=true; applyMood(); syncMenus(); updateHUD(); beep(700,0.05,'sine',0.04); }); });
 document.querySelectorAll('[data-diff]').forEach(function(b){ b.addEventListener('click',function(){ diffId=b.getAttribute('data-diff'); save('sb3d.diff',diffId); var full=state.lives>=state.maxLives; state.maxLives=diff().lives; state.lives=full?state.maxLives:Math.min(state.lives,state.maxLives); state.missed=Math.min(state.missed,diff().miss); syncMenus(); updateHUD(); beep(700,0.05,'sine',0.04); }); });
 function updateRestart(){ document.getElementById('btnAgain').textContent=restartIn>0?'Neuer Versuch in '+Math.ceil(restartIn):'Level '+state.level+' starten'; document.getElementById('btnStay').hidden=restartIn<=0; }
-function showMenu(){ state.mode='idle'; restartIn=0; overOverlay.hidden=true; startOverlay.hidden=false; shell.classList.add('menu'); resetGame(); state.mode='idle'; syncMenus(); }
+function showMenu(){ if(MP.an){ MP.verlassen(); return; } state.mode='idle'; restartIn=0; overOverlay.hidden=true; startOverlay.hidden=false; shell.classList.add('menu'); resetGame(); state.mode='idle'; syncMenus(); }
 function menuTimers(dt){
   if(document.hidden) return;
   if(state.mode==='over'&&restartIn>0&&settingsPanel.hidden){ restartIn-=dt; updateRestart(); if(restartIn<=0) startGame(); }
@@ -1270,7 +1272,7 @@ function initThree(){
   ORT=new THREE.Vector3(); mood=MOODS[(state.level-1)%MOODS.length];
   KUR=Piste({ breite:TRACK, mobil:MOBILE, werkzeug:{lin:lin,sstep:sstep,clamp:clamp,vnoise:vnoise,mergeGeo:mergeGeo,mat4:mat4}, pisteM:snowMaterial(true), hangM:snowMaterial(false),
     baumG:treeGeos, baumM:treeMatInst, baumT:treeDepthInst, felsG:shared.fels, felsM:shared.felsMat, eisG:shared.rocks, eisM:shared.iceMat, deko:deko, schmuck:schmuck,
-    folge:function(){ return mood.kurs; }, haerte:haerte, neueSchanze:function(k){ if(state.mode==='playing'&&Math.random()<.4) spawnFlakeArc(k); }, neuerAbschnitt:function(a){ if(state.mode==='playing') showTrick('⛷ '+a.art.name+(a.h>.75?' EXTREM':a.h>.4?' SCHWER':'')); } });
+    folge:function(){ return mood.kurs; }, zufall:function(){ return MP.an?mpZufall(MP.M.seed):null; }, haerte:haerte, neueSchanze:function(k){ if(state.mode==='playing'&&Math.random()<.4) spawnFlakeArc(k); }, neuerAbschnitt:function(a){ if(state.mode==='playing') showTrick('⛷ '+a.art.name+(a.h>.75?' EXTREM':a.h>.4?' SCHWER':'')); } });
   scene.add(KUR.welt); KUR.reset();
   makeTrail(); makeDrift(); makeSpray(); makeSnowfall(); applyMood();
   makeGang(); player=makeRider(); scene.add(player); scrollGround(0);
@@ -1342,7 +1344,7 @@ function kleide(o){ // Farben, Board, Figur und Haare tauschen, ohne den Fahrer 
   f.ak.forEach(function(m){ m.color.copy(lin(o.ak)); }); f.helm.color.copy(lin(o.helm)); f.ruck[0].color.copy(lin(o.ruck)); f.ruck[1].color.copy(lin(o.ruck).multiplyScalar(.6)); f.haut.color.copy(lin(o.haut)); f.haar.color.copy(lin(o.haar)); f.glas.color.copy(lin(o.glas));
   var i=OUTFIT.indexOf(o); if(!brettC[i]) brettC[i]=[boardTex(false,o),boardTex(true,o)]; f.brett[0].map=brettC[i][0]; f.brett[1].map=brettC[i][1]; R.zopf[0].visible=o.frau;
 }
-function outfit(){ return OUTFIT[(state.level-1)%OUTFIT.length]; }
+function outfit(){ return mpOutfit||OUTFIT[(state.level-1)%OUTFIT.length]; }
 function boardTex(base,o){
   var c=document.createElement('canvas'), i; c.width=256; c.height=1024; var x=c.getContext('2d');
   function poly(col,p){ x.fillStyle=col; x.beginPath(); p.forEach(function(q,k){ if(k) x.lineTo(q[0],q[1]); else x.moveTo(q[0],q[1]); }); x.fill(); }
@@ -1462,7 +1464,7 @@ function poseRider(dt){
 var RIDER_SIDE=[[0,0.02],[0.05,0.27],[0.09,0.315],[0.2,0.315],[0.42,0.285],[0.7,0.33],[0.84,0.31],[0.94,0.17],[1,0.13]], RIDER_DEPTH=[[0,0.02],[0.05,0.215],[0.09,0.255],[0.2,0.25],[0.42,0.215],[0.68,0.235],[0.84,0.185],[0.94,0.14],[1,0.12]];
 var RIDER_LEG=[[0,0.17],[0.12,0.205],[0.3,0.188],[0.5,0.152],[0.66,0.155],[0.85,0.155],[1,0.172]], RIDER_ARM=[[0,0.10],[0.1,0.150],[0.28,0.135],[0.5,0.112],[0.7,0.112],[0.93,0.090],[1,0.088]];
 
-function spawnGate(){ state.gateNext=state.time+diff().tor*rand(.9,1.1); var eng=3.6-.8*haerte(KUR.s), z=6-(KUR.lueckeFuerTor(KUR.s+131)-KUR.s), reach=2.5+6.5*(state.time-state.gateT), gx=clamp(rand(-TRACK+4,TRACK-4),state.gateX-reach,state.gateX+reach); state.gateX=gx; state.gateT=state.time; // vom vorigen Tor aus immer erreichbar
+function spawnGate(){ state.gateNext=state.time+diff().tor*rand(.9,1.1); var eng=3.6-.8*haerte(KUR.s), z=6-(KUR.lueckeFuerTor(KUR.s+131)-KUR.s), reach=MP.an?16:2.5+6.5*(state.time-state.gateT), gx=clamp(rand(-TRACK+4,TRACK-4),state.gateX-reach,state.gateX+reach); state.gateX=gx; state.gateT=state.time; // vom vorigen Tor aus immer erreichbar
   var o={type:'gate', mesh:makeGate(eng), x:gx, z:z, half:eng, scored:false}; hin(o,(KUR.boden(gx-3.4,KUR.s+6-z)+KUR.boden(gx+3.4,KUR.s+6-z))/2-.15); }
 function spawnObstacle(){
   var roll=Math.random(), mx=mood.mix, c1=mx[0], c2=c1+mx[1], c3=c2+mx[2], z=-125, s=KUR.s+131, id=KUR.abschnitt(s).id, x, n=0; // Schanzen (c1) setzt der Streckenplan in piste.js
@@ -1476,13 +1478,40 @@ function spawnObstacle(){
 }
 
 function resetGame(){ resetSwipe(); ACT.reset(); state.boost=0; fade=null; lvFlash=0.001; state.missed=0; state.missTotal=0; state.landT=0; state.gateX=0; state.gateT=0; state.gateNext=0; state.maxLives=diff().lives; state.bumpJump=false; state.score=0; state.dist=0; state.lives=state.maxLives; state.bonusPts=0; state.tricks=0; state.speed=0; state.baseSpeed=14; state.time=0; state.playerX=0; state.velX=0; state.playerY=0; state.velY=0; state.airborne=false; state.invuln=0; state.spawnT=0.6; state.rotX=0; state.rotY=0; state.trickRotX=0; state.trickRotY=0; state.trickVelX=0; state.trickVelY=0; state.grabKind=''; padInput.spin=0; padInput.flip=0; padInput.grab=''; shell.classList.remove('airborne'); obstacles.forEach(function(o){ KUR.welt.remove(o.mesh); }); obstacles=[]; KUR.reset(); state.fall=null; state.gy=state.gw=state.playerY=KUR.boden(0,0); state.hoch=0; state.wack=0; state.kipp=0;  state.kante=0; state.kanteT=0; state.pop=0; SCHNEE.value=0; blick(0); scrollGround(0); trD.length=0; spD.forEach(function(p){ p.life=0; }); shake=0; state.carve=0; state.airT=0; state.grabHold=''; if(rig){ rig.sw=0; rig.swAng=0; rig.land=0; } if(player){ player.visible=true; player.position.set(0,state.gy,6); player.rotation.set(-Math.atan(KUR.neigung()),0,0); if(riderGroup) riderGroup.rotation.set(0,0,0); } startLevel(); updateHUD(); }
-function startGame(){ if(!scene) return; tilt.calibrated=false; /* Haltung beim Start = Mitte */ initAudio(); restartIn=0; levelDirty=false; resetGame(); state.mode='playing'; startOverlay.hidden=true; overOverlay.hidden=true; shell.classList.remove('menu'); camPos.set(0,4,13.2); camLook.set(0,1.2,-12); camera.fov=state.baseFov; btnPause.disabled=false; btnPause.textContent='Pause'; setStatus('Los geht\u2019s! <strong>Neigen zum Lenken</strong>, über eine <strong>Schneeschanze</strong> fahren zum Springen – in der Luft links wischen für <strong>Tricks</strong>!'); pokeUI(); }
+// Mehrspieler: dieselbe Piste mit denselben Hindernissen auf allen Handys, jeder rechnet sich selbst
+var mpAlt=null, mpBau=false, mpR=[], mpZiel=null, mpOutfit=null, mpNr=0, MPL=1300, ORT2=null;
+function mpZufall(n){ var a=n>>>0; return function(){ a=(a+0x6D2B79F5)|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+function mpKleid(p){ var d=MP.dunkel(p), c='#'+('00000'+d.toString(16)).slice(-6); return { frau:p.nr%2===1, j:p.zahl, jd:d, hose:0x232d3b, knie:0x33435a, ak:0xf2f4f7, helm:p.zahl, ruck:d, haut:[0xd9a07c,0xe2ad8a,0x8d5a3a,0xe9b999][p.nr%4], haar:0x3a2415, glas:0x9fd8ff, b:[p.hex,p.hex,c,'#f2f4f7',c], motiv:p.nr%6 }; }
+function mpStreu(){ while(6+mpNr*27+100<KUR.s+131&&6+mpNr*27+100<MPL-40){ mpNr++; var alt=Math.random; Math.random=mpZufall(MP.M.seed*31+mpNr*977); try{ if(mpNr%4===0) spawnGate(); else spawnObstacle(); }finally{ Math.random=alt; } } }
+function mpLinie(s){ var x=6*Math.sin(s/47+MP.M.seed%7)*Math.sin(s/23), n, i, o; for(n=0;n<2;n++) for(i=0;i<obstacles.length;i++){ o=obstacles[i]; if((o.type==='tree'||o.type==='rock')&&o.s>s-14&&o.s<s+9&&Math.abs(o.x-x)<3) x=o.x+(x>=o.x&&o.x<TRACK-4.5||o.x<-TRACK+4.5?3:-3); } return clamp(x,-TRACK+1.5,TRACK-1.5); }
+var MP=Mehrspieler({ spiel:'index', titel:'Snowboard-Rennen', hudOben:[210,96],
+  felder:function(){ return [{id:'level',name:'Strecke',werte:MOODS.map(function(m,i){ return [i+1,m.name]; }),wert:(state.level-1)%MOODS.length+1},{id:'diff',name:'Tempo',werte:Object.keys(DIFFS).map(function(k){ return [k,DIFFS[k].name]; }),wert:diffId}]; },
+  geste:function(){ try{ goFullscreen(); }catch(e){} try{ enableTilt(); }catch(e){} initAudio(); },
+  bereit:function(m){ if(!mpAlt) mpAlt={level:state.level,diff:diffId}; mpWeg(); state.level=clamp(m.opt.level|0,1,MOODS.length); diffId=DIFFS[m.opt.diff]?m.opt.diff:'normal'; delete brettC[-1]; mpOutfit=mpKleid(MP.ich); mpNr=0; mpBau=true; startGame(); mpBau=false; kleide(mpOutfit);
+    state.playerX=MP.startplatz(MP.ich,10); state.gy=state.gw=state.playerY=KUR.boden(state.playerX,0); player.position.x=state.playerX; camPos.x=state.playerX*.72; camLook.x=state.playerX*.88;
+    var G=[rig,riderParts,AN,brettC[-1],state.carve,state.speed], g=makeRider(), mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.5,envMap:envTex,envMapIntensity:.35}); state.speed=20;
+    MP.liste.forEach(function(p){ p.x=MP.startplatz(p,10); p.v=0; p.vx=0; p.h=0; p.vh=0; p.a=[0,0,0]; if(p.ich) return; delete brettC[-1]; kleide(mpKleid(p)); var geos=[0,-1,1].map(function(c){ state.carve=c; for(var i=0;i<20;i++) poseRider(.1); return ACT.backen(g,null,p.zahl); }), h=new THREE.Group(), k=new THREE.Group(), f=mesh(geos[0],mat), t=MP.schild3d(p,.7); h.rotation.order=k.rotation.order='YXZ'; f.position.y=-1; k.position.y=1; k.add(f); h.add(k); t.position.y=2.9; h.add(t); scene.add(h); mpR.push({p:p,g:h,k:k,f:f,geos:geos}); });
+    g.traverse(function(q){ if(q.isMesh) q.geometry.dispose(); }); rig=G[0]; riderParts=G[1]; AN=G[2]; brettC[-1]=G[3]; state.carve=G[4]; state.speed=G[5]; mpZeig(0); },
+  los:function(){}, stand:function(){ var F=state.fall; return [KUR.s,state.playerX,state.hoch,state.speed,state.velX,(F?1:0)|(state.airborne?2:0)|(state.boost>0?4:0),F?Math.min(1,F.t/F.roll):0,(state.steer||0)*13,F?F.dir*3:0,state.trickRotX,state.trickRotY,state.carve]; },
+  laenge:function(){ return MPL; }, piep:function(n){ beep(n?440:880,n?.14:.4,'triangle',.06); }, schluss:function(){ mpSchluss(); },
+  ende:function(){ mpWeg(); mpOutfit=null; if(mpAlt){ state.level=mpAlt.level; diffId=mpAlt.diff; mpAlt=null; } showMenu(); } });
+function mpWeg(){ mpR.forEach(function(r){ MP.wegwerfen(r.g); r.geos.forEach(function(q){ q.dispose(); }); }); mpR=[]; if(mpZiel) MP.wegwerfen(mpZiel); mpZiel=null; }
+function mpSchluss(){ state.mode='over'; restartIn=0; state.airborne=false; shell.classList.remove('airborne'); resetSwipe(); showUi(); updateHUD(); syncPause(); }
+function mpTick(dt){ MP.tick(dt); MP.fahrt(dt,{ ziel:MPL, vT:state.baseSpeed+6, laenge:1.9, breite:1.35, quer:8, streu:3, kante:function(){ return [-TRACK+.85,TRACK-.85]; }, linie:mpLinie,
+    frei:function(){ return !state.airborne&&!state.fall&&state.invuln<=0&&state.mode==='playing'; }, sturz:function(d){ state.velX=d*4; sturz(1,'💥 VON DER PISTE GEDRÄNGT',0,''); },
+    druck:function(v,dt,p){ state.velX+=(v-state.velX)*Math.min(1,dt*25); state.carve=clamp(state.carve,-.38,.38); if(Math.random()<.5) emitSpray((state.playerX+p.x)/2,.15,6.4,3,.8,2.4,0,1); },
+    sprung:function(p,dt){ var i, k, u=p.s-p.v*dt; if(p.fl&2){ p.vh-=21*dt; p.h+=p.vh*dt; if(p.h<=0){ p.h=0; p.fl&=~2; } } else if(!(p.fl&1)) for(i=0;i<KUR.kicker.length;i++){ k=KUR.kicker[i]; if(u<k.lip&&p.s>=k.lip&&Math.abs(p.x-k.x)<k.a.w+.25){ p.vh=k.vy*.9; p.h=k.H*.9; p.fl|=2; } } p.a[5]=p.vx/12; } });
+  if(MP.laeuft&&state.mode==='playing'&&KUR.s>=MPL){ MP.fertig(); mpSchluss(); } mpZeig(dt); }
+function mpZeig(dt){ if(!mpZiel&&KUR.s>MPL-215){ mpZiel=MP.zielbogen(TRACK*2+4,7.5); KUR.setze(mpZiel,0,MPL,KUR.boden(0,MPL)); }
+  ORT2=ORT2||new THREE.Vector3(); mpR.forEach(function(r){ var p=r.p, d=p.s-KUR.s, q=MP.sturzlage(p), c=p.a[5]||0; r.g.visible=!p.raus&&d>-60&&d<190; if(!r.g.visible) return; KUR.ort(p.x,d,KUR.boden(p.x,p.s)+Math.max(0,p.h),ORT2); r.g.position.copy(ORT2); r.g.rotation.set(-Math.atan(KUR.neigung())*.8,ORT2.dreh,0); r.f.geometry=r.geos[p.fl&3?0:c>.3?2:c<-.3?1:0]; r.k.position.y=1+q.h; r.k.rotation.set(q.x-(p.fl&2?p.a[3]||0:0),q.y+(p.fl&2?p.a[4]||0:0),q.z);
+    if(!(p.fl&2)&&p.v>4&&d>-8&&d<45&&Math.random()<dt*((p.fl&1)?60:18)) emitSpray(p.x,0,6-d+.7,(p.fl&1)?5:1,.6,(p.fl&1)?3:1,-c*3,1); }); }
+function startGame(){ if(MP.an&&!mpBau){ MP.neu(); return; } if(!scene) return; tilt.calibrated=false; /* Haltung beim Start = Mitte */ initAudio(); restartIn=0; levelDirty=false; resetGame(); state.mode='playing'; startOverlay.hidden=true; overOverlay.hidden=true; shell.classList.remove('menu'); camPos.set(0,4,13.2); camLook.set(0,1.2,-12); camera.fov=state.baseFov; btnPause.disabled=false; btnPause.textContent='Pause'; setStatus('Los geht\u2019s! <strong>Neigen zum Lenken</strong>, über eine <strong>Schneeschanze</strong> fahren zum Springen – in der Luft links wischen für <strong>Tricks</strong>!'); pokeUI(); }
 function syncPause(){ document.body.classList.toggle('game-paused',state.mode==='paused'); var pS=document.getElementById('btnPauseSound'); if(pS) pS.textContent=muted?'Ton einschalten':'Ton ausschalten'; var pF=document.getElementById('btnPauseFs'); if(pF) pF.textContent=document.fullscreenElement||fakeFull?'Vollbild beenden':'Vollbild'; // Pausenmenü zeigen, solange pausiert und die Einstellungen zu sind
   var on=state.mode==='paused'&&settingsPanel.hidden; document.getElementById('pauseOverlay').hidden=!on; document.getElementById('btnPauseGame').hidden=state.mode!=='playing';
   if(on) document.getElementById('pauseText').textContent='Level '+state.level+': '+levelName(state.level)+' · '+Math.floor(state.score)+' Punkte';
 }
-function pauseGame(){ if(state.mode==='playing'){ state.mode='paused'; btnPause.textContent='Weiter'; shell.classList.remove('ui-hidden'); document.body.classList.remove('ui-hidden'); clearTimeout(uiTimer); } else if(state.mode==='paused'){ state.mode='playing'; btnPause.textContent='Pause'; pokeUI(); } syncPause(); }
-function gameOver(why){ document.getElementById('overReason').textContent=why||'Keine Herzen mehr.'; updateHUD(); state.mode='over'; shell.classList.remove('ui-hidden'); document.body.classList.remove('ui-hidden'); clearTimeout(uiTimer); document.getElementById('finalScore').textContent=Math.floor(state.score); document.getElementById('finalText').textContent='Level '+state.level+' ('+levelName(state.level)+') · Distanz: '+Math.floor(state.dist)+' m · Tricks: '+state.tricks+' · Bonus gesamt: '+Math.floor(state.bonusPts)+' Punkte'; overOverlay.hidden=false; btnPause.disabled=true; restartIn=8; updateRestart(); [440,330,247].forEach(function(f,i){ setTimeout(function(){ beep(f,0.25,'triangle',0.06); },i*150); }); }
+function pauseGame(){ if(MP.an&&!MP.solo){ MP.menue(); return; } if(state.mode==='playing'){ state.mode='paused'; btnPause.textContent='Weiter'; shell.classList.remove('ui-hidden'); document.body.classList.remove('ui-hidden'); clearTimeout(uiTimer); } else if(state.mode==='paused'){ state.mode='playing'; btnPause.textContent='Pause'; pokeUI(); } syncPause(); }
+function gameOver(why){ if(MP.an) return; document.getElementById('overReason').textContent=why||'Keine Herzen mehr.'; updateHUD(); state.mode='over'; shell.classList.remove('ui-hidden'); document.body.classList.remove('ui-hidden'); clearTimeout(uiTimer); document.getElementById('finalScore').textContent=Math.floor(state.score); document.getElementById('finalText').textContent='Level '+state.level+' ('+levelName(state.level)+') · Distanz: '+Math.floor(state.dist)+' m · Tricks: '+state.tricks+' · Bonus gesamt: '+Math.floor(state.bonusPts)+' Punkte'; overOverlay.hidden=false; btnPause.disabled=true; restartIn=8; updateRestart(); [440,330,247].forEach(function(f,i){ setTimeout(function(){ beep(f,0.25,'triangle',0.06); },i*150); }); }
 function doJump(boost,vy){ // boost: Absprung von einer Schanze
   if(state.mode!=='playing'||state.airborne||state.fall) return;
   if(!boost&&KUR.rampe(state.playerX,7)){ state.pop=state.time+.7; return; } // auf der Schanze: genau an der Kante abdrücken gibt extra Höhe
@@ -1580,6 +1609,7 @@ function airSpin(inp,vel,rot,step,dt){ // Neigung -> Drehgeschwindigkeit in rad/
   return vel+(want-vel)*Math.min(1,dt*11);
 }
 function missGate(){
+  if(MP.an){ showTrick('⛩️ TOR VERPASST'); return; }
   state.missed++; state.missTotal++; ACT.weh(12,'Zu viele Tore verpasst'); beep(220,0.22,'triangle',0.07);
   if(state.missed>diff().miss){ showTrick('⛩️ ZU VIELE TORE VERPASST'); gameOver('Du hast '+state.missed+' Tore nacheinander ausgelassen.'); return; }
   if(state.mode!=='playing') return;
@@ -1668,7 +1698,7 @@ function update(dt){
 
   // spawn
   state.spawnT-=dt; var interval=clamp(1.9-(state.level-1)*0.07-(state.time-state.gateTime0)*0.003,1.1,1.9)/diff().dens;
-  if(state.time>=state.gateNext){ spawnGate(); state.spawnT=Math.max(state.spawnT,.6); } // Tore im eigenen Takt, davor und dahinter bleibt Platz
+  if(MP.an) mpStreu(); else if(state.time>=state.gateNext){ spawnGate(); state.spawnT=Math.max(state.spawnT,.6); } // Tore im eigenen Takt, davor und dahinter bleibt Platz
   else if(state.spawnT<=0&&state.gateNext-state.time>.5){ spawnObstacle(); state.spawnT=interval*(1.12-.42*haerte(KUR.s))*rand(0.75,1.3); }
   ACT.gang.tick(dt); if(state.mode!=='playing') return;
   if(!state.lernt&&ACT.gang.liste.length&&ACT.gang.liste[0].d<12){ state.lernt=true; showTrick('GEGENLENKEN = ABDRÄNGEN'); }
@@ -1728,9 +1758,9 @@ function frame(dt){
   dt=ACT.schritt(dt); ACT.fluss[2]=state.mode==='playing'?state.speed:0; if(state.mode!=='paused'){ var tz=state.mode==='playing'?clamp((state.speed-20)/16,0,1)*.75+(state.boost>0?.6:0):0; ACT.bild.tempo+=(Math.min(1,tz)-ACT.bild.tempo)*Math.min(1,dt*5); ACT.tick(dt,state.airborne?.4:1); }
   if(state.mode!=='paused'){ updateBursts(dt); updateFade(dt); updateWind(dt); if(SCHNEE.value>0&&!state.fall) SCHNEE.value=Math.max(0,SCHNEE.value-dt*.17); updateSnowfall(dt,state.mode==='playing'?state.speed:(state.mode==='idle'&&!REDUCED?7:0)); if(drift) drift.material.uniforms.wx.value+=(1.5+wind.g*7)*dt; }
   menuTimers(dt);
-  if(state.mode==='playing') update(dt);
+  if(state.mode==='playing') update(MP.an&&!MP.laeuft?0:dt);
   else if(state.mode!=='paused'){ if(state.mode==='idle'){ if(!REDUCED) scrollGround(dt*7); menuCamera(dt); } updateSpray(dt); if(state.fall){ var vs=state.speed; sturzTick(dt); state.speed=state.mode==='over'?0:vs; if(player) player.position.y=state.playerY; } poseRider(dt); if(player) player.visible=true; if(state.mode==='idle'&&player){ state.gy=state.gw=KUR.boden(0,KUR.s); player.position.y=state.gy; player.rotation.x+=(Math.atan((KUR.boden(0,KUR.s+.7)-KUR.boden(0,KUR.s-.7))/1.4-KUR.neigung())-player.rotation.x)*Math.min(1,dt*8); } }
-  updateAudio(dt);
+  if(MP.an) mpTick(dt); updateAudio(dt);
 }
 var manualTime=false;
 function animate(){
@@ -1740,7 +1770,7 @@ function animate(){
 }
 if(/[?&]debug\b/.test(location.search)){ // Testhilfen, nur mit ?debug in der Adresse
   window.advanceTime=function(ms){ manualTime=true; for(var i=0,n=Math.max(1,Math.round(ms/16.667));i<n;i++) frame(1/60); ACT.render(); };
-  window.snowDebug={get kurs(){ return KUR; }, sturz:sturz, schnee:SCHNEE, get player(){ return player; }, get cam(){ return camera; }, frame:frame, act:ACT, state:state, wind:wind, tilt:tilt, rig:function(){ return rig; }, pivot:function(){ return riderGroup; }, obstacles:function(){ return obstacles; }, info:function(){ return renderer.info; }, audio:function(){ return snd&&{ctx:audioCtx,snd:snd,master:master}; }, clear:function(){ obstacles.forEach(function(o){ KUR.welt.remove(o.mesh); }); obstacles.length=0; }, live:function(){ manualTime=false; },
+  window.snowDebug={ ev:function(c){ return eval(c); }, sim:function(ms){ manualTime=true; for(var i=0,n=Math.round(ms/16.667);i<n;i++) frame(1/60); }, bild:function(){ ACT.render(); }, bot:function(an){ botS=an?function(){ return clamp((mpLinie(KUR.s+state.speed*.7)-state.playerX)*.35-state.velX*.06,-1,1); }:null; }, get kurs(){ return KUR; }, sturz:sturz, schnee:SCHNEE, get player(){ return player; }, get cam(){ return camera; }, frame:frame, act:ACT, state:state, wind:wind, tilt:tilt, rig:function(){ return rig; }, pivot:function(){ return riderGroup; }, obstacles:function(){ return obstacles; }, info:function(){ return renderer.info; }, audio:function(){ return snd&&{ctx:audioCtx,snd:snd,master:master}; }, clear:function(){ obstacles.forEach(function(o){ KUR.welt.remove(o.mesh); }); obstacles.length=0; }, live:function(){ manualTime=false; },
     put:function(type,x,z,y,ci){ if(/flake|heart|klee|snowman/.test(type)){ var it=addItem(type,x,z,y); if(ci!==undefined&&type==='flake'){ it.ci=ci; it.mesh.userData.item.material=FLAKES[ci].m; } return; } var o={type:type,x:x,z:z}; o.mesh={tree:makeTree,rock:makeRock,gate:makeGate,star:makeStar}[type](); if(type==='tree') o.r=1.2; if(type==='rock') o.r=1.1; if(type==='gate') o.half=3.4; hin(o); }};
 }
 

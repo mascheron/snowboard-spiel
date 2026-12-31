@@ -57,7 +57,7 @@ if(cfg.hudOben){ hud.style.setProperty('--mpo',cfg.hudOben[0]+'px'); hud.style.s
 window.addEventListener('keydown',function(e){ if(ov.hidden||ov.contains(e.target)) return; if(e.key==='Escape'&&ansicht==='menue') MP.menue(); e.stopImmediatePropagation(); },true); // solange die Lobby offen ist, startet Enter kein Spiel
 ['pointerdown','click'].forEach(function(n){ ov.addEventListener(n,function(e){ e.stopPropagation(); }); });
 
-var ansicht='', phase='aus', raum=null, lob=null, M=null, uhr=0, echt0=0, simuliert=false, sendT=0, hudT=0, opt={}, offen={}, meldung='', menueAuf=false, ersterZiel=0, etappe=1, weiterUhr=0, weiterBis=0;
+var ansicht='', phase='aus', raum=null, lob=null, M=null, uhr=0, echt0=0, simuliert=false, sendT=0, hudT=0, opt={}, offen={}, meldung='', menueAuf=false, ersterZiel=0, alleDa=0, etappe=1, weiterUhr=0, weiterBis=0;
 var MP={ an:false, laeuft:false, solo:false, chef:false, liste:[], ich:null, M:null, farben:FARBEN };
 
 // ---------- Verbindung ----------
@@ -106,7 +106,7 @@ function empfange(von,d){ if(!d||typeof d!=='object') return; var i, p;
   if(d.k==='hi'&&N.rolle==='h'&&lob){ p=sauber(d.p); p.id=von; for(i=0;i<lob.sp.length;i++) if(lob.sp[i].id===von) break; if(i<lob.sp.length) lob.sp[i]=p; else if(lob.sp.length>=MAX){ raus({an:von,d:{k:'voll'}}); return; } else { lob.sp.push(p); if(cfg.ton) cfg.ton(); } lobbySenden(); if(phase==='laden'&&M&&platzVon(von)) raus({an:von,d:{k:'start',m:M}}); }
   else if(d.k==='voll'){ raumWeg('In diesem Raum sind schon vier Spieler.'); }
   else if(d.k==='lobby'&&N.rolle==='g'&&d.l&&Array.isArray(d.l.sp)){ lob=d.l; lob.sp=lob.sp.slice(0,MAX).map(function(s){ var q=sauber(s); q.id=String(s.id); return q; }); kiAnz=zahl(lob.ki,0,4); if(phase==='suche'){ phase='raum'; zeig('raum'); } else if(ansicht==='raum') zeichne(); }
-  else if(d.k==='start'&&d.m&&lob&&von===lob.chef&&(phase==='raum'||phase==='fertig')) lade(d.m);
+  else if(d.k==='start'&&d.m&&lob&&von===lob.chef&&(phase==='raum'||phase==='fertig'||MP.an&&M&&d.m.etappe>(M.etappe||1))) lade(d.m);
   else if(d.k==='bereit'&&phase==='laden'){ offen[von]=1; pruefeBereit(); }
   else if(d.k==='los'&&phase==='laden') countdown();
   else if(d.k==='raus'){ if(N.rolle==='h'&&lob){ lob.sp=lob.sp.filter(function(s){ return s.id!==von; }); lobbySenden(); } else if(lob&&von===lob.chef) N.chefWeg=performance.now()-43000; p=platzVon(von); if(p) p.raus=true; }
@@ -126,11 +126,13 @@ function baueRunde(sp,ki){ var weg={}, symW={}, i, f, s; sp=sp.map(function(q){ 
 // Nach dem Zieleinlauf geht es von selbst auf der nächsten Strecke mit denselben Gegnern weiter; der Gastgeber gibt den Start für alle
 function halt(){ clearInterval(weiterUhr); weiterUhr=0; }
 function darfStarten(){ return MP.solo||!!N&&N.rolle==='h'; }
-function weiterText(){ var n=Math.max(0,Math.ceil((weiterBis-performance.now())/1000)); return 'Etappe '+((M&&M.etappe||1)+1)+(n?' startet in '+n:' startet …'); }
-function weiterIn(ms){ halt(); weiterBis=performance.now()+ms; weiterUhr=setInterval(function(){ var e=document.getElementById('mpWeiter'); if(e) e.textContent=weiterText(); if(performance.now()>=weiterBis){ if(darfStarten()) naechste(); else halt(); } },200); }
+function weiterText(){ return 'Etappe '+((M&&M.etappe||1)+1)+' startet …'; }
+function weiterIn(ms){ halt(); weiterBis=performance.now()+ms; weiterUhr=setInterval(function(){ if(performance.now()>=weiterBis){ if(darfStarten()) naechste(); else halt(); } },100); }
+// Ergebnis erst zeigen, wenn noch auf andere gewartet wird; sind alle da, geht es gleich weiter (bleibt der Start aus, kommt es doch)
+function ergebnisIn(ms,nochmal){ var m=M; setTimeout(function(){ if(M!==m||!MP.an||phase!=='fertig') return; if(MP.vorbei&&!cfg.duell&&!nochmal) ergebnisIn(2500,true); else zeig('ergebnis'); },ms); }
 function naechste(){ halt(); if(!MP.an||!darfStarten()) return; if(!MP.solo&&lob.sp.length+kiN<2){ inRaum(); return; } var f=cfg.felder()[0], w=f.werte.map(function(q){ return q[0]; }), jetzt=M.opt[f.id]; opt[f.id]=cfg.naechste?cfg.naechste(jetzt):w[(w.indexOf(jetzt)+1)%w.length]; etappe=(M.etappe||1)+1; starteRunde(); }
 function starteRunde(){ if(MP.solo){ lade(baueRunde([mein()],Math.max(1,kiN))); return; } if(!N||N.rolle!=='h'||!lob) return; if(lob.sp.length+kiN<2) return; offen={}; var m=baueRunde(lob.sp,kiN); phase='raum'; anAlle({k:'start',m:m}); lade(m); }
-function lade(m){ if(!m||!Array.isArray(m.sp)) return; M=m; M.sp=m.sp.slice(0,8); M.st=zahl(m.st,0,2); M.etappe=zahl(m.etappe,1,999); halt(); phase='laden'; ersterZiel=0; menueAuf=false; MP.M=M; MP.an=true; MP.laeuft=false; uhr=0;
+function lade(m){ if(!m||!Array.isArray(m.sp)) return; M=m; M.sp=m.sp.slice(0,8); M.st=zahl(m.st,0,2); M.etappe=zahl(m.etappe,1,999); halt(); phase='laden'; ersterZiel=alleDa=0; menueAuf=false; MP.M=M; MP.an=true; MP.laeuft=false; uhr=0;
   MP.liste=M.sp.map(function(q,i){ var p=sauber(q); return {nr:i,id:q.id||null,name:p.name,farbe:p.farbe,hex:FARBEN[p.farbe][1],zahl:parseInt(FARBEN[p.farbe][1].slice(1),16),sym:p.sym,ki:!!q.ki,ich:q.id===ID,s:0,x:0,h:0,v:0,vx:0,fl:0,a:[],roh:null,t:0,gesehen:performance.now(),fertig:null,raus:false,extra:null}; });
   MP.ich=MP.liste.filter(function(p){ return p.ich; })[0]; if(!MP.ich){ beende(true); return; } ansicht=''; ov.hidden=true; if(start) start.hidden=true; shell.classList.add('mp-an'); zahlE.hidden=false; zahlE.className='mp-zahl text'; zahlE.textContent=M.etappe>1?'Etappe '+M.etappe+' · '+(optText(M.opt).split(' · ')[0]||''):'Gleich geht es los …'; rangBau();
   setTimeout(function(){ if(M!==m) return; if(cfg.bereit.length>1) cfg.bereit(m,geladen); else { cfg.bereit(m); geladen(); } },60);
@@ -155,15 +157,17 @@ MP.tick=function(dt){ if(!MP.an||!M) return; var i,p,j=performance.now(), e=MP.i
 MP.zeit=function(){ return uhr; };
 MP.sende=function(x,p){ if(!MP.solo&&MP.an) anAlle({k:'e',n:p?p.nr:MP.ich.nr,x:x}); };
 function setzeFertig(p,t,x){ if(p.fertig!==null||!MP.an) return; p.fertig=t; p.extra=x||null; if(!p.ki&&!ersterZiel) ersterZiel=uhr||.01; hudT=0; if(ansicht==='ergebnis') zeichne(); }
-MP.fertig=function(x,p){ p=p||MP.ich; if(!MP.laeuft&&phase!=='fertig'||p.fertig!==null) return; setzeFertig(p,uhr,x); if(!MP.solo) anAlle({k:'ziel',n:p.nr,t:rund(uhr),x:x}); if(p.ich){ phase='fertig'; setTimeout(function(){ if(MP.an&&phase==='fertig') zeig('ergebnis'); },cfg.schnell?10:1400); } };
+MP.fertig=function(x,p){ p=p||MP.ich; if(!MP.laeuft&&phase!=='fertig'||p.fertig!==null) return; setzeFertig(p,uhr,x); if(!MP.solo) anAlle({k:'ziel',n:p.nr,t:rund(uhr),x:x}); if(p.ich){ phase='fertig'; ergebnisIn(cfg.schnell?10:1400); } };
 MP.rang=function(){ return MP.liste.slice().sort(function(a,b){ var fa=a.fertig!==null, fb=b.fertig!==null;
   if(cfg.duell){ if(fa!==fb) return fa?1:-1; if(fa) return b.fertig-a.fertig; if(a.raus!==b.raus) return a.raus?1:-1; return b.s-a.s||a.nr-b.nr; }
   if(fa!==fb) return fa?-1:1; if(fa) return a.fertig-b.fertig; if(a.raus!==b.raus) return a.raus?1:-1; return b.s-a.s||a.nr-b.nr; }); };
 MP.platz=function(){ return MP.rang().indexOf(MP.ich)+1; };
 var vorbei=false;
 function pruefeEnde(){ if(!MP.an) return; var m=MP.liste.filter(function(p){ return !p.ki; }), aus; 
-  if(cfg.duell){ var da=MP.liste.filter(function(p){ return p.fertig===null&&!p.raus; }); aus=da.length<=1; } else aus=m.every(function(p){ return p.fertig!==null||p.raus; })||ersterZiel&&uhr-ersterZiel>60;
-  if(aus&&!vorbei){ vorbei=true; MP.vorbei=true; if(!cfg.duell) weiterIn(cfg.schnell?1500:8000); if(MP.ich.fertig===null){ phase='fertig'; if(cfg.schluss) cfg.schluss(); setTimeout(function(){ if(MP.an&&phase==='fertig') zeig('ergebnis'); },cfg.schnell?10:900); } if(!MP.solo&&N&&N.rolle==='h'){ lob.laeuft=false; } if(ansicht==='ergebnis') zeichne(); } }
+  if(cfg.duell){ var da=MP.liste.filter(function(p){ return p.fertig===null&&!p.raus; }); aus=da.length<=1; } else { // weiter, sobald der Letzte im Ziel ist: echte Spieler haben 60 s nach dem Ersten, Computergegner 20 s nach dem letzten echten Spieler
+    var da2=function(p){ return p.fertig!==null||p.raus; }; if(!alleDa&&m.every(da2)) alleDa=uhr||.01;
+    aus=alleDa?MP.liste.every(da2)||uhr-alleDa>20:ersterZiel&&uhr-ersterZiel>60; }
+  if(aus&&!vorbei){ vorbei=true; MP.vorbei=true; if(!cfg.duell) weiterIn(800); if(MP.ich.fertig===null){ phase='fertig'; if(cfg.schluss) cfg.schluss(); ergebnisIn(cfg.schnell?10:900); } if(!MP.solo&&N&&N.rolle==='h'){ lob.laeuft=false; } if(ansicht==='ergebnis') zeichne(); } }
 function beende(insMenue){ var war=MP.an; halt(); M=null; MP.M=null; MP.an=MP.laeuft=false; MP.vorbei=vorbei=false; MP.liste=[]; MP.ich=null; hud.hidden=true; hud.style.display='none'; zahlE.hidden=true; menueAuf=false; shell.classList.remove('mp-an'); if(war) cfg.ende(); if(insMenue){ phase=N?'raum':'aus'; } }
 MP.verlassen=function(){ trenne(false); lob=null; merken(sessionStorage,'sb3d.mp.raum',null); phase='aus'; MP.solo=false; beende(false); ansicht=''; ov.hidden=true; if(start) start.hidden=false; };
 MP.neu=function(){ if(!MP.solo) return; beende(false); starteRunde(); }; // „Neustart“ im Pausenmenü, nur gegen Computer

@@ -91,7 +91,7 @@ function besetzen(){ // Spieler und sieben Gegner: bunt gemischt
 var STURZART=['rutsch','dreher','ueberschlag','abflug'], radVon={}, mpBau=false, KD=[DIFFS.leicht,DIFFS.normal,DIFFS.schwer];
 function fern(b){ return !!(MP.an&&b.mp&&!b.mp.ich&&!(b.mp.ki&&MP.chef)); }
 function mpFahrer(p){ var D=modell(), ids=M.ORDNUNG.filter(function(x){ return M.MODELLE[x].art===S.K.art; }), id=p.ich?M.ORDNUNG[wahl]:p.ki?ids[(p.nr*3+MP.M.seed)%ids.length]:ids.indexOf(radVon[p.nr])>=0?radVon[p.nr]:ids[0], b=neuerFahrer(id,{lack:p.zahl,kombi:p.zahl,helm:p.zahl},!p.ich,p.nr+1,p.name); b.mp=p; p.b=b; p.rad=id;
-  if(p.ki){ b.D=Object.assign({},b.D,{ ps:D.ps, kg:D.kg, vmax:D.vmax, grip:D.grip, zug:D.zug }); b.k=mix(KD[MP.M.st].k[0],KD[MP.M.st].k[1],((p.nr*7+MP.M.seed)%5)/4); } if(!p.ich){ b.schild=MP.schild3d(p,.36); b.schild.position.y=S.cross?2.2:1.95; b.m.g.add(b.schild); } stelle(b,(p.nr*3+MP.M.seed)%8); return b; }
+  if(p.ki){ b.D=Object.assign({},b.D,{ ps:D.ps, kg:D.kg, vmax:D.vmax, grip:D.grip, zug:D.zug }); b.k=mix(KD[MP.M.st].k[0],KD[MP.M.st].k[1],((p.nr*7+MP.M.seed)%5)/4); } if(!p.ich){ b.schild=MP.amRuecken(p,b.m.fahrer,S.cross?.32:.2,.36,.18,1); } stelle(b,(p.nr*3+MP.M.seed)%8); return b; }
 function mpBesetzen(){ MP.liste.forEach(function(p){ var b=mpFahrer(p); fahrer.push(b); if(p.ich) ich=b; }); fahrer.sort(function(a,b){ return (b===ich)-(a===ich); }); }
 function mpStand(b){ return [b.weg,b.w,b.y,b.v,b.v*Math.sin(b.psi),(b.sturz?1:0)|(b.luft?2:0)|(b.boost?4:0),b.neig,b.psi,b.nick,b.fb,b.lenk,b.rpm/1000,b.quer,b.sturz?STURZART.indexOf(b.sturz.art):0,b.zug||0]; }
 function mpSchreibe(p,z){ p.s=z[0]; p.x=z[1]; p.h=z[2]; p.v=z[3]; p.vx=z[4]; p.fl=z[5]; p.a=z.slice(6); }
@@ -100,6 +100,7 @@ function mpFolge(b,dt){ var p=b.mp, a=p.a; if(p.ki||p.fertig!==null) b.ziel=p.fe
   b.weg=p.s; b.s=((S.start+p.s)%S.L+S.L)%S.L; b.w=clamp(p.x,-S.grenze,S.grenze); b.luft=!!(p.fl&2); b.boost=!!(p.fl&4); b.y=b.luft?p.h:S.hoehe(b.s,b.w); b.neig=a[0]||0; b.psi=a[1]||0; b.nick=a[2]||0; b.fb=a[3]||0; b.lenk=a[4]||0; b.rpm=(a[5]||1)*1000; b.last=Math.max(0,-b.fb); b.quer=a[6]||0; b.zug=a[8]||0; b.neben=Math.abs(b.w)>S.halb; b.runde=b.weg<0?0:Math.floor(b.weg/S.L)+1; b.kontakt=Math.max(0,b.kontakt-dt); b.gedraengt=Math.max(0,b.gedraengt-dt); }
 var MP=Mehrspieler({ spiel:'motorrad', titel:'Motorradrennen', hudOben:[204,104],
   felder:function(){ var l=[]; ['strasse','cross'].forEach(function(a){ M.REIHE[a].forEach(function(k){ l.push([k,M.KURSE[k].name+(a==='cross'?' (Cross)':'')]); }); }); return [{id:'kurs',name:'Strecke',werte:l,wert:kursId()}]; },
+  naechste:function(k){ var K=M.KURSE[k]||S.K, l=M.REIHE[K.art]; return l[(l.indexOf(k)+1)%l.length]; }, // Straße bleibt Straße, Cross bleibt Cross
   geste:function(){ try{ if(!DEBUG) vollbild(true); }catch(e){} try{ neigungAn(); }catch(e){} tonAn(); },
   bereit:function(m){ var K=M.KURSE[m.opt.kurs], a; if(!K) return; a=K.art; kurs[a]=M.REIHE[a].indexOf(m.opt.kurs); if(modell().art!==a) for(var i=0;i<M.ORDNUNG.length;i++) if(M.MODELLE[M.ORDNUNG[i]].art===a){ wahl=i; break; } weltLaden(); mpBau=true; neu(); mpBau=false; radVon={}; MP.sende({rad:M.ORDNUNG[wahl]}); },
   los:function(){ los=true; zeit=0; if(state.mode!=='playing') return; $('ampel').hidden=true; },

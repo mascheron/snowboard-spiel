@@ -135,7 +135,10 @@ var STURZART=['dreher','ueberschlag','abflug'], autoVon={}, mpBau=false, KD=[DIF
 function fern(b){ return !!(MP.an&&b.mp&&!b.mp.ich&&!(b.mp.ki&&MP.chef)); }
 function weg(b){ if(b.schild) MP.wegwerfen(b.schild); if(b.m.cockpit) b.m.cockpit.weg(); szene.remove(b.m.g); b.m.weg(); }
 function raeumen(){ fahrer.forEach(weg); fahrer=[]; ich=null; besetztMit=''; }
-function heckname(p,a){ var P=a.scheiben.geometry.attributes.position, lo=9, hi=0, i; for(i=0;i<P.count;i++) if(Math.abs(P.getX(i))<.12&&P.getZ(i)>.3){ lo=Math.min(lo,P.getY(i)); hi=Math.max(hi,P.getY(i)); } return MP.druck(p,a.g,{m:MP.hinten(lo+(hi-lo)*.6),b:.86,h:.2,hell:false,neigen:true,glanz:true,nur:function(q){ return q===a.scheiben; }}); } // Name auf der Heckscheibe
+// Name auf der Heckscheibe: je Modell Höhe und Schriftgröße so, dass der Heckflügel ihn aus der Verfolgersicht nicht verdeckt
+var HECK={evo:[1.25,.15],subaru:[1.25,.15],amg:[1.23,.15],ford:[1.19,.14],alfa:[1.29,.14],toyota:[1.26,.19],lancia:[1.18,.19]};
+function heckname(p,a){ var y=HECK[a.modell]; if(y) return MP.druck(p,a.g,{m:MP.hinten(y[0]),b:.94,h:y[1],hell:false,neigen:true,glanz:true,nur:function(q){ return q===a.scheiben; }});
+  return MP.druck(p,a.g,{m:MP.hinten(.81),b:.62,h:.13,hell:false,glanz:true,nur:function(q){ return q.parent===a.koerper&&q!==a.scheiben; }}); } // Audi: Der große Flügel verdeckt die ganze Scheibe, deshalb auf der schwarzen Blende
 function mpAuto(p){ var id=p.ich?M.ORDNUNG[wahl]:p.ki?M.ORDNUNG[(p.nr*3+MP.M.seed)%M.ORDNUNG.length]:M.MODELLE[autoVon[p.nr]]?autoVon[p.nr]:M.ORDNUNG[0], a=M.Auto(id,p.zahl,null,p.nr+1,p.ich||!MOBIL), b={ m:a, D:a.D, name:p.name, nr:p.nr+1, spieler:p.ich, rad:[0,1,2,3].map(function(){ return new T.Vector3(); }), mp:p }, q=M.startplatz(S,(p.nr*3+MP.M.seed)%8); szene.add(a.g); p.b=b; p.rad=id;
   if(p.ki) b.k=mix(KD[MP.M.st].k[0],KD[MP.M.st].k[1],((p.nr*7+MP.M.seed)%5)/4); if(!p.ich){ b.schild=heckname(p,a); } stelle(b,q.s,q.w); return b; }
 function mpBesetzen(){ raeumen(); MP.liste.forEach(function(p){ var b=mpAuto(p); fahrer.push(b); if(p.ich) ich=b; }); fahrer.sort(function(a,b){ return (b===ich)-(a===ich); }); }

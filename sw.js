@@ -2,10 +2,12 @@
    Seiten und Skripte kommen zuerst aus dem Netz, damit neue Versionen sofort ankommen.
    Ohne Netz (oder wenn es länger als 4 Sekunden dauert) kommt alles aus dem Speicher.
    Neue Dateien, die offline gebraucht werden, in DATEIEN eintragen und VERSION erhöhen. */
-const VERSION = 'spiele-v25';
+const VERSION = 'spiele-v27';
+const MUSIK = 'musik-v1'; // bleibt über Updates hinweg, damit Songs nur einmal geladen werden
+const ERSTER_SONG = 'snowboard/erstes-licht.mp3'; // immer offline da, die anderen nach dem ersten Abspielen
 const DATEIEN = [
   'index.html', 'flug.html', 'jetski.html', 'tuktuk.html', 'monkey.html',
-  'daumen.js?v=2', 'action.js?v=2', 'action.js?v=3', 'piste.js?v=3', 'mehrspieler.js?v=1', 'pwa.js', 'monkey/spiel.js?v=4',
+  'daumen.js?v=2', 'action.js?v=2', 'action.js?v=3', 'piste.js?v=3', 'snowboard/klang.js?v=1', 'mehrspieler.js?v=1', 'pwa.js', 'monkey/spiel.js?v=4',
   'monkey/figuren.webp', 'monkey/welt1.webp', 'monkey/welt2.webp', 'monkey/welt3.webp', 'monkey/welt4.webp',
   'motorrad.html', 'motorrad/strecke.js?v=4', 'motorrad/stadt.js?v=1', 'motorrad/maschinen.js?v=2',
   'motorrad/sport.js?v=1', 'motorrad/klang.js?v=1', 'motorrad/spiel.js?v=10',
@@ -20,11 +22,12 @@ self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) {
     return c.addAll(DATEIEN.map(function (d) { return new Request(d, { cache: 'reload' }); }));
   }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(song(new Request(ERSTER_SONG)).catch(function () {})); // darf fehlschlagen
 });
 
 self.addEventListener('activate', function (e) {
   e.waitUntil(caches.keys().then(function (namen) {
-    return Promise.all(namen.filter(function (n) { return n !== VERSION; }).map(function (n) { return caches.delete(n); }));
+    return Promise.all(namen.filter(function (n) { return n !== VERSION && n !== MUSIK; }).map(function (n) { return caches.delete(n); }));
   }).then(function () { return self.clients.claim(); }));
 });
 
@@ -34,6 +37,14 @@ function schluessel(req) {
   const u = new URL(req.url);
   if (u.pathname.endsWith('/')) u.pathname += 'index.html';
   return u.origin + u.pathname;
+}
+
+async function song(req) {
+  const c = await caches.open(MUSIK), da = await c.match(req.url);
+  if (da) return da;
+  const r = await fetch(req);
+  if (r.status === 200) c.put(req.url, r.clone()).catch(function () {});
+  return r;
 }
 
 async function holen(req, key) {
@@ -50,6 +61,7 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET' || req.headers.has('range')) return; // HEAD-Abfragen der Update-Prüfung gehen direkt ins Netz
   const url = new URL(req.url);
   if (url.origin !== location.origin || url.pathname.startsWith('/api/') || url.pathname.startsWith('/_vercel') || url.pathname.startsWith('/.well-known')) return;
+  if (url.pathname.endsWith('.mp3')) { e.respondWith(song(req)); return; }
   const key = schluessel(req);
   const netz = holen(req, key);
   e.waitUntil(netz.catch(function () {}));

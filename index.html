@@ -465,6 +465,7 @@
             <li><kbd>G</kbd> – Grab halten, mit <kbd>←</kbd>/<kbd>→</kbd> dazu wird es ein Method Grab</li>
             <li><kbd>C</kbd> – Kamera-Perspektive wechseln (wie der 👁-Button)</li>
             <li><kbd>M</kbd> – Ton an/aus (wie der 🔊-Button)</li>
+            <li><kbd>N</kbd> – nächster Song</li>
             <li><kbd>Leertaste</kbd> – springen, <kbd>P</kbd> oder <kbd>Esc</kbd> – Pause, <kbd>F</kbd> – Fullscreen</li>
             <li><strong>Wischen auf dem Handy:</strong> seitlich lenkt, langsam nach oben schieben gibt Gas, nach unten ziehen bremst, schnell hochwischen springt ab. In der Luft macht hoch einen Frontflip, runter einen Backflip und seitlich einen Spin. Finger ruhig halten: links Indy Grab, rechts Method Grab</li>
             <li>Maus über der Piste bewegen geht ebenfalls</li>
@@ -513,6 +514,7 @@ window.addEventListener('deviceorientation', e =&gt; {
 <script src="pwa.js"></script>
 <script src="daumen.js?v=2"></script>
 <script src="action.js?v=3"></script>
+<script src="snowboard/klang.js?v=1"></script>
 <script src="piste.js?v=3"></script>
 <script src="mehrspieler.js?v=1"></script>
 <script>
@@ -532,8 +534,8 @@ function setStatus(h){ statusLine.innerHTML=h; }
 var toastT=null;
 function showTrick(txt){ trickToast.textContent=txt; trickToast.classList.add('show'); clearTimeout(toastT); toastT=setTimeout(function(){ trickToast.classList.remove('show'); },txt.length>24?1100:750); }
 
-// Audio: Töne laufen über einen Hauptregler, Wind und Boardgeräusch werden live aus Rauschen erzeugt
-var audioCtx=null, master=null, snd=null, muted=false, sndT=0;
+// Audio: Töne laufen über einen Hauptregler. Fahrgeräusche und Musik macht snowboard/klang.js
+var audioCtx=null, master=null, snd=null, muted=false, MUSIK=SnowMusik(); MUSIK.wecke=function(){ initAudio(); };
 function initAudio(){
   try{
     if(!audioCtx){
@@ -542,28 +544,20 @@ function initAudio(){
       var sr=audioCtx.sampleRate, n=sr*6, buf=audioCtx.createBuffer(2,n,sr), i;
       for(var ch=0;ch<2;ch++){ var d=buf.getChannelData(ch), a=0,b=0,c=0; for(i=0;i<n;i++){ var w=Math.random()*2-1; a=0.997*a+w*0.03; b=0.963*b+w*0.08; c=0.57*c+w*0.25; d[i]=(a*1.6+b+c+w*0.12)*0.55; }
         var x=Math.floor(sr*0.25); for(i=0;i<x;i++){ var f=i/x; d[n-x+i]=d[n-x+i]*(1-f)+d[i]*f; } } // weicher Übergang am Schleifenende
-      var layer=function(type,freq,q,rate){ var s=audioCtx.createBufferSource(), fl=audioCtx.createBiquadFilter(), g=audioCtx.createGain(); s.buffer=buf; s.loop=true; s.loopStart=0.25; s.loopEnd=6; s.playbackRate.value=rate; fl.type=type; fl.frequency.value=freq; fl.Q.value=q; g.gain.value=0; s.connect(fl); fl.connect(g); g.connect(master); s.start(0,Math.random()*5); return {f:fl.frequency,g:g.gain}; };
-      snd={ buf:buf, body:layer('lowpass',300,0.4,0.8), howl:layer('bandpass',520,9,1), howl2:layer('bandpass',830,14,0.9), rush:layer('bandpass',1500,0.6,1.1), board:layer('bandpass',3400,0.7,1.3), edge:layer('bandpass',1900,1.6,1) };
+      snd=SnowKlang({ ctx:audioCtx, aus:master, buf:buf, lage:klangLage }); MUSIK.start(audioCtx);
     }
     if(audioCtx.state!=='running') audioCtx.resume();
   }catch(e){}
 }
-function updateAudio(dt){
-  if(!snd) return; sndT-=dt; if(sndT>0) return; sndT=0.05;
-  var on=state.mode==='playing', amb=state.mode==='paused'?0:(on?1:0.55), v=on?clamp(state.speed/30,0,1.1):0, g=wind.g, air=state.airborne, now=audioCtx.currentTime, slide=on&&!air?v:0, ed=slide*clamp(Math.abs(state.velX)/11,0,1);
-  function set(p,x,tc){ p.setTargetAtTime(x,now,tc||0.12); }
-  set(snd.body.f,180+g*260+v*520+(air?220:0)); set(snd.body.g,amb*(0.16+g*0.26+v*0.30));
-  set(snd.howl.f,380+g*330+v*150+Math.sin(wind.t*0.7)*60,0.25); set(snd.howl.g,amb*g*g*(0.55+(air?0.45:0)),0.2);
-  set(snd.howl2.f,700+g*420+Math.sin(wind.t*1.1+2)*90,0.3); set(snd.howl2.g,amb*Math.max(0,g-0.45)*0.8,0.25);
-  set(snd.rush.f,900+v*1500); set(snd.rush.g,amb*(v*v*0.42+(air?0.16:0)+g*0.03));
-  set(snd.board.g,slide*0.16+ed*0.22,air?0.03:0.06); set(snd.edge.f,1500+ed*900); set(snd.edge.g,ed*ed*0.5,0.05);
-}
-function whump(vol,freq,dur){ // dumpfer Schnee-Aufschlag
-  if(!snd) return; try{ var s=audioCtx.createBufferSource(), f=audioCtx.createBiquadFilter(), g=audioCtx.createGain(), t=audioCtx.currentTime; s.buffer=snd.buf; f.type='lowpass'; f.frequency.setValueAtTime(freq,t); f.frequency.exponentialRampToValueAtTime(120,t+dur); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(0.001,t+dur); s.connect(f); f.connect(g); g.connect(master); s.start(t,Math.random()*4,dur+0.05); }catch(e){}
-}
+// Was klang.js über die Fahrt wissen muss
+function klangLage(){ var luft=state.airborne; return { faehrt:state.mode==='playing', pause:state.mode==='paused', tempo:state.speed, luft:luft, luftT:state.airT, sturz:!!state.fall, kante:state.carve, brems:luft?0:-currentTempo(), wind:wind.g, zeit:wind.t,
+  dreh:Math.abs(state.trickVelX)+Math.abs(state.trickVelY), winkel:state.trickRotX+state.trickRotY, hoehe:KUR.boden(state.playerX,KUR.s), grund:KUR.abschnitt(KUR.s).id, nacht:!!(mood&&mood.night), vorbei:klangVorbei }; }
+function klangVorbei(f){ for(var i=0;i<obstacles.length;i++){ var o=obstacles[i]; if(o.gehoert||o.s>KUR.s+1) continue; o.gehoert=true; if(o.type==='tree'||o.type==='rock') f(o.type,o.x-state.playerX); else if(o.type==='gate'){ f('gate',o.x-o.half-state.playerX); f('gate',o.x+o.half-state.playerX); } } }
+function updateAudio(dt){ if(snd) snd.tick(dt); }
+function whump(vol,freq,dur){ if(snd) snd.aufschlag(vol,freq,dur); } // dumpfer Schnee-Aufschlag
 function beep(f,d,type,v){ initAudio(); if(!audioCtx) return; try{ var o=audioCtx.createOscillator(),g=audioCtx.createGain(); o.type=type||'sine'; o.frequency.value=f; g.gain.setValueAtTime(v||0.06,audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+d); o.connect(g); g.connect(master); o.start(); o.stop(audioCtx.currentTime+d);}catch(e){} }
 function toggleSound(){
-  muted=!muted; initAudio(); if(master) master.gain.setTargetAtTime(muted?0:1,audioCtx.currentTime,0.05);
+  muted=!muted; initAudio(); if(master) master.gain.setTargetAtTime(muted?0:1,audioCtx.currentTime,0.05); MUSIK.stumm(muted);
   var b=document.getElementById('btnSound'); b.textContent=muted?'🔇':'🔊'; b.setAttribute('aria-label',muted?'Ton einschalten':'Ton ausschalten'); document.getElementById('setSound').textContent=muted?'🔇 Ton aus':'🔊 Ton an'; pokeUI();
 }
 document.addEventListener('visibilitychange', function(){ if(!audioCtx) return; if(document.hidden) audioCtx.suspend(); else audioCtx.resume(); });
@@ -1770,7 +1764,7 @@ function animate(){
 }
 if(/[?&]debug\b/.test(location.search)){ // Testhilfen, nur mit ?debug in der Adresse
   window.advanceTime=function(ms){ manualTime=true; for(var i=0,n=Math.max(1,Math.round(ms/16.667));i<n;i++) frame(1/60); ACT.render(); };
-  window.snowDebug={ ev:function(c){ return eval(c); }, sim:function(ms){ manualTime=true; for(var i=0,n=Math.round(ms/16.667);i<n;i++) frame(1/60); }, bild:function(){ ACT.render(); }, bot:function(an){ botS=an?function(){ return clamp((mpLinie(KUR.s+state.speed*.7)-state.playerX)*.35-state.velX*.06,-1,1); }:null; }, get kurs(){ return KUR; }, sturz:sturz, schnee:SCHNEE, get player(){ return player; }, get cam(){ return camera; }, frame:frame, act:ACT, state:state, wind:wind, tilt:tilt, rig:function(){ return rig; }, pivot:function(){ return riderGroup; }, obstacles:function(){ return obstacles; }, info:function(){ return renderer.info; }, audio:function(){ return snd&&{ctx:audioCtx,snd:snd,master:master}; }, clear:function(){ obstacles.forEach(function(o){ KUR.welt.remove(o.mesh); }); obstacles.length=0; }, live:function(){ manualTime=false; },
+  window.snowDebug={ ev:function(c){ return eval(c); }, sim:function(ms){ manualTime=true; for(var i=0,n=Math.round(ms/16.667);i<n;i++) frame(1/60); }, bild:function(){ ACT.render(); }, bot:function(an){ botS=an?function(){ return clamp((mpLinie(KUR.s+state.speed*.7)-state.playerX)*.35-state.velX*.06,-1,1); }:null; }, get kurs(){ return KUR; }, sturz:sturz, schnee:SCHNEE, get player(){ return player; }, get cam(){ return camera; }, frame:frame, act:ACT, state:state, wind:wind, tilt:tilt, rig:function(){ return rig; }, pivot:function(){ return riderGroup; }, obstacles:function(){ return obstacles; }, info:function(){ return renderer.info; }, audio:function(){ return snd&&{ctx:audioCtx,snd:snd,master:master,musik:MUSIK}; }, clear:function(){ obstacles.forEach(function(o){ KUR.welt.remove(o.mesh); }); obstacles.length=0; }, live:function(){ manualTime=false; },
     put:function(type,x,z,y,ci){ if(/flake|heart|klee|snowman/.test(type)){ var it=addItem(type,x,z,y); if(ci!==undefined&&type==='flake'){ it.ci=ci; it.mesh.userData.item.material=FLAKES[ci].m; } return; } var o={type:type,x:x,z:z}; o.mesh={tree:makeTree,rock:makeRock,gate:makeGate,star:makeStar}[type](); if(type==='tree') o.r=1.2; if(type==='rock') o.r=1.1; if(type==='gate') o.half=3.4; hin(o); }};
 }
 
@@ -1820,6 +1814,7 @@ window.addEventListener('keydown', function(e){
   if(e.code==='KeyG') keys.grab=true;
   if(e.code==='KeyC' && !e.repeat) cycleCam();
   if(e.code==='KeyM' && !e.repeat) toggleSound();
+  if(e.code==='KeyN' && !e.repeat) MUSIK.weiter();
   if((e.code==='KeyP'||e.code==='Escape') && !e.repeat){ if(!settingsPanel.hidden) toggleSettings(false); else pauseGame(); }
   if(e.code==='KeyF') toggleFullscreen();
   if(e.code==='Enter' && !(e.target&&e.target.closest&&e.target.closest('button,a')) && settingsPanel.hidden){ if(state.mode==='idle') autoStartFullscreenTilt(); else if(state.mode==='over') startGame(); else if(state.mode==='paused') pauseGame(); }

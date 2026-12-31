@@ -173,25 +173,38 @@ function rangZeigen(){ MP.rang().forEach(function(p,i){ var z=rz[p.nr], t; if(!z
 MP.schild=function(p){ var c=el('canvas'), x=c.getContext('2d'); c.width=256; c.height=64; x.font='700 30px system-ui,sans-serif'; var b=Math.min(190,x.measureText(p.name).width), l=(256-b-58)/2; x.fillStyle='rgba(6,24,42,.62)'; x.beginPath(); x.arc(l+30,32,28,Math.PI/2,Math.PI*1.5); x.arc(l+b+34,32,28,-Math.PI/2,Math.PI/2); x.fill(); x.fillStyle=p.hex; x.beginPath(); x.arc(l+30,32,23,0,7); x.fill(); x.lineWidth=2.5; x.strokeStyle='#fff'; x.stroke();
   x.save(); x.translate(l+17,19); x.scale(1.08,1.08); x.fillStyle='#fff'; x.fill(new Path2D(SYMBOLE[p.sym][1])); x.restore(); x.fillStyle='#fff'; x.textBaseline='middle'; x.fillText(p.name,l+60,33,190); return c; };
 MP.schild3d=function(p,g){ var t=new THREE.CanvasTexture(MP.schild(p)); t.encoding=THREE.sRGBEncoding; var s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,depthTest:false,fog:false,toneMapped:false})); s.scale.set(4*(g||1),(g||1),1); s.renderOrder=20; return s; };
-MP.farbton=function(p){ var c=new THREE.Color(p.hex), h={}; c.getHSL(h); return h.h; };
+// Kräftige Farben einer Figur in die Farbe des Spielers umrechnen, passt zu ACT.backen. Haut, Reifen und Chrom bleiben
+MP.um=function(p){ var h={}; new THREE.Color(p.hex).convertSRGBToLinear().getHSL(h); return function(c){ if(c.s>.62&&c.l>.02&&!(c.h>.035&&c.h<.085&&c.s<.86)){ c.h=h.h; c.s=h.s; c.l=clamp(h.l*(.5+c.l*1.2),.03,.6); } }; };
+MP.faerben=function(root,p){ var um=p&&MP.um(p), c=p&&new THREE.Color(), h={}; root.traverse(function(m){ if(!m.isMesh||!m.geometry) return; if(m.userData.mpG){ m.geometry.dispose(); m.geometry=m.userData.mpG; m.userData.mpG=null; } if(m.userData.mpM){ m.material.dispose(); m.material=m.userData.mpM; m.userData.mpM=null; } if(!p) return; // ohne p: Originalfarben zurück
+    var f=m.geometry.attributes.color, mt=m.material, i; if(f){ m.userData.mpG=m.geometry; m.geometry=m.geometry.clone(); f=m.geometry.attributes.color; for(i=0;i<f.count;i++){ c.setRGB(f.getX(i),f.getY(i),f.getZ(i)); c.getHSL(h); um(h); c.setHSL(h.h,h.s,h.l); f.setXYZ(i,c.r,c.g,c.b); } }
+    if(!Array.isArray(mt)&&mt.color&&!mt.map){ mt.color.getHSL(h); var a=h.h+'|'+h.s; um(h); if(h.h+'|'+h.s!==a){ m.userData.mpM=mt; m.material=mt.clone(); m.material.onBeforeCompile=mt.onBeforeCompile; m.material.customProgramCacheKey=mt.customProgramCacheKey; m.material.color.setHSL(h.h,h.s,h.l); } } }); };
+// Drehung und Höhe beim Sturz eines Mitspielers: wegrutschen, drehen, überschlagen, abfliegen
+MP.sturzlage=function(p){ var o={x:0,y:0,z:0,h:0}, art=Math.abs(Math.round(p.a[2]||0))-1, d=p.a[2]<0?-1:1, u=clamp(p.a[0]||0,0,1); if(!(p.fl&1)||art<0) return o; var e=1-(1-u)*(1-u), b=Math.sin(Math.PI*u);
+  if(art===0){ o.z=-d*1.15*Math.pow(b,.6); o.y=d*.8*b; } else if(art===1){ o.y=d*12.566*e; o.z=-d*.35*b; } else if(art===2){ o.z=-d*6.2832*e; o.h=1.5*Math.abs(Math.sin(Math.PI*2*u))*(1-u*.5); } else { o.x=-6.2832*e; o.y=d*6.2832*e; o.h=3.4*b; } return o; };
+MP.zielbogen=function(b,h){ var c=el('canvas'), x=c.getContext('2d'), i, j; c.width=1024; c.height=128; for(i=0;i<32;i++) for(j=0;j<4;j++){ x.fillStyle=(i+j)%2?'#111':'#fff'; x.fillRect(i*32,j*32,32,32); } x.fillStyle='#b01820'; x.fillRect(320,0,384,128); x.fillStyle='#fff'; x.font='900 100px system-ui,sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText('ZIEL',512,68); var t=new THREE.CanvasTexture(c); t.encoding=THREE.sRGBEncoding;
+  var g=new THREE.Group(), m=new THREE.Mesh(new THREE.PlaneGeometry(b,b/8),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide,toneMapped:false})), pm=new THREE.MeshBasicMaterial({color:0xf4f6f8}); m.position.y=h; g.add(m); [-1,1].forEach(function(s){ var p=new THREE.Mesh(new THREE.CylinderGeometry(b*.012,b*.012,h+b/16+12,10),pm); p.position.set(s*b/2,(h+b/16-12)/2,0); g.add(p); }); return g; };
+MP.wegwerfen=function(g){ if(g.parent) g.parent.remove(g); g.traverse(function(m){ if(m.isMesh) m.geometry.dispose(); if(m.isSprite){ m.material.map.dispose(); m.material.dispose(); } }); };
+MP.startplatz=function(p,b){ var n=MP.liste.length, f=function(q){ return (q.nr*3+M.seed)%8; }, r=MP.liste.filter(function(q){ return f(q)<f(p); }).length; return n<2?0:-b+2*b*r/(n-1); }; // nebeneinander, die Reihenfolge wechselt mit der Runde
+MP.dunkel=function(p){ var c=new THREE.Color(p.hex); return c.multiplyScalar(.45).getHex(); };
 
 // ---------- Rennen in den Spielen ohne eigene Gegnerlogik: Computerfahrer und Rempeln ----------
 /* env: ziel (Länge), vT (Reisetempo), linie(s,p) seitlicher Weg, kante(s) [links,rechts] oder null, laenge, breite, frei() ich bin stabil,
-   druck(v,dt) schiebt mich seitlich, sturz(richtung) ich gehe über den Rand, sprung(p) optional Höhe der Computerfahrer, hoehe seitlich ohne Kontakt */
+   druck(v,dt) schiebt mich seitlich, sturz(richtung) ich gehe über den Rand, sprung(p,dt) optional Höhe der Computerfahrer.
+   Zahlen ab Platz 6 im Stand: Sturzfortschritt 0 bis 1, gewünschtes seitliches Tempo (wer stärker gegenhält, gewinnt), Sturzart mal Richtung, danach frei */
 MP.fahrt=function(dt,env){ if(!MP.laeuft) return; var L=MP.liste, i, p, best=-1e9; L.forEach(function(p){ if(!p.ki&&!p.raus) best=Math.max(best,p.s); });
   if(MP.chef) L.forEach(function(p){ if(!p.ki) return; var k=p.k||(p.k={ph:p.nr*1.7,off:0,offT:0,start:.15+Math.random()*.5,gut:1+(p.nr%4-1.5)*.012,drang:0,drT:4+Math.random()*6,st:0,rand:0}); k.ph+=dt;
       if(p.fertig!==null){ p.v+=(env.vT*.5-p.v)*Math.min(1,dt); p.s+=p.v*dt; return; }
       if(k.st>0){ k.st-=dt; p.v+=(env.vT*.35-p.v)*Math.min(1,dt*3); p.a[0]=1-Math.max(0,k.st)/1.6; if(k.st<=0){ p.fl=0; p.a[0]=0; } }
-      var soll=env.vT*[.86,.95,1.02][M.st]*k.gut*(1+.035*Math.sin(k.ph*.37+p.nr))*(1+clamp((best-p.s)/260,-.12,.13)); if(uhr<k.start) soll=0; if(k.st<=0) p.v+=(soll-p.v)*(1-Math.exp(-dt*1.1)); p.s+=p.v*dt;
+      var soll=env.vT*(env.tempo?env.tempo(p):1)*[.86,.95,1.02][M.st]*k.gut*(1+.035*Math.sin(k.ph*.37+p.nr))*(1+clamp((best-p.s)/240,-.16,.2)); if(uhr<k.start) soll=0; if(k.st<=0) p.v+=(soll-p.v)*(1-Math.exp(-dt*1.1)); p.s+=p.v*dt;
       k.offT-=dt; if(k.offT<=0){ k.offT=2.5+Math.random()*4; k.off=(Math.random()*2-1)*(env.streu||3); }
       var ziel=env.linie(p.s+p.v*.7,p)+k.off, r=env.kante?env.kante(p.s):null; k.drT-=dt; if(env.druck&&M.st>0&&k.drT<=0){ if(k.drT<-1.6){ k.drT=7+Math.random()*9; } else L.forEach(function(q){ if(!q.ki&&!q.raus&&!(q.fl&1)&&Math.abs(q.s-p.s)<env.laenge*1.4&&Math.abs(q.x-p.x)<env.breite*3) ziel=q.x; }); }
-      if(r) ziel=clamp(ziel,r[0]+1.2,r[1]-1.2); var w=clamp((ziel-p.x)*1.3,-1,1)*(env.quer||6); p.vx+=(w-p.vx)*(1-Math.exp(-dt*4)); 
+      if(r) ziel=clamp(ziel,r[0]+1.2,r[1]-1.2); var w=clamp((ziel-p.x)*1.3,-1,1)*(env.quer||6); p.a[1]=w; p.a[2]=p.a[2]||0; p.a[0]=p.a[0]||0; p.vx+=(w-p.vx)*(1-Math.exp(-dt*4));
       if(env.druck&&k.st<=0) L.forEach(function(q){ if(q===p||q.raus) return; var u=schub(p,q,env); if(u===null) return; p.vx=u; k.rand=.5; }); k.rand=Math.max(0,k.rand-dt); p.x+=p.vx*dt;
-      if(r&&k.st<=0&&(p.x<r[0]||p.x>r[1])){ if(k.rand>0){ k.st=1.6; p.fl=1; p.a[0]=0; if(env.weg) env.weg(p); } } if(r) p.x=clamp(p.x,r[0]-(k.st>0?2:0),r[1]+(k.st>0?2:0));
+      if(r&&k.st<=0&&(p.x<r[0]||p.x>r[1])){ if(k.rand>0){ k.st=1.6; p.fl=1; p.a[0]=0; p.a[2]=(p.x<r[0]?-1:1)*(1+Math.floor(Math.random()*4)); if(env.weg) env.weg(p); } } if(r) p.x=clamp(p.x,r[0]-(k.st>0?2:0),r[1]+(k.st>0?2:0));
       if(env.sprung) env.sprung(p,dt); if(p.s>=env.ziel) MP.fertig(null,p); });
   var e=MP.ich; if(!env.druck||e.fertig!==null) return; e.gedr=Math.max(0,(e.gedr||0)-dt); if(!env.frei()) return;
   for(i=0;i<L.length;i++){ p=L[i]; if(p===e||p.raus||!p.ki&&!p.roh) continue; var u=schub(e,p,env); if(u===null) continue; e.gedr=.5; env.druck(u,dt,p); } if(e.gedr>0&&env.kante){ var q=env.kante(e.s); if(e.x<q[0]||e.x>q[1]){ e.gedr=0; env.sturz(e.x<q[0]?-1:1); } } };
-function schub(a,b,env){ if((a.fl|b.fl)&1||Math.abs(a.h-b.h)>1.4||Math.abs(a.s-b.s)>env.laenge) return null; var dx=a.x-b.x, ov=env.breite-Math.abs(dx); if(ov<=0) return null; return (a.vx+b.vx)/2+(dx?Math.sign(dx):a.nr>b.nr?1:-1)*ov*4; }
+function schub(a,b,env){ if((a.fl|b.fl)&1||Math.abs(a.h-b.h)>1.4||Math.abs(a.s-b.s)>env.laenge) return null; var dx=a.x-b.x, ov=env.breite-Math.abs(dx); if(ov<=0) return null; return ((a.a[1]||0)+(b.a[1]||0))/2+(dx?Math.sign(dx):a.nr>b.nr?1:-1)*ov*4; }
 
 // ---------- Oberfläche ----------
 function zeig(a){ ansicht=a; ov.hidden=false; if(start&&a!=='ergebnis'&&a!=='menue') start.hidden=false; zeichne(); ov.scrollTop=0; }

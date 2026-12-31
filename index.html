@@ -243,6 +243,18 @@
   /* Zwei Daumen: links Aktionen, rechts Wischkreuz, unten mittig nur Pause */
   :root{ --sbx:env(safe-area-inset-bottom,0px); }
   .game-shell #btnPauseGame{ left:50% !important; right:auto; margin-left:-24px; bottom:calc(10px + env(safe-area-inset-bottom,0px)) !important; opacity:.85; }
+  /* Anzeigen flach am oberen Rand: durchgehende Leiste mit sechs Werten, darunter Level und Herzen, dann ein schmaler Energiebalken */
+  .game-shell .hud{ gap:2px 0; padding:calc(2px + var(--st,env(safe-area-inset-top,0px))) calc(4px + var(--sr,env(safe-area-inset-right,0px))) 0 calc(4px + var(--sl,env(safe-area-inset-left,0px))); }
+  .game-shell .hud .stat{ flex:1 1 auto; min-width:0; padding:2px 3px 1px; border-radius:0; backdrop-filter:none; text-align:center; font-size:.76rem; line-height:1.05; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .game-shell .hud .stat:first-child{ border-radius:7px 0 0 7px; } .game-shell .hud .gate-stat{ border-radius:0 7px 7px 0; }
+  .game-shell .hud .stat small{ font-size:.53rem; letter-spacing:0; }
+  .game-shell .hud .level{ order:1; flex:1 1 auto !important; min-width:0; }
+  .game-shell .hud .level div{ flex:1; min-width:0; padding:0 7px 2px; border-radius:7px 0 0 7px; font-size:clamp(.56rem,2.62vw,.7rem); line-height:15px; white-space:nowrap; text-overflow:ellipsis; } .game-shell .hud .level i{ height:2px; }
+  @media (orientation:portrait) and (max-width:640px){ .game-shell .hud .level{ flex:1 1 calc(100% - 78px) !important; } }
+  .game-shell .hud .lives{ order:2; flex:0 0 auto; margin:0; padding:0 6px 0 2px; border-radius:0 7px 7px 0; font-size:.72rem; line-height:17px; letter-spacing:0; }
+  .game-shell .hud .en{ flex:1 1 100% !important; } .game-shell .hud .en-b{ width:min(100%,440px); height:8px; border-width:1px; } .game-shell .hud .en-b span{ display:none; }
+  .game-shell .hud .en-b.rausch{ height:15px; font-size:10px; line-height:13px; } .game-shell .hud .en-b.rausch span{ display:inline; }
+  .game-shell .air-badge{ top:calc(var(--enb,60px) + 42px); }
   @media (orientation:landscape) and (max-height:560px){ .daumen .hint{ bottom:auto; top:27%; max-width:56vw; font-size:.82rem; } }
 </style>
 </head>
@@ -258,8 +270,8 @@
         <div class="stat"><small>Tempo</small><span id="hudSpeed">0 km/h</span></div>
         <div class="stat"><small>Tricks</small><span id="hudTricks">0</span></div>
         <div class="stat bonus-stat"><small>Bonus</small><span id="hudBonus">0</span></div>
-        <div class="stat gate-stat" id="hudGateBox"><small>Tore verpasst</small><span id="hudGates">0/3</span></div>
-        <div class="stat lives" id="hudLives"></div>
+        <div class="stat gate-stat" id="hudGateBox"><small>Verpasst</small><span id="hudGates">0/3</span></div>
+        <div class="stat lives" id="hudLives" role="img" aria-label="Herzen"></div>
         <div class="level"><div id="hudLevelBox"><b id="hudLevel"></b> <span id="hudGoal"></span><strong id="hudDone" role="status"></strong><i id="hudBar"></i></div></div>
       </div>
       <div class="trick-toast" id="trickToast">BACKFLIP +150</div>
@@ -509,7 +521,7 @@ window.addEventListener('deviceorientation', e =&gt; {
   <footer>Prototyp zum Lernen und Weiterbauen – Teil deines Ziels „Agentic Coding täglich lernen“. Läuft komplett im Browser, ohne Kamera und ohne Server.</footer>
 </div>
 
-<script src="bildschirm.js?v=1"></script>
+<script src="bildschirm.js?v=2"></script>
 <script src="pwa.js"></script>
 <script src="daumen.js?v=2"></script>
 <script src="action.js?v=3"></script>
@@ -1484,7 +1496,7 @@ function mpZufall(n){ var a=n>>>0; return function(){ a=(a+0x6D2B79F5)|0; var t=
 function mpKleid(p){ var d=MP.dunkel(p), c='#'+('00000'+d.toString(16)).slice(-6); return { frau:p.nr%2===1, j:p.zahl, jd:d, hose:0x232d3b, knie:0x33435a, ak:0xf2f4f7, helm:p.zahl, ruck:d, haut:[0xd9a07c,0xe2ad8a,0x8d5a3a,0xe9b999][p.nr%4], haar:0x3a2415, glas:0x9fd8ff, b:[p.hex,p.hex,c,'#f2f4f7',c], motiv:p.nr%6 }; }
 function mpStreu(){ while(6+mpNr*27+100<KUR.s+131&&6+mpNr*27+100<MPL-40){ mpNr++; var alt=Math.random; Math.random=mpZufall(MP.M.seed*31+mpNr*977); try{ if(mpNr%4===0) spawnGate(); else spawnObstacle(); }finally{ Math.random=alt; } } }
 function mpLinie(s){ var x=6*Math.sin(s/47+(MP.M?MP.M.seed:1)%7)*Math.sin(s/23), n, i, o; for(n=0;n<2;n++) for(i=0;i<obstacles.length;i++){ o=obstacles[i]; if((o.type==='tree'||o.type==='rock')&&o.s>s-14&&o.s<s+9&&Math.abs(o.x-x)<3) x=o.x+(x>=o.x&&o.x<TRACK-4.5||o.x<-TRACK+4.5?3:-3); } return clamp(x,-TRACK+1.5,TRACK-1.5); }
-var MP=Mehrspieler({ spiel:'index', titel:'Snowboard-Rennen', hudOben:[210,96],
+var MP=Mehrspieler({ spiel:'index', titel:'Snowboard-Rennen', hudOben:[44,44],
   felder:function(){ return [{id:'level',name:'Strecke',werte:MOODS.map(function(m,i){ return [i+1,m.name]; }),wert:(state.level-1)%MOODS.length+1},{id:'diff',name:'Tempo',werte:Object.keys(DIFFS).map(function(k){ return [k,DIFFS[k].name]; }),wert:diffId}]; },
   geste:function(){ try{ goFullscreen(); }catch(e){} try{ enableTilt(); }catch(e){} initAudio(); },
   bereit:function(m){ if(!mpAlt) mpAlt={level:state.level,diff:diffId}; mpWeg(); state.level=clamp(m.opt.level|0,1,MOODS.length); diffId=DIFFS[m.opt.diff]?m.opt.diff:'normal'; delete brettC[-1]; mpOutfit=mpKleid(MP.ich); mpNr=0; mpBau=true; startGame(); mpBau=false; kleide(mpOutfit);
@@ -1563,7 +1575,7 @@ function balance(dt,fb){
 
 function updateHUD(){
   hudScore.textContent=Math.floor(state.score); hudDist.textContent=Math.floor(state.dist)+' m'; hudSpeed.textContent=Math.round(state.speed*3.2)+' km/h'; hudTricks.textContent=state.tricks; hudBonus.textContent=Math.floor(state.bonusPts);
-  var h='<small>Herzen</small>'; for(var i=0;i<state.maxLives;i++) h+='<span class="'+(i<state.lives?'':'off')+'">♥</span>'; hudLives.innerHTML=h;
+  var h=''; for(var i=0;i<state.maxLives;i++) h+='<span class="'+(i<state.lives?'':'off')+'">♥</span>'; hudLives.innerHTML=h; hudLives.setAttribute('aria-label',state.lives+' von '+state.maxLives+' Herzen');
   syncPause(); document.getElementById('hudGates').textContent=state.missed+'/'+diff().miss; document.getElementById('hudGateBox').classList.toggle('warn',state.missed>=diff().miss);
   var G=goals(state.level), lp=Math.floor(state.score-state.lvScore); document.getElementById('hudLevel').textContent='Level '+state.level; document.getElementById('hudGoal').textContent=Math.min(lp,G.pts)+'/'+G.pts+' Punkte · '+state.lvGates+'/'+G.gates+' Tore · '+state.lvTricks+'/'+G.tricks+' Tricks'; document.getElementById('hudBar').style.width=Math.min(100,Math.max(lp/G.pts,state.lvGates/G.gates,state.lvTricks/G.tricks)*100)+'%';
   airBadge.classList.toggle('on', state.airborne);

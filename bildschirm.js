@@ -19,6 +19,8 @@ css.textContent=
 '.game-shell.gedreht{position:fixed!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;margin:0!important;max-height:none!important;width:var(--gw)!important;height:var(--gh)!important;transform-origin:0 0;transform:var(--gt);z-index:999;border:0;border-radius:0}'+
 '.game-shell.gedreht :is(.overlay,.settings-panel){touch-action:pan-x pan-y!important}'+
 '.game-shell .hud{padding-right:48px}'+
+'.als-app body{overflow:hidden}.als-app .game-shell:not(.gedreht){position:fixed!important;inset:0!important;margin:0!important;width:100vw!important;height:100vh!important;height:100dvh!important;max-height:none!important;border:0;border-radius:0}.als-app #game3d{width:100%!important;height:100%!important;aspect-ratio:auto!important}'+
+'.als-app :is(#btnPauseFs,#setFs,#setFull,#setFullscreen,#fsStatus){display:none!important}'+ // Vollbild ist hier immer an
 '@media (orientation:landscape) and (max-height:560px){.game-shell #pauseOverlay .over-row .btn{flex:1 1 22%;padding:6px 4px;font-size:.84rem;line-height:1.2}}'+ // eine Taste mehr, trotzdem ohne Scrollen
 '.stumm-taste{position:absolute;z-index:11;top:calc(4px + var(--st,env(safe-area-inset-top,0px)));right:calc(4px + var(--sr,env(safe-area-inset-right,0px)));width:48px;height:48px;padding:0;border:0;background:none;color:#fff;opacity:.5;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;transition:opacity .2s}'+
 '.stumm-taste::before{content:"";position:absolute;inset:6px;border-radius:50%;background:rgba(6,24,42,.4)}'+
@@ -26,6 +28,14 @@ css.textContent=
 '.stumm-taste[aria-pressed="true"]{opacity:.75}.stumm-taste:active,.stumm-taste:focus-visible{opacity:1}@media (hover:hover){.stumm-taste:hover{opacity:1}}'+
 '.stumm-taste .x{display:none}.stumm-taste[aria-pressed="true"] .x{display:inline}.stumm-taste[aria-pressed="true"] .w{display:none}';
 document.head.appendChild(css);
+
+// ---------- Installierte App ----------
+// Als App läuft alles schon im Vollbild. Ein zusätzlicher Vollbild-Aufruf bringt dort nichts, außer dass Android jedes Mal
+// "Streiche vom oberen Bildschirmbereich nach unten ..." einblendet. Im normalen Browser-Tab lässt sich der Hinweis nicht abschalten.
+if(matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches&&!document.fullscreenElement&&matchMedia('(pointer:coarse)').matches){
+  shell.requestFullscreen=shell.webkitRequestFullscreen=function(){ return Promise.resolve(); };
+  document.documentElement.classList.add('als-app');
+}
 
 // ---------- Stummtaste ----------
 var stumm=document.createElement('button');

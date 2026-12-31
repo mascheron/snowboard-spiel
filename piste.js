@@ -30,7 +30,9 @@ var PI2=Math.PI*2, STUECK=15, HINTEN=75, VORN=225, START=-180;
 window.Piste=function(o){
   var T=o.werkzeug, sstep=T.sstep, clamp=T.clamp, noise=T.vnoise, B=o.breite, RAND=B+1, P={ s:0, welt:new THREE.Group(), kicker:[], ART:ART, SCHANZE:SCHANZE }, secs=[], stuecke=[], jetzt=null, k1=0, k2=0, folgeI=0, letzte='', letzteSchanze=0;
   P.welt.matrixAutoUpdate=true;
-  function rnd(a,b){ return a+Math.random()*(b-a); }
+  var Z=Math.random; // Zufall für den Streckenplan, im Mehrspieler auf allen Handys gleich
+  function rnd(a,b){ return a+Z()*(b-a); }
+  function deko(a,b){ return a+Math.random()*(b-a); }
   function mix(a,b,t){ return a+(b-a)*t; }
 
   // ---------- Verlauf: Meter für Meter Lage, Richtung und Höhenverlust ----------
@@ -39,9 +41,9 @@ window.Piste=function(o){
   function wert(s,f){ var i=sekt(s), a=secs[i], v=secs[i-1]||a; return mix(f(v),f(a),sstep(0,28,s-a.s0)); }
   function neigung(s){ return Math.tan(wert(s,function(a){ return a.art.neig*(.88+.42*a.h); })*(.66+.68*noise(s/62+k1*9,k2*7))*Math.PI/180); } // Steilhänge, Kuppen und Flachstücke wechseln sich ab
   // Kurven: jeder Abschnitt reiht eigene Bögen aneinander, mal lange Schwünge, mal enges Schlängeln. Krümmung wechselt weich, die Richtung bleibt hangabwärts.
-  function naechster(s,th){ var a=secs[sekt(s)], q=a.art.kur, sg=Math.random()<.78?-bogen.zuletzt:bogen.zuletzt; if(th>.6) sg=-1; else if(th<-.6) sg=1; bogen.k=s<50||Math.random()<q[3]?0:sg*q[0]*rnd(.5,1); if(bogen.k) bogen.zuletzt=sg; bogen.bis=s+(bogen.k?rnd(q[1],q[2]):rnd(25,50)); }
+  function naechster(s,th){ var a=secs[sekt(s)], q=a.art.kur, sg=Z()<.78?-bogen.zuletzt:bogen.zuletzt; if(th>.6) sg=-1; else if(th<-.6) sg=1; bogen.k=s<50||Z()<q[3]?0:sg*q[0]*rnd(.5,1); if(bogen.k) bogen.zuletzt=sg; bogen.bis=s+(bogen.k?rnd(q[1],q[2]):rnd(25,50)); }
   function richtung(s,th){ if(s>=bogen.bis) naechster(s,th); var vor=th+ka*22; if(vor>.98&&bogen.k>0||vor<-.98&&bogen.k<0){ bogen.zuletzt=-bogen.zuletzt; bogen.k=-bogen.k*.8; bogen.bis=s+rnd(40,70); } ka+=(bogen.k-ka)/13; return th+ka; }
-  function verlauf(){ var ende=secs[secs.length-1].s1; if(!CX.length){ CX.push(0); CZ.push(0); TI.push(0); KA.push(0); TH.push(0); ka=0; bogen.k=0; bogen.bis=START; bogen.zuletzt=Math.random()<.5?1:-1; }
+  function verlauf(){ var ende=secs[secs.length-1].s1; if(!CX.length){ CX.push(0); CZ.push(0); TI.push(0); KA.push(0); TH.push(0); ka=0; bogen.k=0; bogen.bis=START; bogen.zuletzt=Z()<.5?1:-1; }
     for(var n=CX.length;n+START<=ende;n++){ var s=n+START, th=richtung(s,TH[n-1]), m=(th+TH[n-1])/2; TH.push(th); KA.push(ka); CX.push(CX[n-1]-Math.sin(m)); CZ.push(CZ[n-1]-Math.cos(m)); TI.push(TI[n-1]+neigung(s-.5)); } }
   function les(A,s){ var q=clamp(s-START,0,A.length-1.001), i=Math.floor(q); return A[i]+(A[i+1]-A[i])*(q-i); }
   P.tief=function(d){ return les(TI,P.s)-les(TI,P.s+d); };            // Höhe der Falllinie d Meter voraus, gegenüber dem Fahrer
@@ -86,14 +88,14 @@ window.Piste=function(o){
 
   // ---------- Streckenplan ----------
   function plane(bis){
-    while(secs[secs.length-1].s1<bis){ var L=o.folge(), id; if(Math.random()<.3) folgeI++; id=L[folgeI++%L.length]; if(id===letzte) id=L[folgeI++%L.length]; neu(id,secs[secs.length-1].s1); }
+    while(secs[secs.length-1].s1<bis){ var L=o.folge(), id; if(Z()<.3) folgeI++; id=L[folgeI++%L.length]; if(id===letzte) id=L[folgeI++%L.length]; neu(id,secs[secs.length-1].s1); }
     verlauf();
   }
   function neu(id,s0,len){
-    var art=ART[id], a={ id:id, art:art, s0:s0, s1:s0+Math.round(len||rnd(art.len[0],art.len[1])), hang:art.hang.slice(), deko:false, h:o.haerte?o.haerte(s0):0 }; if(art.hang[0]!==art.hang[1]&&Math.random()<.5) a.hang.reverse(); letzte=id; secs.push(a); if(len) return;
-    var s=Math.max(s0+(id==='park'?22:16),letzteSchanze+62), n=art.fest?0:Math.floor(Math.random()*art.schanzen.length);
+    var art=ART[id], a={ id:id, art:art, s0:s0, s1:s0+Math.round(len||rnd(art.len[0],art.len[1])), hang:art.hang.slice(), deko:false, h:o.haerte?o.haerte(s0):0 }; if(art.hang[0]!==art.hang[1]&&Z()<.5) a.hang.reverse(); letzte=id; secs.push(a); if(len) return;
+    var s=Math.max(s0+(id==='park'?22:16),letzteSchanze+62), n=art.fest?0:Math.floor(Z()*art.schanzen.length);
     while(true){ var t=art.schanzen[n++%art.schanzen.length], c=SCHANZE[t==='doppel'?'tisch':t]; if(s+c.L+14>a.s1) break;
-      if(t==='doppel'){ var sd=Math.random()<.5?-1:1; schanze('kicker',s+2,sd*5.2); schanze('tisch',s,-sd*4.6); }
+      if(t==='doppel'){ var sd=Z()<.5?-1:1; schanze('kicker',s+2,sd*5.2); schanze('tisch',s,-sd*4.6); }
       else { var sp=B-c.w-2.2, x=t==='hip'?(n%2?1:-1)*(B-4.1):clamp(rnd(-sp,sp),-sp,sp); if(t==='bigair') x*=.4; schanze(t,s,x); }
       letzteSchanze=s+c.L; s+=art.takt*rnd(.9,1.12)+(t==='bigair'?16:0); }
   }
@@ -151,8 +153,8 @@ window.Piste=function(o){
     for(sd=0;sd<2;sd++) for(j=0;j<=10;j++){ var s=s0+j*1.5, x=(sd?1:-1)*(B+.75), h=flaeche(zeile(s),x), v=(sd*22+j*2); lokal(F,x,s,h+(netz?.02:.98-.10*Math.sin(j/5*Math.PI)*Math.sin(j/5*Math.PI)),zp,v*3); lokal(F,x,s,h+(netz?1.75:1.03-.10*Math.sin(j/5*Math.PI)*Math.sin(j/5*Math.PI)),zp,v*3+3); zu[v*2]=zu[v*2+2]=j*.86; zu[v*2+1]=0; zu[v*2+3]=1; }
     q.zaun.geometry.attributes.position.needsUpdate=q.zaun.geometry.attributes.uv.needsUpdate=true; q.zaun.geometry.computeBoundingSphere();
     q.schild.geometry=schild[a.art.schild]; for(i=0;i<4;i++){ var ss=s0+(i>>1)*7.5, xx=(i%2?1:-1)*(B+.75); lokal(F,xx,ss,flaeche(zeile(ss),xx),lp,0); M.makeTranslation(lp[0],lp[1],lp[2]); q.schild.setMatrixAt(i,M); } q.schild.instanceMatrix.needsUpdate=true;
-    var n=Math.min(NB,Math.round(a.art.baum*(o.mobil?.7:1))); for(i=0;i<n;i++){ var bs=s0+rnd(0,STUECK), bx=(i%2?1:-1)*(RAND+(a.id==='wald'?3.6:5.2)+Math.pow(Math.random(),1.5)*42), k=rnd(.75,1.5); lokal(F,bx,bs,flaeche(zeile(bs),bx)-.1,lp,0); Q.setFromAxisAngle(UP,rnd(0,6.28)); M.compose(V.set(lp[0],lp[1],lp[2]),Q,S3.set(k,k*rnd(.95,1.2),k)); q.baum.setMatrixAt(i,M); } q.baum.count=n; q.baum.visible=n>0; q.baum.instanceMatrix.needsUpdate=true;
-    q.fels.material=a.art.eis?o.eisM:o.felsM; q.fels.geometry=(a.art.eis?o.eisG:o.felsG)[Math.abs(nr)%o.felsG.length]; var m=Math.min(NF,a.art.fels); for(i=0;i<m;i++){ var fs=s0+rnd(0,STUECK), fx=(Math.random()<.5?-1:1)*(RAND+rnd(4,30)), g=rnd(.8,2.1)*(a.art.eis?1.35:1); lokal(F,fx,fs,flaeche(zeile(fs),fx)+g*.12,lp,0); Q.setFromAxisAngle(UP,rnd(0,6.28)); M.compose(V.set(lp[0],lp[1],lp[2]),Q,S3.set(g*1.3,g*rnd(.8,1.5),g*1.2)); q.fels.setMatrixAt(i,M); } q.fels.count=m; q.fels.visible=m>0; q.fels.instanceMatrix.needsUpdate=true;
+    var n=Math.min(NB,Math.round(a.art.baum*(o.mobil?.7:1))); for(i=0;i<n;i++){ var bs=s0+deko(0,STUECK), bx=(i%2?1:-1)*(RAND+(a.id==='wald'?3.6:5.2)+Math.pow(Math.random(),1.5)*42), k=deko(.75,1.5); lokal(F,bx,bs,flaeche(zeile(bs),bx)-.1,lp,0); Q.setFromAxisAngle(UP,deko(0,6.28)); M.compose(V.set(lp[0],lp[1],lp[2]),Q,S3.set(k,k*deko(.95,1.2),k)); q.baum.setMatrixAt(i,M); } q.baum.count=n; q.baum.visible=n>0; q.baum.instanceMatrix.needsUpdate=true;
+    q.fels.material=a.art.eis?o.eisM:o.felsM; q.fels.geometry=(a.art.eis?o.eisG:o.felsG)[Math.abs(nr)%o.felsG.length]; var m=Math.min(NF,a.art.fels); for(i=0;i<m;i++){ var fs=s0+deko(0,STUECK), fx=(Math.random()<.5?-1:1)*(RAND+deko(4,30)), g=deko(.8,2.1)*(a.art.eis?1.35:1); lokal(F,fx,fs,flaeche(zeile(fs),fx)+g*.12,lp,0); Q.setFromAxisAngle(UP,deko(0,6.28)); M.compose(V.set(lp[0],lp[1],lp[2]),Q,S3.set(g*1.3,g*deko(.8,1.5),g*1.2)); q.fels.setMatrixAt(i,M); } q.fels.count=m; q.fels.visible=m>0; q.fels.instanceMatrix.needsUpdate=true;
     if(q.deko){ q.g.remove(q.deko); q.deko=null; }
     if(o.deko&&!a.deko&&s0>a.s0+5){ a.deko=true; var d=o.deko(a.id); if(d){ var dx=d.userData.x===0?0:(Math.random()<.5?-1:1)*d.userData.x; lokal(F,dx,s0+4,flaeche(zeile(s0+4),dx),lp,0); d.position.set(lp[0],lp[1],lp[2]); if(dx>0) d.scale.x=-1; q.g.add(d); q.deko=d; } }
   }
@@ -177,7 +179,7 @@ window.Piste=function(o){
   function weg(k){ if(k.mesh){ P.welt.remove(k.mesh); k.geo.dispose(); k.mesh=null; } }
   function stelle(){ var a=les(TH,P.s), X=-les(CX,P.s), Z=-les(CZ,P.s), c=Math.cos(a), q=Math.sin(a); P.welt.rotation.y=-a; P.welt.position.set(X*c-Z*q,les(TI,P.s),X*q+Z*c+6); P.himmel=-a; }
   P.fahre=function(d){ P.s+=d; auslegen(); stelle(); for(var i=0;i<P.kicker.length;i++){ var k=P.kicker[i]; vorbei(k); if(!k.gemeldet&&k.lip-P.s<128){ k.gemeldet=true; if(o.neueSchanze) o.neueSchanze(k); } } var a=secs[sekt(P.s)]; if(a!==jetzt){ if(jetzt&&o.neuerAbschnitt) o.neuerAbschnitt(a); jetzt=a; } };
-  P.reset=function(){ P.kicker.forEach(weg); P.kicker.length=0; secs.length=0; CX.length=CZ.length=TH.length=TI.length=KA.length=0; sekt.i=0; k1=rnd(0,6.28); k2=rnd(0,6.28); folgeI=Math.floor(Math.random()*6); letzteSchanze=0; jetzt=null; P.s=0; neu('piste',START,-START+62); stuecke.forEach(function(q){ q.nr=null; }); auslegen(); stelle(); jetzt=secs[0]; };
+  P.reset=function(){ Z=o.zufall&&o.zufall()||Math.random; P.kicker.forEach(weg); P.kicker.length=0; secs.length=0; CX.length=CZ.length=TH.length=TI.length=KA.length=0; sekt.i=0; k1=rnd(0,6.28); k2=rnd(0,6.28); folgeI=Math.floor(Z()*6); letzteSchanze=0; jetzt=null; P.s=0; neu('piste',START,-START+62); stuecke.forEach(function(q){ q.nr=null; }); auslegen(); stelle(); jetzt=secs[0]; };
   P.zeige=function(id){ P.kicker.forEach(weg); P.kicker.length=0; secs.length=1; secs[0].s1=62; CX.length=CZ.length=TH.length=TI.length=KA.length=0; sekt.i=0; P.s=0; letzteSchanze=0; neu(id,62); stuecke.forEach(function(q){ q.nr=null; }); auslegen(); stelle(); }; // Testhilfe: nächster Abschnitt
   return P;
 };

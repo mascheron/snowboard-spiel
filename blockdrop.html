@@ -26,6 +26,8 @@
   #game3d{ position:absolute; inset:0; } #game3d canvas{ display:block; width:100% !important; height:100% !important; }
 
   /* Anzeige und Steuerung, Lage und Größe setzt spiel.js */
+  /* Mehrspieler: kleine Felder der Mitspieler */
+  .mp-hud{ display:none!important; } .mpfelder{ position:absolute; z-index:5; display:none; flex-wrap:wrap; gap:4px 3px; pointer-events:none; color:#fff; } .mp-an.spielt .mpfelder{ display:flex; } .mpfelder div{ position:relative; width:50px; text-align:center; } .mpfelder canvas{ display:block; box-sizing:border-box; width:31px; height:56px; margin:0 auto; border:2px solid var(--f); border-radius:5px; background:rgba(6,24,42,.7); } .mpfelder small{ display:block; font:700 11px/1.25 system-ui,sans-serif; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-shadow:0 1px 2px #000; } .mpfelder .mp-pl{ position:absolute; right:3px; top:-2px; --g:18px; } .mpfelder .raus{ opacity:.45; }
   .werk{ display:none; } .spielt .werk{ display:block; } .spielt .stand{ display:flex; }
   .stand,.vor{ position:absolute; z-index:5; color:#fff; pointer-events:none; font-weight:800; line-height:1.15; font-variant-numeric:tabular-nums; }
   .stand>div,.vor{ background:rgba(6,24,42,.58); border-radius:12px; padding:5px 9px 6px; } .stand{ flex-direction:column; gap:5px; align-items:stretch; } .stand small,.vor small{ display:block; font-size:.75rem; font-weight:700; color:#bfdcf2; } .stand b{ font-size:1.02rem; white-space:nowrap; }
@@ -94,6 +96,7 @@
   <div id="game3d" role="img" aria-label="3D-Spielfeld mit fallenden Blöcken"></div>
   <div class="werk stand" id="stand"><div id="stLevel"><small>Level</small><b id="hLevel">1</b><u><i id="hBalken"></i></u></div><div><small>Punkte</small><b id="hPunkte">0</b></div><div><small>Reihen</small><b id="hReihen">0/10</b></div><div class="steigt" id="hSteigt" hidden><small style="color:#fff">Boden</small><b id="hBoden"></b></div></div>
   <div class="werk vor" id="vor"><small>Nächstes</small><img id="vorBild" alt="" /></div>
+  <div class="mpfelder" id="mpFelder"></div>
   <div class="toast" id="toast" role="status"></div>
   <div class="hint" id="hint" role="status"></div>
   <button class="merken" id="btnMerken" type="button" aria-label="Teil merken und tauschen (C)" title="Merken (C)"><img id="merkBild" alt="" hidden /><svg viewBox="0 0 32 32" aria-hidden="true"><path class="li" d="M5 11h16M27 21H11"/><path d="M20 5.500l7 5.500-7 5.500zM12 15.500L5 21l7 5.500z"/></svg></button>
@@ -152,6 +155,7 @@
 </main>
 <script src="bildschirm.js?v=1"></script>
 <script src="pwa.js"></script>
-<script src="blockdrop/spiel.js?v=8"></script>
+<script src="mehrspieler.js?v=1"></script>
+<script src="blockdrop/spiel.js?v=9"></script>
 </body>
 </html>
